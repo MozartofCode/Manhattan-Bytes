@@ -10,6 +10,7 @@
     "typecheck": "tsc --noEmit",
     "test": "node --test scripts/search.test.mjs",
     "data:baseline": "node scripts/fetch-baseline.mjs && node scripts/smooth-shore.mjs",
+    "data:contacts": "node scripts/fetch-contacts.mjs",
     "data:seed": "node scripts/build-seed.mjs",
     "data:buildings": "node scripts/fetch-buildings.mjs",
     "data:validate": "node scripts/validate-data.mjs"

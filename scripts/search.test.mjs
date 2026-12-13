@@ -117,7 +117,12 @@ test('best time: the advice never points at a packed time', () => {
   }
 });
 
-const { backup } = await import('../src/lib/near.ts');
+const { backup, hardToWalkInto } = await import('../src/lib/near.ts');
+test('near me leaves out places you cannot just turn up at', () => {
+  const { matches } = nearby(places, { lat: 40.7359, lng: -73.9906 }, { day: 0, minute: 1230 }, true);
+  assert.ok(matches.length >= 8);
+  for (const n of ['4 Charles Prime Rib', 'Cote', 'Via Carota', 'Carbone', "Rao's", 'Atomix']) assert.ok(!matches.some((p) => p.name === n), n);
+});
 test('backup: open, has room, close by, and the same kind of place', () => {
   let packed = 0; let found = 0;
   for (const p of places) for (const day of [1, 5, 6]) for (const minute of [780, 1170, 1290]) {
@@ -125,7 +130,7 @@ test('backup: open, has room, close by, and the same kind of place', () => {
     packed++; const b = backup(p, places, { day, minute }); if (!b) continue;
     found++; assert.notEqual(b.id, p.id);
     const c = crowdAt(b, { day, minute }); assert.ok(c && c.name !== 'packed'); assert.ok(walkMinutes(p, b) <= 20);
-    assert.ok(!b.goodToKnow.some((t) => /^(Tables open|Booking|Invitation|Book ahead)/.test(t)), b.name);
+    assert.ok(!hardToWalkInto(b), b.name);
     assert.equal(b.group === 'bar-drinks', p.group === 'bar-drinks');
   }
   assert.ok(packed > 50 && found / packed > 0.6, `${found} of ${packed}`);

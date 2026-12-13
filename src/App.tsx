@@ -25,7 +25,7 @@ const linked = () => { const id = idFromPath(location.pathname); return bundled.
 const CREDITS: [string, string][] = [['OpenStreetMap', 'https://www.openstreetmap.org/copyright'], ['OpenMapTiles', 'https://openmaptiles.org/'], ['OpenFreeMap', 'https://openfreemap.org/']];
 const Credits = ({ className = '' }) => (
   <p className={`text-[12px] leading-relaxed text-dim ${className}`}>
-    {bundled.sample ? 'Preview: crowd levels are samples, not live.' : 'Refreshed nightly by an AI research agent. Always check sources.'} Map data © {CREDITS.map(([n, u], i) => <span key={n}>{i > 0 && ', '}<a className="underline decoration-white/20 underline-offset-2 hover:text-text" href={u} target="_blank" rel="noreferrer">{n}</a></span>)}
+    {bundled.sample ? 'Preview: crowd levels are simulated.' : 'Refreshed nightly by an AI research agent. Always check sources.'} Map data © {CREDITS.map(([n, u], i) => <span key={n}>{i > 0 && ', '}<a className="underline decoration-white/20 underline-offset-2 hover:text-text" href={u} target="_blank" rel="noreferrer">{n}</a></span>)}
   </p>
 );
 
@@ -74,7 +74,7 @@ export function App() {
   const result = useMemo(() => {
     const found = search(settled, vibe, group, now);
     if (!here) return found;
-    const near = nearby(found.active ? found.matches : data.places.filter((p) => p.status !== 'closed'), here, now);
+    const near = nearby(found.active ? found.matches : data.places.filter((p) => p.status !== 'closed'), here, now, !found.active); // a search may be for exactly that place
     return { ...found, active: true, matches: near.matches, note: near.note ?? found.note };
   }, [search, data, settled, vibe, group, now, here]);
   const parsed = useMemo(() => parse(query), [query]);
@@ -167,7 +167,7 @@ export function App() {
     <ResultsRail here={here} now={now} action={hide} result={result} shown={shown} hoveredId={hoveredId} selectedId={selectedId} onHover={setHoveredId} onSelect={open} onMore={() => setShown((n) => n + PAGE)} onTry={apply} />
   );
   const tuned = vibe !== 0 || parsed.facets.some((f) => f.kind === 'mood');
-  const card = selected && <PlaceCard others={data.places} onOpen={open} now={now} away={Boolean(visit)} place={selected} sample={Boolean(data.sample)} mobile={mobile} onClose={mobile ? () => setSelectedId(null) : close} />;
+  const card = selected && <PlaceCard here={here} others={data.places} onOpen={open} now={now} away={Boolean(visit)} place={selected} mobile={mobile} onClose={mobile ? () => setSelectedId(null) : close} />;
   const nearLabel = here ? 'Stop showing what’s near me' : 'Near me: open and not packed';
   const nearIcon = locating ? <LoaderCircle aria-hidden size={16} className="animate-spin" /> : <LocateFixed aria-hidden size={16} />;
   const enter = reducedMotion ? { initial: false as const, animate: {}, exit: { opacity: 0 } } : {
@@ -181,7 +181,7 @@ export function App() {
 
       {mobile ? (
         <>
-          <header className="pointer-events-none absolute inset-x-0 top-0 z-10 flex items-center justify-between bg-gradient-to-b from-ink/90 to-transparent px-4 pt-3 pb-8">
+          <header className="pointer-events-none absolute inset-x-0 top-0 z-10 flex items-center justify-between bg-gradient-to-b from-ink from-30% to-transparent px-4 pt-3 pb-16">
             <h1 className="font-display text-[21px]">Manhattan Bytes</h1>
             <CrowdKey className="absolute top-12 left-4 !gap-3 !text-[12px]" />
           </header>

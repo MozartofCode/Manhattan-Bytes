@@ -16,6 +16,7 @@ export interface Place {
   goodToKnow?: string[];
   /** Only where critics and diners really differ. */
   split?: { critics: string; diners: string };
+  website?: string; phone?: string;
   orderThis: string[]; skipThis: string[];
   tags: string[]; vibe: string[]; bestFor: string[]; openingHours?: string; hoursSource?: string;
   score: number; confidence: number; sources: Source[];

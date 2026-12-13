@@ -1,4 +1,4 @@
-import { CROWD_IS_SAMPLE, LEVELS, type Crowd } from '../lib/crowd.ts';
+import { LEVELS, type Crowd } from '../lib/crowd.ts';
 
 /** A tiny building, filled the way the map fills it. */
 export function CrowdMark({ crowd, height = 22 }: { crowd: Crowd | null; height?: number }) {
@@ -13,7 +13,6 @@ export function CrowdKey({ className = '' }: { className?: string }) {
   return (
     <div className={`flex items-center gap-3.5 text-[13px] text-dim ${className}`} role="group" aria-label="How to read the map">
       {LEVELS.map((l, i) => <span key={l.name} className="flex items-center gap-1.5"><CrowdMark height={16} crowd={{ level: [0.25, 0.58, 0.95][i], name: l.name, color: l.color }} />{l.label}</span>)}
-      {CROWD_IS_SAMPLE && <span className="border-l border-line pl-3.5">Sample data</span>}
     </div>
   );
 }

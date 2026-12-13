@@ -1,0 +1,361 @@
+{
+ "Katz's Delicatessen": {
+  "website": "https://www.katzsdelicatessen.com",
+  "phone": "+12122542246"
+ },
+ "Russ & Daughters Cafe": {
+  "website": "https://www.russanddaughterscafe.com/",
+  "phone": "+12124754880"
+ },
+ "Scarr's Pizza": {
+  "website": "https://www.scarrspizza.com",
+  "phone": "+12123343481"
+ },
+ "Dirt Candy": {
+  "website": "https://www.dirtcandynyc.com/",
+  "phone": "+12122287732"
+ },
+ "Cervo's": {
+  "website": "https://www.cervosnyc.com"
+ },
+ "Kiki's": {
+  "website": "https://kikisnyc.com",
+  "phone": "+16468827052"
+ },
+ "Golden Diner": {
+  "website": "https://goldendinerny.com"
+ },
+ "Congee Village": {
+  "website": "https://www.congeevillagenyc.com/",
+  "phone": "+12129411818"
+ },
+ "Double Chicken Please": {
+  "website": "https://doublechickenplease.com/",
+  "phone": "+16466785452"
+ },
+ "Attaboy": {
+  "website": "https://attaboy.us/nyc"
+ },
+ "Nom Wah Tea Parlor": {
+  "website": "https://nomwah.com/",
+  "phone": "+12129626047"
+ },
+ "Great NY Noodletown": {
+  "phone": "+12123490923"
+ },
+ "Mei Lai Wah": {
+  "phone": "+12129667866"
+ },
+ "Super Taste": {
+  "website": "https://noodle5888.com/",
+  "phone": "+16462830999"
+ },
+ "Spicy Village": {
+  "website": "https://spicy-village.com/",
+  "phone": "+12126258299"
+ },
+ "The Original Chinatown Ice Cream Factory": {
+  "website": "https://www.chinatownicecreamfactory.com/",
+  "phone": "+12126084170"
+ },
+ "Lombardi's": {
+  "website": "https://firstpizza.com",
+  "phone": "+12129417994"
+ },
+ "Prince Street Pizza": {
+  "website": "https://www.princestreetpizzamenu.com/",
+  "phone": "+12129661960"
+ },
+ "Rubirosa": {
+  "website": "https://www.rubirosanyc.com/",
+  "phone": "+12129650500"
+ },
+ "Thai Diner": {
+  "website": "https://www.thaidiner.com",
+  "phone": "+16465594140"
+ },
+ "Fish Cheeks": {
+  "website": "https://www.fishcheeksnyc.com",
+  "phone": "+12126772223"
+ },
+ "Balthazar": {
+  "website": "https://balthazarny.com"
+ },
+ "Raoul's": {
+  "website": "https://raouls.com"
+ },
+ "Dominique Ansel Bakery": {
+  "website": "https://www.dominiqueanselny.com",
+  "phone": "+12122192773"
+ },
+ "Estela": {
+  "website": "https://estelanyc.com"
+ },
+ "Torrisi": {
+  "website": "https://www.torrisinyc.com"
+ },
+ "Una Pizza Napoletana": {
+  "website": "https://unapizza.com/",
+  "phone": "+16464764457"
+ },
+ "Superiority Burger": {
+  "website": "https://www.superiorityburger.com/",
+  "phone": "+16464227707"
+ },
+ "Veselka": {
+  "website": "https://www.veselka.com/",
+  "phone": "+12122289682"
+ },
+ "Momofuku Noodle Bar": {
+  "website": "https://noodlebar-ny.momofuku.com/"
+ },
+ "Ippudo": {
+  "website": "https://www.ippudous.com",
+  "phone": "+12123880088"
+ },
+ "Tompkins Square Bagels": {
+  "website": "https://www.tompkinssquarebagels.com/",
+  "phone": "+16463516520"
+ },
+ "Sobaya": {
+  "website": "https://sobaya.square.site",
+  "phone": "+12125336966"
+ },
+ "Raku": {
+  "website": "https://rakunyc.com/",
+  "phone": "+12122281324"
+ },
+ "Cafe Mogador": {
+  "website": "https://www.cafemogador.com/",
+  "phone": "+12126772226"
+ },
+ "Mamoun's Falafel": {
+  "website": "https://www.mamouns.com/location/mamouns-east-village/",
+  "phone": "+16468705785"
+ },
+ "B&H Dairy": {
+  "phone": "+12125058065"
+ },
+ "Death & Co": {
+  "website": "https://deathandcompany.com/",
+  "phone": "+12123880882"
+ },
+ "McSorley's Old Ale House": {
+  "website": "https://mcsorleysoldalehouse.nyc/",
+  "phone": "+12124749148"
+ },
+ "Veniero's": {
+  "website": "https://venieros.com/",
+  "phone": "+12126747070"
+ },
+ "Joe's Pizza": {
+  "website": "https://www.joespizzanyc.com/",
+  "phone": "+12123661182"
+ },
+ "John's of Bleecker Street": {
+  "website": "https://johnsofbleecker.com"
+ },
+ "L'Industrie Pizzeria": {
+  "website": "https://www.lindustriebk.com"
+ },
+ "Via Carota": {
+  "website": "https://www.viacarota.com"
+ },
+ "I Sodi": {
+  "website": "https://www.isodinyc.com"
+ },
+ "L'Artusi": {
+  "website": "https://www.lartusi.com"
+ },
+ "Don Angie": {
+  "website": "https://www.donangie.com",
+  "phone": "+12128898884"
+ },
+ "4 Charles Prime Rib": {
+  "website": "https://www.nycprimerib.com"
+ },
+ "Minetta Tavern": {
+  "website": "https://minettatavernny.com"
+ },
+ "Buvette": {
+  "website": "https://ilovebuvette.com"
+ },
+ "Semma": {
+  "website": "https://www.semma.nyc"
+ },
+ "Jeju Noodle Bar": {
+  "website": "https://jejunoodlebar.com"
+ },
+ "Sushi Nakazawa": {
+  "website": "https://www.sushinakazawa.com"
+ },
+ "Carbone": {
+  "website": "https://carbonenewyork.com/",
+  "phone": "+12122543000"
+ },
+ "Gramercy Tavern": {
+  "website": "https://www.gramercytavern.com/",
+  "phone": "+12124770777"
+ },
+ "Shake Shack": {
+  "website": "https://www.shakeshack.com/location/madison-square-park/",
+  "phone": "+12128896600"
+ },
+ "Cote": {
+  "website": "https://www.cotekoreansteakhouse.com"
+ },
+ "Cosme": {
+  "website": "https://www.cosmenyc.com",
+  "phone": "+12129139659"
+ },
+ "S&P Lunch": {
+  "website": "https://sandwich.place"
+ },
+ "Los Tacos No. 1": {
+  "website": "https://www.lostacos1.com"
+ },
+ "Miznon": {
+  "website": "https://www.miznonusa.com"
+ },
+ "Her Name is Han": {
+  "website": "https://www.hernameishan.com",
+  "phone": "+12127799990"
+ },
+ "BCD Tofu House": {
+  "website": "https://www.bcdtofuhouse.com",
+  "phone": "+12129671900"
+ },
+ "Keens Steakhouse": {
+  "website": "https://www.keens.com/"
+ },
+ "Grand Central Oyster Bar": {
+  "website": "https://www.oysterbarny.com/"
+ },
+ "Le Bernardin": {
+  "website": "https://www.le-bernardin.com/",
+  "phone": "+12125541515"
+ },
+ "The Halal Guys": {
+  "website": "https://thehalalguys.com"
+ },
+ "Gallaghers Steakhouse": {
+  "website": "https://gallaghersnysteakhouse.com/",
+  "phone": "+12125865000"
+ },
+ "Margon": {
+  "website": "https://www.margonrestaurant.com"
+ },
+ "Empanada Mama": {
+  "phone": "+12126989008"
+ },
+ "Sushi Yasuda": {
+  "website": "https://sushiyasuda.com"
+ },
+ "Szechuan Mountain House": {
+  "website": "https://www.szechuanmountainhouse.com/",
+  "phone": "+19173883866"
+ },
+ "Levain Bakery": {
+  "website": "https://www.levainbakery.com/",
+  "phone": "+19174643769"
+ },
+ "Barney Greengrass": {
+  "website": "https://www.barneygreengrass.com/",
+  "phone": "+12127244707"
+ },
+ "Zabar's": {
+  "website": "https://www.zabars.com/",
+  "phone": "+12127872000"
+ },
+ "Gray's Papaya": {
+  "website": "https://grayspapaya.nyc"
+ },
+ "Tatiana": {
+  "website": "https://www.tatiananyc.com",
+  "phone": "+12128755222"
+ },
+ "Mama's Too": {
+  "website": "https://www.mamastoo.com",
+  "phone": "+12125107256"
+ },
+ "J.G. Melon": {
+  "website": "https://jgmelon-nyc.com",
+  "phone": "+12127440585"
+ },
+ "Lexington Candy Shop": {
+  "website": "https://www.lexingtoncandyshop.com/",
+  "phone": "+12122880057"
+ },
+ "Daniel": {
+  "website": "https://www.danielnyc.com/",
+  "phone": "+12122880033"
+ },
+ "Bemelmans Bar": {
+  "website": "https://m.rosewoodhotels.com/en/the-carlyle-new-york/dining/bemelmans-bar",
+  "phone": "+12127441600"
+ },
+ "Sushi Noz": {
+  "website": "https://www.sushinoz.com/",
+  "phone": "+19173381792"
+ },
+ "Le Veau d'Or": {
+  "website": "https://www.lvdnyc.com"
+ },
+ "Patsy's Pizzeria": {
+  "phone": "+12125349783"
+ },
+ "Rao's": {
+  "website": "http://raosrestaurants.com/location_ny.html",
+  "phone": "+12127226709"
+ },
+ "Sylvia's": {
+  "website": "https://sylviasrestaurant.com/",
+  "phone": "+12129960660"
+ },
+ "Melba's": {
+  "website": "https://www.melbasrestaurant.com",
+  "phone": "+12128647777"
+ },
+ "Charles Pan-Fried Chicken": {
+  "website": "https://www.charlespanfriedchicken.com",
+  "phone": "+12122811800"
+ },
+ "Malecon": {
+  "website": "https://www.maleconnyc.com",
+  "phone": "+12129273812"
+ },
+ "The Odeon": {
+  "website": "https://theodeonrestaurant.com"
+ },
+ "Frenchette": {
+  "website": "https://www.frenchettenyc.com"
+ },
+ "Locanda Verde": {
+  "website": "https://www.locandaverdenyc.com"
+ },
+ "Xi'an Famous Foods": {
+  "website": "https://www.xianfoods.com"
+ },
+ "Adrienne's Pizzabar": {
+  "website": "https://www.adriennespizzabar.com"
+ },
+ "Crown Shy": {
+  "website": "https://www.crownshy.nyc",
+  "phone": "+12125171932"
+ },
+ "The Dead Rabbit": {
+  "website": "https://www.thedeadrabbit.com",
+  "phone": "+16464227906"
+ },
+ "Leo's Bagels": {
+  "website": "https://leosbagels.com",
+  "phone": "+12127854700"
+ },
+ "Manhatta": {
+  "website": "https://www.manhattarestaurant.com",
+  "phone": "+12122305788"
+ },
+ "Atomix": {
+  "website": "https://www.atomixnyc.com"
+ }
+}

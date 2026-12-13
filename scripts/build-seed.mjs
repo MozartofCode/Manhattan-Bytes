@@ -34,6 +34,8 @@ const guide = new Map(fs.readFileSync('scripts/seed-guide.txt', 'utf8').split('\
 }));
 for (const name of guide.keys()) if (!rows.some((r) => r[0] === name)) throw new Error(`seed-guide.txt: no place called ${name}`);
 
+const contacts = JSON.parse(fs.readFileSync('scripts/seed-contacts.json', 'utf8'));
+
 const places = [];
 for (const [i, r] of rows.entries()) {
   const [name, address, neighborhood, group, cuisine, price, score, tags, vibe, bestFor, order, skip, verdict] = r;
@@ -76,7 +78,7 @@ for (const p of places) {
   const s = summaries[p.name]; if (!s) { console.warn('NO SUMMARY', p.name); continue; }
   if (!guide.has(p.name)) console.warn('NO GUIDE', p.name);
   Object.assign(p, {
-    researched: true, verdict: s.verdict, ...guide.get(p.name), orderThis: s.order, skipThis: [],
+    researched: true, verdict: s.verdict, ...guide.get(p.name), ...contacts[p.name], orderThis: s.order, skipThis: [],
     sources: s.sources.map(([publisher, url, title]) => ({ title, url, publisher, retrievedAt: s.readAt })),
     firstResearchedAt: s.readAt, lastResearchedAt: s.readAt,
   });

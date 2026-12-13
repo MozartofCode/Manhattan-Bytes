@@ -22,6 +22,8 @@ for (const p of data.places) {
     if (p.split && !(p.split.critics && p.split.diners)) bad('split needs both sides');
     if (new Set(p.sources?.map((s) => s.url)).size !== p.sources?.length) bad('duplicate source');
   }
+  if (p.website && !/^https?:\/\//.test(p.website)) bad('website must be a link');
+  if (p.phone && !/^\+1\d{10}$/.test(p.phone)) bad('phone must look like +12125551234');
   for (const s of p.sources ?? []) if (!/^https?:\/\//.test(s.url)) bad(`bad source URL ${s.url}`);
   if (new Set(p.sources?.map((s) => s.publisher)).size < 2 && p.confidence >= 0.5) bad('fewer than 2 publishers needs confidence below 0.5');
 }
