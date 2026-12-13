@@ -1,0 +1,65 @@
+import { clock, openStatus, type Moment } from './hours.ts';
+import type { Place } from './types.ts';
+
+/**
+ * SAMPLE DATA. Crowd levels are simulated from the kind of place, the hour and the day,
+ * so the design can be tried before a real feed is connected. A real feed replaces `simulate`;
+ * everything else reads `crowdAt`. Like the feeds on sale, a level is relative to the
+ * place's own busiest hour (1), not a share of seats taken.
+ */
+export const CROWD_IS_SAMPLE = true;
+
+export type Level = 'quiet' | 'steady' | 'packed';
+export interface Crowd { level: number; name: Level; color: string }
+export const LEVELS: { name: Level; label: string; from: number; color: string }[] = [
+  { name: 'quiet', label: 'Quiet', from: 0, color: '#35d6c6' },
+  { name: 'steady', label: 'Steady', from: 0.42, color: '#ffc04a' },
+  { name: 'packed', label: 'Packed', from: 0.72, color: '#ff4d6d' },
+];
+/** One color per level, so the key on the map is exact. */
+const nameOf = (level: number) => LEVELS.findLast((l) => level >= l.from)!;
+export const CLOSED_COLOR = '#8390b5';
+
+const hash = (s: string) => { let h = 2166136261; for (let i = 0; i < s.length; i++) h = Math.imul(h ^ s.charCodeAt(i), 16777619); return (h >>> 0) / 2 ** 32; };
+const bump = (h: number, at: number, width: number) => Math.exp(-(((h - at) / width) ** 2) / 2);
+
+function simulate(p: Place, { day, minute }: Moment) {
+  // After midnight still belongs to the night before.
+  const late = minute < 300;
+  const d = late ? (day + 6) % 7 : day; const h = minute / 60 + (late ? 24 : 0);
+  const weekend = d === 0 || d === 6; const night = d === 5 || d === 6;
+  const drift = (hash(p.id) - 0.5) * 1.2; // places don't all peak at once
+  const has = (...w: string[]) => w.some((x) => p.cuisine.includes(x) || p.tags.includes(x) || p.bestFor.includes(x));
+  let v: number;
+  if (p.group === 'bar-drinks') v = Math.max(0.35 * bump(h, 18.5, 1.5), bump(h, 22.8 + drift, 2));
+  else if (p.group === 'cafe-dessert') v = Math.max(0.8 * bump(h, 11 + drift, 2), bump(h, 16 + drift, 2.4), 0.8 * bump(h, 21, 1.2));
+  else if (has('bagels', 'bagel')) v = Math.max(bump(h, 9.8 + drift, 1.6), 0.6 * bump(h, 13, 1.2));
+  else if (p.priceLevel <= 1) v = Math.max(0.95 * bump(h, 12.9 + drift, 1.2), bump(h, 19.2 + drift, 1.8), night ? 0.9 * bump(h, 25, 1.6) : 0.4 * bump(h, 24, 1.2));
+  else v = Math.max((weekend ? 0.85 : 0.6) * bump(h, 13 + drift, 1.3), bump(h, 19.9 + drift, 1.5));
+  const week = [0.85, 0.68, 0.74, 0.82, 0.92, 1, 1][d];
+  return Math.min(1, Math.max(0.07, v * week * (0.62 + 0.5 * hash(`${p.name}!`))));
+}
+
+/** How busy a place is at a moment, or null when it's closed. */
+export function crowdAt(p: Place, now: Moment): Crowd | null {
+  if (openStatus(p.openingHours, now)?.open === false) return null;
+  const level = simulate(p, now);
+  const { name, color } = nameOf(level);
+  return { level, name, color };
+}
+
+/** "Quieter after 9:30 pm": the next change worth waiting for, or hurrying for. */
+export function crowdOutlook(p: Place, now: Moment): string | null {
+  const here = crowdAt(p, now); if (!here) return null;
+  const rank = (n: Level) => LEVELS.findIndex((l) => l.name === n);
+  const first = 30 - (now.minute % 30);
+  for (let ahead = first; ahead <= 600; ahead += 30) {
+    const total = now.minute + ahead;
+    const then = { day: (now.day + Math.floor(total / 1440)) % 7, minute: total % 1440 };
+    const c = crowdAt(p, then);
+    if (!c) return null;
+    if (rank(c.name) < rank(here.name)) return `Quieter after ${clock(then.minute)}`;
+    if (rank(c.name) > rank(here.name)) return `${c.name === 'packed' ? 'Packed' : 'Busier'} from ${clock(then.minute)}`;
+  }
+  return null;
+}

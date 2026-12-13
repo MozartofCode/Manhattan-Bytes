@@ -1,0 +1,106 @@
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import { createSearch, parse, without } from '../src/lib/search.ts';
+import { openStatus } from '../src/lib/hours.ts';
+import { skyAt, sunTimes } from '../src/lib/sky.ts';
+
+const { places } = JSON.parse(fs.readFileSync('data/curated.json'));
+const search = createSearch(places);
+const top = (q, v, g) => search(q, v, g).matches.slice(0, 5);
+const labels = (q) => parse(q).facets.map((f) => f.label).sort();
+
+test('parses natural phrases into facets', () => {
+  assert.deepEqual(labels('cheap late-night ramen'), ['Cheap', 'Late night', 'Ramen']);
+  assert.deepEqual(labels('date night West Village'), ['Date night', 'West Village']);
+  assert.deepEqual(labels('best slice under $5'), ['Pizza', 'Under $5']);
+  assert.deepEqual(labels('brunch on the UWS'), ['Brunch', 'Upper West Side']);
+  assert.deepEqual(labels('pizza in east harlem'), ['East Harlem', 'Pizza']);
+});
+test('headline searches return sensible places', () => {
+  for (const p of top('best slice under $5')) assert.ok(p.cuisine.includes('pizza') && p.priceLevel === 1, p.name);
+  for (const p of top('date night West Village')) assert.equal(p.neighborhood, 'West Village');
+  assert.ok(top('cheap late-night ramen')[0].cuisine.includes('ramen'));
+  assert.ok(search('cheap late-night ramen').matches.length >= 3);
+});
+test('names win, even when they contain facet words', () => {
+  for (const n of ["Joe's Pizza", 'Thai Diner', 'Spicy Village', 'katz', 'Golden Diner', 'lindustrie']) assert.match(top(n)[0].name.toLowerCase().replace(/[^a-z ]/g, ''), new RegExp(n.toLowerCase().replace(/[^a-z ]/g, '')));
+});
+test('typos still match', () => assert.ok(top('pastramy').some((p) => p.name.startsWith('Katz'))));
+test('relaxes and says so', () => {
+  const r = search('ramen in harlem');
+  assert.ok(r.matches.length >= 3); assert.match(r.note, /outside Harlem/);
+});
+test('vibe slider reorders', () => {
+  assert.ok(top('date night', 1)[0].priceLevel >= 3); assert.ok(top('', -1)[0].priceLevel === 1);
+});
+test('nonsense gives an empty result', () => assert.equal(search('zzqxv').matches.length, 0));
+test('removing a facet edits the query', () => {
+  const p = parse('cheap ramen in harlem');
+  assert.equal(without('cheap ramen in harlem', p.facets.find((f) => f.kind === 'hood')), 'cheap ramen');
+});
+test('opening hours', () => {
+  assert.equal(openStatus('Mo-Su 11:00-02:00', { day: 2, minute: 60 }).text, 'Open until 2 am');
+  assert.equal(openStatus('Mo-Th 11:00-22:00; Fr,Sa 11:00-24:00', { day: 5, minute: 1380 }).text, 'Open until midnight');
+  assert.equal(openStatus('Mo-Fr 09:00-17:00; Su off', { day: 0, minute: 600 }).open, false);
+  assert.equal(openStatus('sunrise', { day: 0, minute: 600 }), null);
+});
+test('open places follow the chosen hour', () => {
+  const at = (day, minute) => search('open now', 0, null, { day, minute }).matches.map((p) => p.name);
+  assert.ok(at(6, 120).includes('Attaboy') && !at(6, 120).includes('Levain Bakery'));
+  assert.ok(at(1, 540).includes('Levain Bakery') && !at(1, 540).includes('Attaboy'));
+});
+test('every listed place has hours that parse', () => { for (const p of places) assert.ok(openStatus(p.openingHours, { day: 1, minute: 720 }), p.name); });
+test('sunrise and sunset match New York almanac times', () => {
+  const near = (a, b) => assert.ok(Math.abs(a - b) <= 6, `${a} vs ${b}`);
+  const winter = sunTimes(new Date('2026-12-21T17:00Z')); near(winter.rise, 7 * 60 + 16); near(winter.set, 16 * 60 + 32);
+  const summer = sunTimes(new Date('2026-06-21T17:00Z')); near(summer.rise, 5 * 60 + 25); near(summer.set, 20 * 60 + 31);
+});
+test('the sky has a color for every minute, in any season', () => {
+  for (const d of ['2026-12-21T17:00Z', '2026-06-21T17:00Z']) { const sun = sunTimes(new Date(d)); for (let m = 0; m < 1440; m++) assert.match(skyAt(m, sun).land, /^#[0-9a-f]{6}$/); }
+});
+
+const { crowdAt, crowdOutlook } = await import('../src/lib/crowd.ts');
+const { places: everyPlace } = JSON.parse((await import('node:fs')).readFileSync('data/curated.json'));
+test('crowd level is null exactly when closed, and always within 0 to 1', async () => {
+  const { openStatus } = await import('../src/lib/hours.ts');
+  for (const p of everyPlace) for (let day = 0; day < 7; day++) for (let minute = 0; minute < 1440; minute += 60) {
+    const c = crowdAt(p, { day, minute });
+    assert.equal(c === null, openStatus(p.openingHours, { day, minute })?.open === false, p.name);
+    if (c) assert.ok(c.level >= 0 && c.level <= 1);
+    if (!c) assert.equal(crowdOutlook(p, { day, minute }), null);
+  }
+});
+
+const { idFromPath, pathFor } = await import('../src/lib/links.ts');
+test('every place has a link that leads back to it', () => {
+  assert.equal(new Set(places.map((p) => pathFor(p.id))).size, places.length);
+  for (const p of places) { assert.equal(idFromPath(pathFor(p.id)), p.id); assert.equal(idFromPath(`${pathFor(p.id)}/`), p.id); }
+  assert.equal(idFromPath('/'), null); assert.equal(idFromPath('/r/'), null);
+});
+
+const { nearby, walkMinutes } = await import('../src/lib/near.ts');
+test('near me: open, not packed, nearest first', () => {
+  const union = { lat: 40.7359, lng: -73.9906 };
+  for (const minute of [600, 780, 1170, 1290]) {
+    const { matches } = nearby(places, union, { day: 5, minute });
+    assert.ok(matches.length >= 3);
+    for (const p of matches) { const c = crowdAt(p, { day: 5, minute }); assert.ok(c && c.name !== 'packed', p.name); }
+    for (let i = 1; i < matches.length; i++) assert.ok(walkMinutes(matches[i - 1], union) <= walkMinutes(matches[i], union));
+  }
+});
+test('near me: says so when everything is far or shut', () => {
+  assert.match(nearby(places, { lat: 40.65, lng: -73.95 }, { day: 5, minute: 1170 }).note, /nearest/);
+  const katz = places.filter((p) => p.id.startsWith('katzs'));
+  assert.match(nearby(katz, katz[0], { day: 1, minute: 300 }).note, /packed or closed/);
+  assert.deepEqual(nearby([], katz[0], { day: 1, minute: 300 }).matches, []);
+});
+
+const { freshen } = await import('../src/lib/fresh.ts');
+test('newer data replaces older, pins stay put, junk is ignored', () => {
+  const was = { updatedAt: '2026-01-01T00:00:00Z', places: places.slice(0, 2) };
+  const is = { updatedAt: '2026-01-02T00:00:00Z', places: [{ ...places[0], verdict: 'new', lat: 0 }] };
+  const out = freshen(was, is);
+  assert.equal(out.places[0].verdict, 'new'); assert.equal(out.places[0].lat, places[0].lat); assert.equal(out.places[1], places[1]);
+  assert.equal(freshen(is, was), is); assert.equal(freshen(was, {}), was);
+});

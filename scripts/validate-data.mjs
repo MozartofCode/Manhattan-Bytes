@@ -1,0 +1,26 @@
+// Fails (exit 1) when data/curated.json breaks the rules in SPEC 7.3.
+import fs from 'node:fs';
+const errors = [];
+let data;
+try { data = JSON.parse(fs.readFileSync('data/curated.json', 'utf8')); } catch (e) { console.error(`curated.json does not parse: ${e.message}`); process.exit(1); }
+const REQUIRED = ['id', 'name', 'lat', 'lng', 'neighborhood', 'address', 'group', 'cuisine', 'priceLevel', 'verdict', 'orderThis', 'skipThis', 'tags', 'vibe', 'bestFor', 'score', 'confidence', 'sources', 'lastResearchedAt', 'status'];
+const ids = new Set();
+for (const p of data.places) {
+  const bad = (m) => errors.push(`${p.id ?? p.name ?? '?'}: ${m}`);
+  for (const k of REQUIRED) if (p[k] === undefined || p[k] === null || p[k] === '') bad(`missing ${k}`);
+  if (ids.has(p.id)) bad('duplicate id'); ids.add(p.id);
+  if (!(p.lat >= 40.68 && p.lat <= 40.88 && p.lng >= -74.03 && p.lng <= -73.9)) bad('outside Manhattan');
+  for (const k of ['score', 'confidence']) if (!(p[k] >= 0 && p[k] <= 1)) bad(`${k} outside 0–1`);
+  if (![1, 2, 3, 4].includes(p.priceLevel)) bad('priceLevel must be 1–4');
+  if (!['open', 'closed', 'unsure'].includes(p.status)) bad('unknown status');
+  if (p.verdict?.length > (p.researched ? 240 : 200)) bad(`verdict is ${p.verdict.length} characters`);
+  if (p.researched) {
+    if (!(p.sources?.length >= 4)) bad('a researched summary needs at least 4 sources');
+    if (p.sources?.some((s) => /\/search[/?]/.test(s.url))) bad('a researched summary must link pages, not searches');
+    if (new Set(p.sources?.map((s) => s.url)).size !== p.sources?.length) bad('duplicate source');
+  }
+  for (const s of p.sources ?? []) if (!/^https?:\/\//.test(s.url)) bad(`bad source URL ${s.url}`);
+  if (new Set(p.sources?.map((s) => s.publisher)).size < 2 && p.confidence >= 0.5) bad('fewer than 2 publishers needs confidence below 0.5');
+}
+if (errors.length) { console.error(errors.join('\n')); process.exit(1); }
+console.log(`OK: ${data.places.length} places`);

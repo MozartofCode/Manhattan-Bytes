@@ -1,0 +1,112 @@
+{
+ "date": "2026-12-13",
+ "startedAt": "2026-12-13T09:00:00Z",
+ "finishedAt": "2026-12-13T09:37:00Z",
+ "sample": true,
+ "stats": {
+  "searches": 5,
+  "pagesRead": 5,
+  "placesAdded": 3,
+  "placesUpdated": 4,
+  "closuresFlagged": 1
+ },
+ "events": [
+  {
+   "t": "09:00:08",
+   "type": "read",
+   "text": "Read the queue: 3 places waiting, 6 due for a refresh"
+  },
+  {
+   "t": "09:00:41",
+   "type": "search",
+   "text": "Searched for late-night ramen in the East Village"
+  },
+  {
+   "t": "09:02:10",
+   "type": "read",
+   "text": "Read a thread comparing Ippudo with newer ramen shops"
+  },
+  {
+   "t": "09:03:25",
+   "type": "update",
+   "text": "Refreshed Ippudo. Verdict unchanged, confidence up",
+   "placeId": "ippudo-east-village"
+  },
+  {
+   "t": "09:05:02",
+   "type": "search",
+   "text": "Searched for Mama's Too reviews from this year"
+  },
+  {
+   "t": "09:06:47",
+   "type": "read",
+   "text": "Read two local pizza roundups"
+  },
+  {
+   "t": "09:08:19",
+   "type": "add",
+   "text": "Added Mama's Too in Morningside Heights",
+   "placeId": "mamas-too-morningside-heights"
+  },
+  {
+   "t": "09:10:33",
+   "type": "search",
+   "text": "Searched for cheap lunch near Times Square"
+  },
+  {
+   "t": "09:14:20",
+   "type": "add",
+   "text": "Added Margon, a Cuban counter on West 46th",
+   "placeId": "margon-midtown"
+  },
+  {
+   "t": "09:17:05",
+   "type": "search",
+   "text": "Checked whether Barney Greengrass changed its hours"
+  },
+  {
+   "t": "09:18:31",
+   "type": "update",
+   "text": "Refreshed Barney Greengrass. Brunch lines noted",
+   "placeId": "barney-greengrass-upper-west-side"
+  },
+  {
+   "t": "09:21:12",
+   "type": "search",
+   "text": "Searched for uptown rotisserie chicken"
+  },
+  {
+   "t": "09:23:40",
+   "type": "add",
+   "text": "Added Malecon in Washington Heights",
+   "placeId": "malecon-washington-heights"
+  },
+  {
+   "t": "09:26:08",
+   "type": "read",
+   "text": "Compared tasting menus. Sources disagree on value"
+  },
+  {
+   "t": "09:27:55",
+   "type": "update",
+   "text": "Refreshed Atomix. Confidence lowered slightly",
+   "placeId": "atomix-nomad"
+  },
+  {
+   "t": "09:31:14",
+   "type": "closure",
+   "text": "One queued place looks closed. Left it off the map"
+  },
+  {
+   "t": "09:33:02",
+   "type": "update",
+   "text": "Refreshed Via Carota. Added the svizzerina to Order this",
+   "placeId": "via-carota-west-village"
+  },
+  {
+   "t": "09:36:27",
+   "type": "read",
+   "text": "Checked every new link and saved the results"
+  }
+ ]
+}

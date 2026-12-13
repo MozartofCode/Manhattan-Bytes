@@ -1,0 +1,18 @@
+export type CuisineGroup =
+  | 'italian-pizza' | 'asian' | 'american-deli' | 'latin-mexican'
+  | 'mideast-med' | 'cafe-dessert' | 'bar-drinks' | 'other';
+
+export interface Source { title: string; url: string; publisher: string; retrievedAt: string }
+
+export interface Place {
+  id: string; osmId?: string; name: string; lat: number; lng: number;
+  neighborhood: string; address: string; group: CuisineGroup; cuisine: string[];
+  priceLevel: number; verdict: string;
+  /** The summary was written from its sources, rather than being placeholder text. */
+  researched?: boolean; orderThis: string[]; skipThis: string[];
+  tags: string[]; vibe: string[]; bestFor: string[]; openingHours?: string; hoursSource?: string;
+  score: number; confidence: number; sources: Source[];
+  firstResearchedAt: string; lastResearchedAt: string; status: 'open' | 'closed' | 'unsure';
+}
+
+export interface CuratedFile { updatedAt: string; sample?: boolean; places: Place[] }

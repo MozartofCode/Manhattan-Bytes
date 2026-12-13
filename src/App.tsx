@@ -1,0 +1,285 @@
+import { useCallback, useEffect, useMemo, useRef, useState, type KeyboardEvent } from 'react';
+import { AnimatePresence, motion } from 'motion/react';
+import { Clock, List, LoaderCircle, LocateFixed, Maximize, Minus, PanelLeftClose, Plus, SlidersHorizontal } from 'lucide-react';
+import curated from '../data/curated.json';
+import { createSearch, parse, without, type Facet } from './lib/search.ts';
+import type { CuisineGroup, CuratedFile } from './lib/types.ts';
+import { useReducedMotion, useViewport } from './lib/useViewport.ts';
+import { MapView, type MapHandle } from './components/MapView.tsx';
+import { CuisineLamps, MoodChips, SearchInput, Tokens } from './components/Controls.tsx';
+import { VibeSlider } from './components/VibeSlider.tsx';
+import { PAGE, ResultsRail, countText } from './components/ResultsRail.tsx';
+import { CityClock } from './components/CityClock.tsx';
+import { clock, nycNow, openStatus, type Moment } from './lib/hours.ts';
+import { skyAt, sunTimes } from './lib/sky.ts';
+import { CrowdKey } from './components/CrowdKey.tsx';
+import { HOME_TITLE, idFromPath, pathFor } from './lib/links.ts';
+import { nearby, whereAmI, type Spot } from './lib/near.ts';
+import { useFresh } from './lib/fresh.ts';
+import { PlaceCard } from './components/PlaceCard.tsx';
+import { BottomSheet, snapHeight, type Snap } from './components/BottomSheet.tsx';
+
+const bundled = curated as unknown as CuratedFile;
+const linked = () => { const id = idFromPath(location.pathname); return bundled.places.some((p) => p.id === id) ? id : null; };
+
+const CREDITS: [string, string][] = [['OpenStreetMap', 'https://www.openstreetmap.org/copyright'], ['OpenMapTiles', 'https://openmaptiles.org/'], ['OpenFreeMap', 'https://openfreemap.org/']];
+const Credits = ({ className = '' }) => (
+  <p className={`text-[12px] leading-relaxed text-dim ${className}`}>
+    {bundled.sample ? 'Preview: crowd levels are samples, not live.' : 'Refreshed nightly by an AI research agent. Always check sources.'} Map data © {CREDITS.map(([n, u], i) => <span key={n}>{i > 0 && ', '}<a className="underline decoration-white/20 underline-offset-2 hover:text-text" href={u} target="_blank" rel="noreferrer">{n}</a></span>)}
+  </p>
+);
+
+export function App() {
+  const data = useFresh(bundled);
+  const search = useMemo(() => createSearch(data.places), [data]);
+  const { vw, vh } = useViewport();
+  const reducedMotion = useReducedMotion();
+  const mobile = vw < 1000; // two side panels need about this much room
+  const [query, setQuery] = useState('');
+  const [settled, setSettled] = useState('');
+  const [vibe, setVibe] = useState(0);
+  const [group, setGroup] = useState<CuisineGroup | null>(null);
+  const [selectedId, setSelectedId] = useState<string | null>(linked);
+  const [hoveredId, setHoveredId] = useState<string | null>(null);
+  const [tray, setTray] = useState(false);
+  const [listOpen, setListOpen] = useState(true);
+  const [shown, setShown] = useState(PAGE);
+  const [snap, setSnap] = useState<Snap>(selectedId ? 'half' : 'peek');
+  const [live, setLive] = useState(nycNow);
+  const [visit, setVisit] = useState<Moment | null>(null);
+  const [dial, setDial] = useState(false);
+  const [here, setHere] = useState<Spot | null>(null); // in memory only, gone when the page closes
+  const [locating, setLocating] = useState(false);
+  const [trouble, setTrouble] = useState<string | null>(null);
+  const input = useRef<HTMLInputElement>(null);
+  const map = useRef<MapHandle>(null);
+  const railBox = useRef<HTMLDivElement>(null);
+
+  // Let typing settle before the map moves; clicks apply immediately.
+  useEffect(() => { const t = setTimeout(() => setSettled(query), 220); return () => clearTimeout(t); }, [query]);
+  const apply = useCallback((q: string) => { setQuery(q); setSettled(q); setSelectedId(null); setShown(PAGE); }, []);
+
+  // New York time, unless the visitor dragged the clock somewhere else.
+  useEffect(() => {
+    const read = () => setLive((was) => { const is = nycNow(); return is.minute === was.minute && is.day === was.day ? was : is; });
+    const t = setInterval(read, 10_000);
+    document.addEventListener('visibilitychange', read);
+    return () => { clearInterval(t); document.removeEventListener('visibilitychange', read); };
+  }, []);
+  const now = visit ?? live;
+  const sun = useMemo(() => sunTimes(), [live.day]);
+  const sky = useMemo(() => skyAt(now.minute, sun), [now.minute, sun]);
+  const openCount = useMemo(() => data.places.filter((p) => openStatus(p.openingHours, now)?.open).length, [data, now]);
+
+  const result = useMemo(() => {
+    const found = search(settled, vibe, group, now);
+    if (!here) return found;
+    const near = nearby(found.active ? found.matches : data.places.filter((p) => p.status !== 'closed'), here, now);
+    return { ...found, active: true, matches: near.matches, note: near.note ?? found.note };
+  }, [search, data, settled, vibe, group, now, here]);
+  const parsed = useMemo(() => parse(query), [query]);
+  useEffect(() => { setShown(PAGE); setHoveredId(null); railBox.current?.scrollTo({ top: 0 }); }, [settled, group, vibe, here]);
+  const selected = useMemo(() => data.places.find((p) => p.id === selectedId) ?? null, [data, selectedId]);
+
+  // The address bar follows the open card, and Back and Forward walk through the cards seen.
+  const landed = useRef(false);
+  useEffect(() => {
+    const to = pathFor(selectedId);
+    if (location.pathname.replace(/(.)\/$/, '$1') !== to) history[landed.current ? 'pushState' : 'replaceState'](null, '', to);
+    landed.current = true;
+    document.title = selected ? `${selected.name}, ${selected.neighborhood} | ${HOME_TITLE}` : HOME_TITLE;
+  }, [selectedId, selected]);
+  useEffect(() => {
+    const back = () => { const id = linked(); setSelectedId(id); setHoveredId(null); if (id) { setTray(false); setSnap('half'); } };
+    window.addEventListener('popstate', back);
+    return () => window.removeEventListener('popstate', back);
+  }, []);
+
+  const near = async () => {
+    setTrouble(null);
+    if (here) { setHere(null); return; }
+    setLocating(true);
+    try {
+      setHere(await whereAmI()); setSelectedId(null); setTray(false); setListOpen(true); setShown(PAGE);
+      setSnap((s) => (s === 'peek' ? 'half' : s));
+    } catch (e) { setTrouble((e as Error).message); } finally { setLocating(false); }
+  };
+  useEffect(() => { if (!trouble) return; const t = setTimeout(() => setTrouble(null), 7000); return () => clearTimeout(t); }, [trouble]);
+
+  const open = useCallback((id: string | null) => {
+    setSelectedId(id); setHoveredId(null);
+    if (id) { setTray(false); setSnap('half'); }
+  }, []);
+  const close = useCallback(() => { setSelectedId(null); if (!mobile) input.current?.focus({ preventScroll: true }); }, [mobile]);
+  const clear = () => { apply(''); setVibe(0); setGroup(null); setHere(null); setSnap('peek'); if (!mobile) input.current?.focus(); };
+  const toggle = (s: string) => {
+    const f = parse(query).facets.find((x) => x.text === s.toLowerCase());
+    apply(f ? without(query, f) : `${query.trim()} ${s.toLowerCase()}`.trim());
+    if (!f) setSnap((v) => (v === 'peek' ? 'half' : v));
+  };
+
+  useEffect(() => {
+    const on = (e: globalThis.KeyboardEvent) => {
+      const typing = e.target instanceof HTMLInputElement && e.target.type !== 'range';
+      if (e.key === '/' && !typing) { e.preventDefault(); input.current?.focus(); input.current?.select(); }
+      if (e.key === 'Escape') {
+        if (tray) setTray(false);
+        else if (selectedId) close();
+        else if (typing && query) apply('');
+      }
+    };
+    window.addEventListener('keydown', on);
+    return () => window.removeEventListener('keydown', on);
+  }, [tray, selectedId, query, close, apply]);
+
+  const onInputKey = (e: KeyboardEvent<HTMLInputElement>) => {
+    const list = result.matches.slice(0, shown);
+    if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+      if (!list.length) return;
+      e.preventDefault();
+      const i = list.findIndex((p) => p.id === hoveredId);
+      const n = e.key === 'ArrowDown' ? (i + 1) % list.length : (i <= 0 ? list.length : i) - 1;
+      setHoveredId(list[n].id);
+    } else if (e.key === 'Enter') {
+      if (hoveredId) open(hoveredId);
+      else { setSettled(query); if (mobile) { input.current?.blur(); setSnap('half'); } }
+    }
+  };
+
+  const insets = mobile
+    ? { top: 104, right: 54, left: 10, bottom: snapHeight(snap === 'full' ? 'half' : snap, vh) + (dial ? 132 : 44) }
+    : { top: 126, bottom: 88, left: result.active && listOpen ? 352 : 24, right: selectedId ? 404 : 24 };
+
+  const changeVibe = (v: number) => { setVibe(v); setSelectedId(null); };
+  const changeGroup = (g: CuisineGroup | null) => { setGroup(g); setSelectedId(null); if (g) setSnap((s) => (s === 'peek' ? 'half' : s)); };
+  const field = (className: string) => (
+    <SearchInput
+      className={className} query={query} clearable={Boolean(query) || vibe !== 0 || group !== null || here !== null} inputRef={input}
+      hasResults={result.matches.length > 0} activeOption={hoveredId && result.active ? `opt-${hoveredId}` : undefined}
+      onQuery={(q) => { setQuery(q); setSelectedId(null); setTray(false); }} onClear={clear} onKeyDown={onInputKey}
+      onFocus={() => { if (mobile) setSnap('full'); }}
+    />
+  );
+  const timepiece = (className: string, onClose?: () => void) => <CityClock onClose={onClose} now={now} live={live} away={Boolean(visit)} sun={sun} openCount={openCount} onChange={setVisit} className={className} />;
+  const tokens = (className: string) => <Tokens away={Boolean(visit)} parsed={parsed} onRemove={(f: Facet) => apply(without(query, f))} className={className} />;
+  const hide = !mobile && <button type="button" className="icon-btn -mr-2 shrink-0" onClick={() => setListOpen(false)} aria-label="Hide the list" title="Hide the list"><PanelLeftClose size={17} /></button>;
+  const rail = result.active && (
+    <ResultsRail here={here} now={now} action={hide} result={result} shown={shown} hoveredId={hoveredId} selectedId={selectedId} onHover={setHoveredId} onSelect={open} onMore={() => setShown((n) => n + PAGE)} onTry={apply} />
+  );
+  const tuned = vibe !== 0 || parsed.facets.some((f) => f.kind === 'mood');
+  const card = selected && <PlaceCard now={now} away={Boolean(visit)} place={selected} sample={Boolean(data.sample)} mobile={mobile} onClose={mobile ? () => setSelectedId(null) : close} />;
+  const nearLabel = here ? 'Stop showing what’s near me' : 'Near me: open and not packed';
+  const nearIcon = locating ? <LoaderCircle aria-hidden size={16} className="animate-spin" /> : <LocateFixed aria-hidden size={16} />;
+  const enter = reducedMotion ? { initial: false as const, animate: {}, exit: { opacity: 0 } } : {
+    initial: { opacity: 0, y: 18, filter: 'blur(10px)' }, animate: { opacity: 1, y: 0, filter: 'blur(0px)' }, exit: { opacity: 0, y: 10, filter: 'blur(6px)', transition: { duration: 0.14 } },
+  };
+  const spring = { type: 'spring', stiffness: 340, damping: 34 } as const;
+
+  return (
+    <main className="relative h-dvh w-full overflow-hidden">
+      <MapView ref={map} places={data.places} matches={result.active ? result.matches : null} here={here} searchKey={`${settled}|${vibe}|${group}|${here ? `${here.lat},${here.lng}` : ''}`} now={now} sky={sky} selected={selected} hoveredId={hoveredId} insets={insets} frameKey={mobile ? `${dial}` : `${listOpen}`} reducedMotion={reducedMotion} onSelect={(id) => { setTray(false); if (id || selectedId) open(id); }} onHover={setHoveredId} />
+
+      {mobile ? (
+        <>
+          <header className="pointer-events-none absolute inset-x-0 top-0 z-10 flex items-center justify-between bg-gradient-to-b from-ink/90 to-transparent px-4 pt-3 pb-8">
+            <h1 className="font-display text-[21px]">Manhattan Bytes</h1>
+            <CrowdKey className="absolute top-12 left-4 !gap-3 !text-[12px]" />
+          </header>
+          {snap !== 'full' && (
+            <div className="absolute inset-x-3 z-10 flex gap-2" style={{ bottom: snapHeight(snap, vh) + 30 }}>
+              {dial ? timepiece('w-full', () => setDial(false)) : (
+                <button type="button" onClick={() => setDial(true)} className="glass flex h-11 items-center gap-2 rounded-full px-4 text-[14px] tabular-nums" aria-label={`${clock(now.minute)} in New York, ${openCount} open. Change the time.`}>
+                  <Clock aria-hidden size={16} style={{ color: sky.shore }} />{clock(now.minute)}<span className="text-dim">{openCount} open</span>
+                </button>
+              )}
+              {!dial && (
+                <button type="button" onClick={near} disabled={locating} aria-pressed={here !== null} aria-label={nearLabel} className={`glass flex h-11 items-center gap-2 rounded-full px-4 text-[14px] ${here ? '!border-accent-soft !bg-accent' : ''}`}>
+                  {nearIcon}Near me
+                </button>
+              )}
+            </div>
+          )}
+          {snap !== 'full' && (
+            <p className="absolute left-4 z-10 text-[11px] text-dim" style={{ bottom: snapHeight(snap, vh) + 8 }}>© <a href={CREDITS[0][1]} target="_blank" rel="noreferrer">OpenStreetMap</a>, <a href={CREDITS[1][1]} target="_blank" rel="noreferrer">OpenMapTiles</a></p>
+          )}
+          <BottomSheet snap={snap} vh={vh} reducedMotion={reducedMotion} onSnap={setSnap}>
+            {card ? <div className="min-h-0 flex-1">{card}</div> : (
+              <div className="scroll-quiet min-h-0 flex-1 overflow-y-auto overscroll-contain">
+                <div className="flex flex-col gap-4 px-5 pt-1 pb-1">
+                  {field('h-14')}
+                  {tokens('-mt-1')}
+                  <CuisineLamps group={group} onGroup={changeGroup} />
+                  <div className="scroll-none -mx-5 flex gap-2 overflow-x-auto px-5"><MoodChips away={Boolean(visit)} parsed={parsed} onToggle={toggle} /></div>
+                  <VibeSlider value={vibe} onChange={changeVibe} />
+                </div>
+                {rail}
+                <Credits className="px-5 py-4" />
+              </div>
+            )}
+          </BottomSheet>
+        </>
+      ) : (
+        <>
+          <div className="pointer-events-none absolute inset-x-5 top-5 bottom-[104px] z-10 flex flex-col gap-3">
+            <header className="glass pointer-events-auto mx-auto w-full max-w-[1180px] shrink-0 rounded-[22px]">
+              <div className="flex items-center gap-4 py-2 pr-3 pl-5 xl:gap-6">
+                <h1 className="shrink-0 font-display text-[21px] leading-none tracking-[-0.01em] xl:text-[24px]">Manhattan Bytes</h1>
+                {field('h-12 min-w-0 flex-1')}
+                <CuisineLamps group={group} onGroup={changeGroup} className="w-[376px] shrink-0" />
+                <button type="button" className="chip !h-11 !px-4" aria-pressed={here !== null} aria-label={nearLabel} title={nearLabel} disabled={locating} onClick={near}>
+                  {nearIcon}<span className="hidden xl:inline">Near me</span>
+                </button>
+                <button type="button" className="chip relative !h-11 !px-4 xl:-ml-3" aria-expanded={tray} aria-controls="tray" aria-pressed={tray} onClick={() => setTray((t) => !t)}>
+                  <SlidersHorizontal aria-hidden size={16} />Mood
+                  {tuned && !tray && <span className="absolute -top-0.5 right-1 size-2.5 rounded-full bg-accent-soft shadow-[0_0_10px_var(--accent)]"><span className="sr-only">, filters on</span></span>}
+                </button>
+              </div>
+              <AnimatePresence initial={false}>
+                {tray && (
+                  <motion.div id="tray" className="overflow-hidden" initial={reducedMotion ? false : { height: 0, opacity: 0 }} animate={{ height: 'auto', opacity: 1 }} exit={{ height: 0, opacity: 0 }} transition={reducedMotion ? { duration: 0 } : { type: 'spring', stiffness: 420, damping: 40 }}>
+                    <div className="flex items-center gap-6 border-t border-line px-5 py-3.5">
+                      <div className="flex flex-1 flex-wrap gap-1.5 [&>.chip]:px-[11px] [&>.chip]:text-[13px]"><MoodChips away={Boolean(visit)} parsed={parsed} onToggle={toggle} /></div>
+                      <div className="w-52 shrink-0"><VibeSlider value={vibe} onChange={changeVibe} /></div>
+                    </div>
+                  </motion.div>
+                )}
+              </AnimatePresence>
+            </header>
+
+            <div className="flex min-h-0 flex-1 items-start justify-between">
+              <AnimatePresence mode="popLayout" initial={false}>
+                {rail && listOpen && (
+                  <motion.div key="rail" ref={railBox} {...enter} transition={spring} className="glass scroll-quiet pointer-events-auto max-h-full w-[328px] overflow-y-auto overscroll-contain rounded-[20px]">
+                    {tokens('px-5 pt-4')}{rail}
+                  </motion.div>
+                )}
+                {rail && !listOpen && (
+                  <motion.button key="show" type="button" {...enter} transition={spring} onClick={() => setListOpen(true)} className="glass pointer-events-auto flex h-11 items-center gap-2.5 rounded-full px-4 text-[14px] hover:border-white/20">
+                    <List aria-hidden size={17} />Show {countText(result.matches.length)}
+                  </motion.button>
+                )}
+              </AnimatePresence>
+              <div className="ml-auto flex h-full w-[372px] flex-col">
+                <AnimatePresence mode="popLayout">
+                  {selected && <motion.div key={selected.id} {...enter} transition={spring} className="glass pointer-events-auto flex max-h-full min-h-0 flex-col overflow-hidden rounded-[20px] [&>article]:h-auto [&>article]:min-h-0">{card}</motion.div>}
+                </AnimatePresence>
+              </div>
+            </div>
+          </div>
+
+          <div className="absolute right-5 bottom-5 z-10 flex items-center gap-3">
+            <CrowdKey className="glass h-11 rounded-full px-4" />
+            <div className="glass flex h-11 items-center rounded-full px-1">
+              <button type="button" className="icon-btn" aria-label="Zoom out" onClick={() => map.current?.zoom(-0.8)}><Minus size={17} /></button>
+              <button type="button" className="icon-btn" aria-label="Zoom in" onClick={() => map.current?.zoom(0.8)}><Plus size={17} /></button>
+              <button type="button" className="icon-btn" aria-label="Show the whole island" title="Show the whole island" onClick={() => { setSelectedId(null); map.current?.home(); }}><Maximize size={16} /></button>
+            </div>
+          </div>
+          {timepiece('absolute bottom-[34px] left-5 z-10 w-[min(600px,calc(100vw-560px))]')}
+          <Credits className="absolute bottom-2 left-6 z-[5]" />
+        </>
+      )}
+      {trouble && <p role="alert" className="glass absolute top-28 left-1/2 z-20 w-max max-w-[calc(100vw-32px)] -translate-x-1/2 rounded-2xl px-5 py-3 text-[14.5px] text-text">{trouble}</p>}
+    </main>
+  );
+}

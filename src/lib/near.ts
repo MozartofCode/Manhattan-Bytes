@@ -1,0 +1,42 @@
+import type { Place } from './types.ts';
+import type { Moment } from './hours.ts';
+import { openStatus } from './hours.ts';
+import { crowdAt } from './crowd.ts';
+
+export interface Spot { lat: number; lng: number }
+
+export const metresBetween = (a: Spot, b: Spot) => Math.hypot((a.lng - b.lng) * 84300, (a.lat - b.lat) * 111000);
+/** Straight-line distance, stretched for the street grid, at an ordinary walking pace. */
+export const walkMinutes = (a: Spot, b: Spot) => Math.max(1, Math.round((metresBetween(a, b) * 1.3) / 80));
+export const distanceText = (a: Spot, b: Spot) => {
+  const min = walkMinutes(a, b);
+  return min <= 45 ? `${min} min walk` : `${(metresBetween(a, b) / 1609).toFixed(1)} mi`;
+};
+
+const REACH = 20; // minutes on foot
+const ENOUGH = 3;
+
+/** Open, not packed, and close: the nearest first. */
+export function nearby(list: Place[], here: Spot, now: Moment): { matches: Place[]; note?: string } {
+  const by = [...list].sort((a, b) => metresBetween(a, here) - metresBetween(b, here));
+  // "Open" must be known, not assumed, before we send someone walking.
+  const good = by.filter((p) => openStatus(p.openingHours, now)?.open === true && crowdAt(p, now)?.name !== 'packed');
+  if (!good.length) return { matches: by, note: by.length ? 'Everything here is packed or closed. Nearest first.' : undefined };
+  const close = good.filter((p) => walkMinutes(p, here) <= REACH);
+  if (close.length >= ENOUGH) return { matches: close };
+  const some = good.slice(0, 8);
+  return { matches: some, note: close.length ? 'Not much within a 20 minute walk, so some are farther.' : 'Nothing within a 20 minute walk. These are the nearest.' };
+}
+
+/**
+ * Asks the browser once where the visitor is. The answer stays in this page's memory:
+ * it is never saved, never put in a link, and we never receive it.
+ */
+export const whereAmI = () => new Promise<Spot>((ok, no) => {
+  if (!('geolocation' in navigator)) { no(new Error('This browser can’t share a location.')); return; }
+  navigator.geolocation.getCurrentPosition(
+    (p) => ok({ lat: p.coords.latitude, lng: p.coords.longitude }),
+    (e) => no(new Error(e.code === e.PERMISSION_DENIED ? 'Location is turned off for this site. Try searching a neighborhood instead.' : 'Couldn’t find where you are. Try again, or search a neighborhood.')),
+    { enableHighAccuracy: true, timeout: 12_000, maximumAge: 60_000 },
+  );
+});
