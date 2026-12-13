@@ -173,7 +173,7 @@ export function App() {
   const ideas = picks.length > 0 && <Picks picks={picks} now={now} away={Boolean(visit)} mobile={mobile} hoveredId={hoveredId} selectedId={selectedId} action={hide} onHover={setHoveredId} onSelect={open} onOthers={() => setTurn((n) => n + 1)} />;
   const side = rail || ideas;
   const tuned = vibe !== 0 || parsed.facets.some((f) => f.kind === 'mood');
-  const card = selected && <PlaceCard here={here} others={data.places} onOpen={open} now={now} live={live} away={Boolean(visit)} place={selected} mobile={mobile} onClose={mobile ? () => setSelectedId(null) : close} />;
+  const card = selected && <PlaceCard here={here} others={data.places} onOpen={open} onMore={() => setSnap('full')} now={now} live={live} away={Boolean(visit)} place={selected} mobile={mobile} onClose={mobile ? () => setSelectedId(null) : close} />;
   const nearLabel = here ? 'Stop showing what’s near me' : 'Near me: open and not packed';
   const nearIcon = locating ? <LoaderCircle aria-hidden size={16} className="animate-spin" /> : <LocateFixed aria-hidden size={16} />;
   const enter = reducedMotion ? { initial: false as const, animate: {}, exit: { opacity: 0 } } : {

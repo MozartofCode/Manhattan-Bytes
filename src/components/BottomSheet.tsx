@@ -4,7 +4,7 @@ import { animate, motion, useDragControls, useMotionValue, useTransform } from '
 export type Snap = 'peek' | 'half' | 'full';
 export const PEEK = 232;
 /** Visible height of each snap point, in px. */
-export const snapHeight = (s: Snap, vh: number) => (s === 'peek' ? PEEK : s === 'half' ? Math.round(vh * 0.56) : vh - 64);
+export const snapHeight = (s: Snap, vh: number) => (s === 'peek' ? PEEK : s === 'half' ? Math.max(Math.round(vh * 0.56), Math.min(500, vh - 220)) : vh - 64);
 
 interface Props { snap: Snap; vh: number; reducedMotion: boolean; onSnap(s: Snap): void; children: ReactNode }
 

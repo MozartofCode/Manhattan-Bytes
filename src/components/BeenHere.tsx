@@ -14,7 +14,8 @@ export function BeenHere({ mine, tally, open, saved, onChange }: Props) {
   );
   const undo = (what: 'busy' | 'again') => <button type="button" className="h-10 rounded-lg px-2 text-[13.5px] text-dim underline decoration-white/25 underline-offset-2 hover:text-text" aria-label={what === 'busy' ? 'Undo your crowd answer' : 'Undo your answer about going back'} onClick={() => onChange({ ...mine, [what]: undefined })}>Undo</button>;
   return (
-    <section aria-label="Tell others" className="mt-3 border-t border-line pt-2 text-[14.5px]">
+    <section aria-label="Tell others" className="mt-5 border-t border-line pt-2 text-[14.5px]">
+      {tally.live && <p className="pt-2 leading-tight text-dim"><span className="inline-block first-letter:uppercase" style={{ color: LEVELS.find((l) => l.name === tally.live!.level)!.color }}>{tally.live.level}</span>, say {tally.live.people} people there {tally.live.minutes < 1 ? 'just now' : `${tally.live.minutes} min ago`}</p>}
       {open && (busy
         ? row(<span role="status">You said it’s <span style={{ color: LEVELS.find((l) => l.name === busy.level)!.color }}>{busy.level}</span></span>, undo('busy'), 'How busy it is')
         : row('Here now?', LEVELS.map((l) => <button key={l.name} type="button" className={OPTION} onClick={() => onChange({ ...mine, busy: { level: l.name, at: Date.now() } })}><i aria-hidden className="size-2 rounded-full" style={{ background: l.color }} />{l.label}</button>), 'How busy is it right now?'))}

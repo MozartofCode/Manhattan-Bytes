@@ -10,6 +10,8 @@ export interface Place {
   priceLevel: number; verdict: string;
   /** The summary was written from its sources, rather than being placeholder text. */
   researched?: boolean;
+  /** Why you'd go, in one short phrase. */
+  line?: string;
   /** Both finish the sentence: "Go if …", "Skip if …". */
   goIf?: string; skipIf?: string;
   /** Short facts that can spoil a visit, like "Cash only". */
