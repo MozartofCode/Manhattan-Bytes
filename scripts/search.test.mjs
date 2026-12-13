@@ -151,3 +151,26 @@ test('picks: asking for others changes them, and the meal follows the clock', ()
   assert.deepEqual([540, 750, 900, 1140, 1380, 60].map((minute) => occasionAt({ day: 3, minute }).name), ['breakfast', 'lunch', 'an afternoon stop', 'dinner', 'a late night', 'a late night']);
   assert.equal(occasionAt({ day: 6, minute: 720 }).name, 'brunch');
 });
+
+const { tally, asReports, fresh, load, save } = await import('../src/lib/reports.ts');
+test('answers: nothing shows until enough people agree, and crowd news expires', () => {
+  const now = 1e12; const min = 60_000;
+  const votes = (yes, no) => [...Array(yes).fill(true), ...Array(no).fill(false)].map((again) => ({ at: now - 9 * 864e5, again }));
+  assert.equal(tally(votes(3, 1), now).again, null);
+  assert.deepEqual(tally(votes(4, 1), now).again, { yes: 4, total: 5 });
+  const busy = (level, ago) => ({ at: now - ago * min, busy: level });
+  assert.equal(tally([busy('packed', 5)], now).live, null);
+  assert.deepEqual(tally([busy('packed', 20), busy('quiet', 3), busy('packed', 8)], now).live, { level: 'packed', people: 2, minutes: 8 });
+  assert.equal(tally([busy('packed', 70), busy('packed', 61)], now).live, null);
+  assert.equal(fresh({ busy: { level: 'quiet', at: now - 61 * min } }, now), undefined);
+  assert.equal(asReports({ busy: { level: 'quiet', at: now }, again: { yes: true, at: now } }).length, 2);
+});
+test('answers: kept per place, undone cleanly, and broken storage is survived', () => {
+  const box = new Map();
+  Object.defineProperty(globalThis, 'localStorage', { configurable: true, value: { getItem: (k) => box.get(k) ?? null, setItem: (k, v) => box.set(k, v) } });
+  assert.ok(save('a', { again: { yes: true, at: 1 } })); assert.equal(load('a').again.yes, true); assert.deepEqual(load('b'), {});
+  save('a', {}); assert.deepEqual(load('a'), {});
+  for (const k of box.keys()) box.set(k, '{nope'); assert.deepEqual(load('a'), {});
+  Object.defineProperty(globalThis, 'localStorage', { configurable: true, get() { throw new Error('blocked'); } });
+  assert.deepEqual(load('a'), {}); assert.equal(save('a', { again: { yes: true, at: 1 } }), false);
+});

@@ -1,15 +1,17 @@
 import { type ReactNode, useEffect, useRef, useState } from 'react';
 import { ArrowRight, ArrowUpRight, Check, ChevronDown, ChevronLeft, Globe, Navigation, Phone, Share, X } from 'lucide-react';
 import type { Place } from '../lib/types.ts';
-import { CLOSED_COLOR, CROWD_IS_SAMPLE, bestTime, crowdAt, crowdDay, type Slot } from '../lib/crowd.ts';
+import { CLOSED_COLOR, CROWD_IS_SAMPLE, LEVELS, bestTime, crowdAt, crowdDay, type Slot } from '../lib/crowd.ts';
 import { cuisineLabel } from '../lib/format.ts';
 import { clock, openStatus, type Moment } from '../lib/hours.ts';
 import { backup, distanceText, walkMinutes, type Spot } from '../lib/near.ts';
+import { EXAMPLE, asReports, exampleAnswers, load, save, tally, type Mine } from '../lib/reports.ts';
+import { BeenHere } from './BeenHere.tsx';
 import { CrowdDay } from './CrowdDay.tsx';
 import { pathFor } from '../lib/links.ts';
 import { Price } from './Price.tsx';
 
-interface Props { now: Moment; away: boolean; here: Spot | null; place: Place; mobile: boolean; others: Place[]; onClose(): void; onOpen(id: string): void }
+interface Props { now: Moment; /** The real time, whatever the time slider says. */ live: Moment; away: boolean; here: Spot | null; place: Place; mobile: boolean; others: Place[]; onClose(): void; onOpen(id: string): void }
 
 const ACTION = 'flex h-[54px] min-w-0 flex-1 flex-col items-center justify-center gap-1 rounded-xl text-[12.5px] leading-none transition-[filter,background-color]';
 const QUIET = `${ACTION} bg-white/[0.07] hover:bg-white/[0.13]`;
@@ -17,7 +19,7 @@ const QUIET = `${ACTION} bg-white/[0.07] hover:bg-white/[0.13]`;
 const dish = (s: string) => s.replace(/\s*\(.*\)/, '');
 
 /** One glance, one decision: can I get in, is it for me, how do I go. The evidence is folded away. */
-export function PlaceCard({ now, away, here, place: p, mobile, others, onClose, onOpen }: Props) {
+export function PlaceCard({ now, live, away, here, place: p, mobile, others, onClose, onOpen }: Props) {
   const crowd = crowdAt(p, now); const today = crowdDay(p, now);
   const instead = crowd?.name === 'packed' ? backup(p, others, now) : null;
   const insteadCrowd = instead && crowdAt(instead, now);
@@ -26,6 +28,12 @@ export function PlaceCard({ now, away, here, place: p, mobile, others, onClose, 
   const [copied, setCopied] = useState(false);
   const [peek, setPeek] = useState<Slot | null>(null);
   useEffect(() => { ref.current?.focus({ preventScroll: true }); ref.current?.scrollTo({ top: 0 }); setCopied(false); setPeek(null); }, [p.id]);
+  const [mine, setMine] = useState<Mine>(() => load(p.id));
+  const [saved, setSaved] = useState(true);
+  useEffect(() => { setMine(load(p.id)); }, [p.id]);
+  const answer = (m: Mine) => { setMine(m); setSaved(save(p.id, m)); };
+  const liveCrowd = crowdAt(p, live);
+  const said = tally([...asReports(mine), ...(EXAMPLE ? exampleAnswers(p.id, liveCrowd) : [])], Date.now());
   const shown = peek ? peek.crowd : crowd; const color = shown?.color ?? CLOSED_COLOR;
   const when = peek && !peek.now ? `at ${clock(peek.minute)}` : away ? `at ${clock(now.minute)}` : 'now';
 
@@ -56,6 +64,9 @@ export function PlaceCard({ now, away, here, place: p, mobile, others, onClose, 
             </div>
             {today.some((s) => !s.past && s.crowd) && <CrowdDay slots={today} peek={peek} onPeek={setPeek} />}
           </div>
+          {said.live && !away && (
+            <p className="border-t border-line px-3.5 py-2 text-[14px] leading-snug text-dim"><span style={{ color: LEVELS.find((l) => l.name === said.live!.level)!.color }}><span className="inline-block first-letter:uppercase">{said.live.level}</span></span>, say {said.live.people} people there {said.live.minutes < 1 ? 'just now' : `${said.live.minutes} min ago`}</p>
+          )}
           {instead && insteadCrowd && (
             <button type="button" onClick={() => onOpen(instead.id)} className="group/try flex min-h-11 w-full items-center justify-between gap-3 rounded-b-2xl border-t border-line px-3.5 py-2 text-left text-[14px] leading-snug transition-colors hover:bg-white/5">
               <span className="min-w-0"><span className="text-dim">Try </span><span className="text-[15px]">{instead.name}</span><span className="text-dim">, <span style={{ color: insteadCrowd.color }}>{insteadCrowd.name}</span>, {walkMinutes(p, instead)} min away</span></span>
@@ -85,7 +96,9 @@ export function PlaceCard({ now, away, here, place: p, mobile, others, onClose, 
           <button type="button" className={QUIET} onClick={share} aria-label={copied ? 'Link copied' : `Share ${p.name}`}>{copied ? <><Check aria-hidden size={17} />Copied</> : <><Share aria-hidden size={17} />Share</>}</button>
         </div>
 
-        <details key={p.id} className="group mt-2 text-[14px] text-dim">
+        <BeenHere mine={mine} tally={said} open={openStatus(p.openingHours, live)?.open !== false} saved={saved} onChange={answer} />
+
+        <details key={p.id} className="group mt-1 text-[14px] text-dim">
           <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between rounded-md hover:text-text [&::-webkit-details-marker]:hidden">{p.researched ? 'What people say' : 'About this page'}<ChevronDown aria-hidden size={17} className="transition-transform group-open:rotate-180" /></summary>
           <div className="pb-3">
             {p.goIf && <p className="text-[15px] leading-[1.5] text-pretty text-text">{p.verdict}</p>}
