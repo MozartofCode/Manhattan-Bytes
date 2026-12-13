@@ -16,6 +16,8 @@ import { CrowdKey } from './components/CrowdKey.tsx';
 import { HOME_TITLE, idFromPath, pathFor } from './lib/links.ts';
 import { nearby, whereAmI, type Spot } from './lib/near.ts';
 import { useFresh } from './lib/fresh.ts';
+import { picksFor } from './lib/picks.ts';
+import { Picks } from './components/Picks.tsx';
 import { PlaceCard } from './components/PlaceCard.tsx';
 import { BottomSheet, snapHeight, type Snap } from './components/BottomSheet.tsx';
 
@@ -47,6 +49,7 @@ export function App() {
   const [snap, setSnap] = useState<Snap>(selectedId ? 'half' : 'peek');
   const [live, setLive] = useState(nycNow);
   const [visit, setVisit] = useState<Moment | null>(null);
+  const [turn, setTurn] = useState(0); // how many times they asked for other picks
   const [dial, setDial] = useState(false);
   const [here, setHere] = useState<Spot | null>(null); // in memory only, gone when the page closes
   const [locating, setLocating] = useState(false);
@@ -77,6 +80,7 @@ export function App() {
     const near = nearby(found.active ? found.matches : data.places.filter((p) => p.status !== 'closed'), here, now, !found.active); // a search may be for exactly that place
     return { ...found, active: true, matches: near.matches, note: near.note ?? found.note };
   }, [search, data, settled, vibe, group, now, here]);
+  const picks = useMemo(() => (result.active ? [] : picksFor(data.places, now, turn)), [data, now, turn, result.active]);
   const parsed = useMemo(() => parse(query), [query]);
   useEffect(() => { setShown(PAGE); setHoveredId(null); railBox.current?.scrollTo({ top: 0 }); }, [settled, group, vibe, here]);
   const selected = useMemo(() => data.places.find((p) => p.id === selectedId) ?? null, [data, selectedId]);
@@ -148,7 +152,7 @@ export function App() {
 
   const insets = mobile
     ? { top: 104, right: 54, left: 10, bottom: snapHeight(snap === 'full' ? 'half' : snap, vh) + (dial ? 132 : 44) }
-    : { top: 126, bottom: 88, left: result.active && listOpen ? 352 : 24, right: selectedId ? 404 : 24 };
+    : { top: 126, bottom: 88, left: (result.active || picks.length) && listOpen ? 352 : 24, right: selectedId ? 404 : 24 };
 
   const changeVibe = (v: number) => { setVibe(v); setSelectedId(null); };
   const changeGroup = (g: CuisineGroup | null) => { setGroup(g); setSelectedId(null); if (g) setSnap((s) => (s === 'peek' ? 'half' : s)); };
@@ -166,6 +170,8 @@ export function App() {
   const rail = result.active && (
     <ResultsRail here={here} now={now} action={hide} result={result} shown={shown} hoveredId={hoveredId} selectedId={selectedId} onHover={setHoveredId} onSelect={open} onMore={() => setShown((n) => n + PAGE)} onTry={apply} />
   );
+  const ideas = picks.length > 0 && <Picks picks={picks} now={now} away={Boolean(visit)} mobile={mobile} hoveredId={hoveredId} selectedId={selectedId} action={hide} onHover={setHoveredId} onSelect={open} onOthers={() => setTurn((n) => n + 1)} />;
+  const side = rail || ideas;
   const tuned = vibe !== 0 || parsed.facets.some((f) => f.kind === 'mood');
   const card = selected && <PlaceCard here={here} others={data.places} onOpen={open} now={now} away={Boolean(visit)} place={selected} mobile={mobile} onClose={mobile ? () => setSelectedId(null) : close} />;
   const nearLabel = here ? 'Stop showing what’s near me' : 'Near me: open and not packed';
@@ -177,7 +183,7 @@ export function App() {
 
   return (
     <main className="relative h-dvh w-full overflow-hidden">
-      <MapView ref={map} places={data.places} matches={result.active ? result.matches : null} here={here} searchKey={`${settled}|${vibe}|${group}|${here ? `${here.lat},${here.lng}` : ''}`} now={now} sky={sky} selected={selected} hoveredId={hoveredId} insets={insets} frameKey={mobile ? `${dial}` : `${listOpen}`} reducedMotion={reducedMotion} onSelect={(id) => { setTray(false); if (id || selectedId) open(id); }} onHover={setHoveredId} />
+      <MapView ref={map} places={data.places} matches={result.active ? result.matches : null} picks={picks} here={here} searchKey={`${settled}|${vibe}|${group}|${here ? `${here.lat},${here.lng}` : ''}`} now={now} sky={sky} selected={selected} hoveredId={hoveredId} insets={insets} frameKey={mobile ? `${dial}` : `${listOpen}`} reducedMotion={reducedMotion} onSelect={(id) => { setTray(false); if (id || selectedId) open(id); }} onHover={setHoveredId} />
 
       {mobile ? (
         <>
@@ -208,6 +214,7 @@ export function App() {
                 <div className="flex flex-col gap-4 px-5 pt-1 pb-1">
                   {field('h-14')}
                   {tokens('-mt-1')}
+                  {ideas}
                   <CuisineLamps group={group} onGroup={changeGroup} />
                   <div className="scroll-none -mx-5 flex gap-2 overflow-x-auto px-5"><MoodChips away={Boolean(visit)} parsed={parsed} onToggle={toggle} /></div>
                   <VibeSlider value={vibe} onChange={changeVibe} />
@@ -248,14 +255,14 @@ export function App() {
 
             <div className="flex min-h-0 flex-1 items-start justify-between">
               <AnimatePresence mode="popLayout" initial={false}>
-                {rail && listOpen && (
+                {side && listOpen && (
                   <motion.div key="rail" ref={railBox} {...enter} transition={spring} className="glass scroll-quiet pointer-events-auto max-h-full w-[328px] overflow-y-auto overscroll-contain rounded-[20px]">
-                    {tokens('px-5 pt-4')}{rail}
+                    {tokens('px-5 pt-4')}{side}
                   </motion.div>
                 )}
-                {rail && !listOpen && (
+                {side && !listOpen && (
                   <motion.button key="show" type="button" {...enter} transition={spring} onClick={() => setListOpen(true)} className="glass pointer-events-auto flex h-11 items-center gap-2.5 rounded-full px-4 text-[14px] hover:border-white/20">
-                    <List aria-hidden size={17} />Show {countText(result.matches.length)}
+                    <List aria-hidden size={17} />Show {rail ? countText(result.matches.length) : 'picks'}
                   </motion.button>
                 )}
               </AnimatePresence>

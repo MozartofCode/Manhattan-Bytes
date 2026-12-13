@@ -135,3 +135,19 @@ test('backup: open, has room, close by, and the same kind of place', () => {
   }
   assert.ok(packed > 50 && found / packed > 0.6, `${found} of ${packed}`);
 });
+
+const { occasionAt, picksFor } = await import('../src/lib/picks.ts');
+test('picks: there is always a real choice you can walk into, all week', () => {
+  for (let day = 0; day < 7; day++) for (let minute = 480; minute < 1440; minute += 30) for (const turn of [0, 1, 5]) {
+    const now = { day, minute }; const picks = picksFor(places, now, turn); const where = `day ${day}, minute ${minute}, turn ${turn}`;
+    assert.ok(picks.length >= 2, `only ${picks.length} picks, ${where}`);
+    assert.equal(new Set(picks.map((x) => x.place.id)).size, picks.length);
+    for (const { place } of picks) { const c = crowdAt(place, now); assert.ok(c && c.name !== 'packed', place.name); assert.ok(!hardToWalkInto(place), place.name); }
+  }
+});
+test('picks: asking for others changes them, and the meal follows the clock', () => {
+  const ids = (turn) => picksFor(places, { day: 3, minute: 1110 }, turn).map((x) => x.place.id).join();
+  assert.equal(ids(0), ids(0)); assert.notEqual(ids(0), ids(1));
+  assert.deepEqual([540, 750, 900, 1140, 1380, 60].map((minute) => occasionAt({ day: 3, minute }).name), ['breakfast', 'lunch', 'an afternoon stop', 'dinner', 'a late night', 'a late night']);
+  assert.equal(occasionAt({ day: 6, minute: 720 }).name, 'brunch');
+});

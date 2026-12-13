@@ -2,7 +2,7 @@ import { type PointerEvent, type ReactNode, useEffect, useRef } from 'react';
 import { animate, motion, useDragControls, useMotionValue, useTransform } from 'motion/react';
 
 export type Snap = 'peek' | 'half' | 'full';
-export const PEEK = 178;
+export const PEEK = 232;
 /** Visible height of each snap point, in px. */
 export const snapHeight = (s: Snap, vh: number) => (s === 'peek' ? PEEK : s === 'half' ? Math.round(vh * 0.56) : vh - 64);
 

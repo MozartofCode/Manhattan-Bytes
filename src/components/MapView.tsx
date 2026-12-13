@@ -9,6 +9,7 @@ import { BEARING, FRAME, leash, type Rest } from '../lib/leash.ts';
 import { CLOSED_COLOR, LEVELS, crowdAt } from '../lib/crowd.ts';
 import { screenHeight, towerLayer } from '../lib/towers.ts';
 import { metresBetween, type Spot } from '../lib/near.ts';
+import type { Pick } from '../lib/picks.ts';
 import type { Place } from '../lib/types.ts';
 
 setWorkerUrl(workerUrl);
@@ -23,6 +24,8 @@ interface Props {
   places: Place[];
   /** Matches in rank order, or null when nothing is being searched. */
   matches: Place[] | null;
+  /** Suggestions to name on the map while nothing is being searched. */
+  picks: Pick[];
   /** Changes when the visitor searches for something else, not when time alone alters the matches. */
   searchKey: string;
   now: Moment;
@@ -326,19 +329,19 @@ export const MapView = forwardRef<MapHandle, Props>(function MapView(props, ref)
   useEffect(() => {
     const map = mapRef.current;
     if (!ready || !map?.getSource('labels')) return; // the map can be rebuilt by a hot reload
-    const top = (matches ?? []).slice(0, LABELLED);
+    const top = matches ? matches.slice(0, LABELLED) : props.picks.map((x) => x.place);
     const named = selected && !top.includes(selected) ? [...top, selected] : top;
     (map.getSource('labels') as GeoJSONSource).setData({
       type: 'FeatureCollection',
       features: named.map((p) => {
         const i = top.indexOf(p);
-        return { type: 'Feature', geometry: { type: 'Point', coordinates: [p.lng, p.lat] }, properties: { id: p.id, name: p.name, color: crowdAt(p, now)?.color ?? CLOSED_COLOR, rank: i < 0 ? '' : String(i + 1), gap: i < 0 ? '' : '  ', order: p === selected ? -1 : i } };
+        return { type: 'Feature', geometry: { type: 'Point', coordinates: [p.lng, p.lat] }, properties: { id: p.id, name: p.name, color: crowdAt(p, now)?.color ?? CLOSED_COLOR, rank: !matches || i < 0 ? '' : String(i + 1), gap: !matches || i < 0 ? '' : '  ', order: p === selected ? -1 : i } };
       }),
     });
     map.setFilter('names', ['!', ['in', ['get', 'id'], ['literal', named.map((p) => p.id)]]]);
     map.setFilter('chosen', ['==', ['get', 'id'], selected?.id ?? '']);
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [ready, matchKey, selected, now.day, now.minute]);
+  }, [ready, matchKey, props.picks.map((x) => x.place.id).join(), selected, now.day, now.minute]);
 
   // "You are here".
   const { here } = props;
