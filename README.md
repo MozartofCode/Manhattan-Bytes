@@ -28,6 +28,7 @@ Both `data/curated.json` and the sample run log in `data/runs` carry `"sample": 
 - `src/lib/sky.ts`: colors for each time of day, from New York's real sunrise and sunset
 - `src/lib/hours.ts`: what's open at a given moment
 - `src/lib/crowd.ts`: how busy each place is. **Simulated for now**; a real feed replaces `simulate`
+- `scripts/seed-guide.txt`: go if, skip if, good to know, and where critics and diners differ, for every place
 - `src/lib/links.ts`: each restaurant's own address, like `/r/raos-east-harlem`. The build writes a real page for each one, with its own title and preview text
 - `src/lib/near.ts`: "Near me". The browser asks permission; the location stays in the page's memory and is never saved or received by us
 - `src/lib/fresh.ts`: open pages re-read `places.json` every 30 minutes and update themselves. Something still has to publish newer data

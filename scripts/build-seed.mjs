@@ -27,6 +27,13 @@ for (const name of webHours.keys()) if (!rows.some((r) => r[0] === name)) throw 
 const { _about, ...summaries } = JSON.parse(fs.readFileSync('scripts/seed-summaries.json', 'utf8'));
 for (const name of Object.keys(summaries)) if (!rows.some((r) => r[0] === name)) throw new Error(`seed-summaries.json: no place called ${name}`);
 
+// The quick decision: go if, skip if, good to know, and where critics and diners differ.
+const guide = new Map(fs.readFileSync('scripts/seed-guide.txt', 'utf8').split('\n').filter((l) => l && l[0] !== '#').map((l) => l.split('|').map((s) => s.trim())).map(([name, goIf, skipIf, know, split = '']) => {
+  const [critics, diners] = split.split('>').map((s) => s.trim());
+  return [name, { goIf, skipIf, goodToKnow: know.split(';').map((s) => s.trim()).filter(Boolean), ...(diners && { split: { critics, diners } }) }];
+}));
+for (const name of guide.keys()) if (!rows.some((r) => r[0] === name)) throw new Error(`seed-guide.txt: no place called ${name}`);
+
 const places = [];
 for (const [i, r] of rows.entries()) {
   const [name, address, neighborhood, group, cuisine, price, score, tags, vibe, bestFor, order, skip, verdict] = r;
@@ -67,8 +74,9 @@ for (const [i, r] of rows.entries()) {
 }
 for (const p of places) {
   const s = summaries[p.name]; if (!s) { console.warn('NO SUMMARY', p.name); continue; }
+  if (!guide.has(p.name)) console.warn('NO GUIDE', p.name);
   Object.assign(p, {
-    researched: true, verdict: s.verdict, orderThis: s.order, skipThis: [],
+    researched: true, verdict: s.verdict, ...guide.get(p.name), orderThis: s.order, skipThis: [],
     sources: s.sources.map(([publisher, url, title]) => ({ title, url, publisher, retrievedAt: s.readAt })),
     firstResearchedAt: s.readAt, lastResearchedAt: s.readAt,
   });

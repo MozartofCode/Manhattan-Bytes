@@ -9,7 +9,14 @@ export interface Place {
   neighborhood: string; address: string; group: CuisineGroup; cuisine: string[];
   priceLevel: number; verdict: string;
   /** The summary was written from its sources, rather than being placeholder text. */
-  researched?: boolean; orderThis: string[]; skipThis: string[];
+  researched?: boolean;
+  /** Both finish the sentence: "Go if …", "Skip if …". */
+  goIf?: string; skipIf?: string;
+  /** Short facts that can spoil a visit, like "Cash only". */
+  goodToKnow?: string[];
+  /** Only where critics and diners really differ. */
+  split?: { critics: string; diners: string };
+  orderThis: string[]; skipThis: string[];
   tags: string[]; vibe: string[]; bestFor: string[]; openingHours?: string; hoursSource?: string;
   score: number; confidence: number; sources: Source[];
   firstResearchedAt: string; lastResearchedAt: string; status: 'open' | 'closed' | 'unsure';

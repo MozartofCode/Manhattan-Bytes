@@ -106,6 +106,14 @@ export const MapView = forwardRef<MapHandle, Props>(function MapView(props, ref)
     const pad = window.innerWidth < 1000 ? 36 : 80;
     mapRef.current?.fitBounds(b, { padding: { top: insets.top + pad, right: insets.right + pad, bottom: insets.bottom + pad, left: insets.left + pad }, bearing: BEARING, pitch: PITCH, maxZoom: 14.4, duration: reducedMotion ? 0 : 900 });
   };
+  /** Flies to the open place, centred in whatever the panels leave free. */
+  const flying = useRef(false);
+  const visit = (instant = false) => {
+    const map = mapRef.current; const { selected, insets, reducedMotion } = live.current;
+    if (!map || !selected) return;
+    map.flyTo({ center: [selected.lng, selected.lat], zoom: Math.max(map.getZoom(), 15.2), bearing: BEARING, pitch: 52, offset: [(insets.left - insets.right) / 2, (insets.top - insets.bottom) / 2], duration: instant || reducedMotion ? 0 : 1300, curve: 1.3, essential: !reducedMotion });
+    flying.current = map.isMoving();
+  };
   useImperativeHandle(ref, () => ({
     home: () => home(),
     zoom: (by) => mapRef.current?.easeTo({ zoom: mapRef.current.getZoom() + by, duration: live.current.reducedMotion ? 0 : 250 }),
@@ -124,10 +132,16 @@ export const MapView = forwardRef<MapHandle, Props>(function MapView(props, ref)
     mapRef.current = map;
     if (import.meta.env.DEV) { (window as unknown as { __map: GLMap }).__map = map; map.on('error', (e) => console.error('map:', e.error?.message ?? e)); }
     // The library throws if its box reaches zero size mid-move (a pane closing), so it only hears about real sizes.
-    const size = new ResizeObserver(([entry]) => { if (entry.contentRect.width && entry.contentRect.height) map.resize(); });
+    const size = new ResizeObserver(([entry]) => { 
+      if (!entry.contentRect.width || !entry.contentRect.height) return;
+      const midair = flying.current; // resizing ends a flight short, so finish it
+      map.resize();
+      if (midair) visit(true);
+    });
     size.observe(box.current!);
     home(false);
-    map.on('resize', () => { if (idle.current) home(false); else homeCamera(map); });
+    map.on('resize', () => {  if (idle.current) home(false); else homeCamera(map); });
+    map.on('moveend', () => { if (!map.isMoving()) flying.current = false; });
     const { places } = live.current;
 
     for (const p of places) lights.current.set(p.id, { match: true, fill: 0, full: 0, color: rgb(CLOSED_COLOR), tint: rgb(CLOSED_COLOR), lit: 0, target: 1, wait: 0, pulse: 0, lift: 0, phase: (p.lat * 9000 + p.lng * 5000) % 6.28 });
@@ -335,13 +349,11 @@ export const MapView = forwardRef<MapHandle, Props>(function MapView(props, ref)
 
   useEffect(() => { wake.current(); }, [hoveredId, selected]);
 
-  // Fly to the open place, centred in whatever the panels leave free.
   useEffect(() => {
     const map = mapRef.current;
     if (!ready || !map?.getSource('labels') || !selected) return;
     idle.current = false;
-    const { insets } = live.current;
-    map.flyTo({ center: [selected.lng, selected.lat], zoom: Math.max(map.getZoom(), 15.2), bearing: BEARING, pitch: 52, offset: [(insets.left - insets.right) / 2, (insets.top - insets.bottom) / 2], duration: reducedMotion ? 0 : 1300, curve: 1.3, essential: !reducedMotion });
+    visit();
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [ready, selected?.id]);
 

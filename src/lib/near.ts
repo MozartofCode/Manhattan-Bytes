@@ -28,6 +28,20 @@ export function nearby(list: Place[], here: Spot, now: Moment): { matches: Place
   return { matches: some, note: close.length ? 'Not much within a 20 minute walk, so some are farther.' : 'Nothing within a 20 minute walk. These are the nearest.' };
 }
 
+const SWEETS_OR_DRINKS = ['cafe-dessert', 'bar-drinks'];
+/** Quiet or not, these are no use to someone standing on the street. */
+const needsBooking = (p: Place) => (p.goodToKnow ?? []).some((t) => /^(tables open|book(ing)? |invitation|set menu|reservations )/i.test(t) && !/skip the wait|weekend|parlor/i.test(t));
+/** Somewhere like it, a short walk away and about the same price, that you can walk into now and that will still be open in an hour. */
+export function backup(p: Place, all: Place[], now: Moment): Place | null {
+  const soon = { day: (now.day + (now.minute >= 1380 ? 1 : 0)) % 7, minute: (now.minute + 60) % 1440 };
+  const kind = (x: Place) => (SWEETS_OR_DRINKS.includes(x.group) ? x.group : 'meal');
+  const cost = (x: Place) => walkMinutes(p, x) + Math.abs(x.priceLevel - p.priceLevel) * 4
+    + (x.cuisine.some((c) => p.cuisine.includes(c)) ? 0 : x.group === p.group ? 6 : 14);
+  return all.filter((x) => x.id !== p.id && x.status === 'open' && !needsBooking(x) && Math.abs(x.priceLevel - p.priceLevel) <= 1 && kind(x) === kind(p) && walkMinutes(p, x) <= REACH
+    && openStatus(x.openingHours, now)?.open && openStatus(x.openingHours, soon)?.open && crowdAt(x, now)?.name !== 'packed')
+    .sort((a, b) => cost(a) - cost(b))[0] ?? null;
+}
+
 /**
  * Asks the browser once where the visitor is. The answer stays in this page's memory:
  * it is never saved, never put in a link, and we never receive it.

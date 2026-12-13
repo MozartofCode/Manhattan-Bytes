@@ -60,7 +60,7 @@ test('the sky has a color for every minute, in any season', () => {
   for (const d of ['2026-12-21T17:00Z', '2026-06-21T17:00Z']) { const sun = sunTimes(new Date(d)); for (let m = 0; m < 1440; m++) assert.match(skyAt(m, sun).land, /^#[0-9a-f]{6}$/); }
 });
 
-const { crowdAt, crowdOutlook } = await import('../src/lib/crowd.ts');
+const { crowdAt } = await import('../src/lib/crowd.ts');
 const { places: everyPlace } = JSON.parse((await import('node:fs')).readFileSync('data/curated.json'));
 test('crowd level is null exactly when closed, and always within 0 to 1', async () => {
   const { openStatus } = await import('../src/lib/hours.ts');
@@ -68,7 +68,6 @@ test('crowd level is null exactly when closed, and always within 0 to 1', async 
     const c = crowdAt(p, { day, minute });
     assert.equal(c === null, openStatus(p.openingHours, { day, minute })?.open === false, p.name);
     if (c) assert.ok(c.level >= 0 && c.level <= 1);
-    if (!c) assert.equal(crowdOutlook(p, { day, minute }), null);
   }
 });
 
@@ -103,4 +102,31 @@ test('newer data replaces older, pins stay put, junk is ignored', () => {
   const out = freshen(was, is);
   assert.equal(out.places[0].verdict, 'new'); assert.equal(out.places[0].lat, places[0].lat); assert.equal(out.places[1], places[1]);
   assert.equal(freshen(is, was), is); assert.equal(freshen(was, {}), was);
+});
+
+const { bestTime, crowdDay } = await import('../src/lib/crowd.ts');
+test('best time: the advice never points at a packed time', () => {
+  const mins = (t) => { const m = t.match(/(\d+)(?::(\d+))? (am|pm)/); return m ? (m[1] % 12) * 60 + +(m[2] ?? 0) + (m[3] === 'pm' ? 720 : 0) : 0; };
+  for (const p of places) for (let day = 0; day < 7; day++) for (const minute of [30, 400, 720, 1106, 1290]) {
+    const slots = crowdDay(p, { day, minute }); const text = bestTime(slots);
+    assert.equal(slots.find((s) => s.now)?.crowd?.name, crowdAt(p, { day, minute })?.name);
+    if (!text) { assert.ok(!slots.some((s) => s.crowd && !s.past)); continue; }
+    const after = text.match(/after (.+)$/)?.[1];
+    if (after) assert.ok(slots.find((s) => s.minute % 1440 === (after === 'midnight' ? 0 : mins(after))).crowd.name !== 'packed', `${p.name}: ${text}`);
+    if (/Shouldn/.test(text)) assert.ok(!slots.some((s) => !s.past && s.crowd?.name === 'packed'));
+  }
+});
+
+const { backup } = await import('../src/lib/near.ts');
+test('backup: open, has room, close by, and the same kind of place', () => {
+  let packed = 0; let found = 0;
+  for (const p of places) for (const day of [1, 5, 6]) for (const minute of [780, 1170, 1290]) {
+    if (crowdAt(p, { day, minute })?.name !== 'packed') continue;
+    packed++; const b = backup(p, places, { day, minute }); if (!b) continue;
+    found++; assert.notEqual(b.id, p.id);
+    const c = crowdAt(b, { day, minute }); assert.ok(c && c.name !== 'packed'); assert.ok(walkMinutes(p, b) <= 20);
+    assert.ok(!b.goodToKnow.some((t) => /^(Tables open|Booking|Invitation|Book ahead)/.test(t)), b.name);
+    assert.equal(b.group === 'bar-drinks', p.group === 'bar-drinks');
+  }
+  assert.ok(packed > 50 && found / packed > 0.6, `${found} of ${packed}`);
 });

@@ -17,6 +17,9 @@ for (const p of data.places) {
   if (p.researched) {
     if (!(p.sources?.length >= 4)) bad('a researched summary needs at least 4 sources');
     if (p.sources?.some((s) => /\/search[/?]/.test(s.url))) bad('a researched summary must link pages, not searches');
+    for (const k of ['goIf', 'skipIf']) if (!p[k] || p[k].length > 60) bad(`${k} must be 1–60 characters`);
+    if (!Array.isArray(p.goodToKnow) || p.goodToKnow.length > 3 || p.goodToKnow.some((t) => t.length > 42)) bad('goodToKnow takes up to 3 short facts');
+    if (p.split && !(p.split.critics && p.split.diners)) bad('split needs both sides');
     if (new Set(p.sources?.map((s) => s.url)).size !== p.sources?.length) bad('duplicate source');
   }
   for (const s of p.sources ?? []) if (!/^https?:\/\//.test(s.url)) bad(`bad source URL ${s.url}`);

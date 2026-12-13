@@ -48,18 +48,31 @@ export function crowdAt(p: Place, now: Moment): Crowd | null {
   return { level, name, color };
 }
 
-/** "Quieter after 9:30 pm": the next change worth waiting for, or hurrying for. */
-export function crowdOutlook(p: Place, now: Moment): string | null {
-  const here = crowdAt(p, now); if (!here) return null;
-  const rank = (n: Level) => LEVELS.findIndex((l) => l.name === n);
-  const first = 30 - (now.minute % 30);
-  for (let ahead = first; ahead <= 600; ahead += 30) {
-    const total = now.minute + ahead;
-    const then = { day: (now.day + Math.floor(total / 1440)) % 7, minute: total % 1440 };
-    const c = crowdAt(p, then);
-    if (!c) return null;
-    if (rank(c.name) < rank(here.name)) return `Quieter after ${clock(then.minute)}`;
-    if (rank(c.name) > rank(here.name)) return `${c.name === 'packed' ? 'Packed' : 'Busier'} from ${clock(then.minute)}`;
+const STEP = 30;
+const at = (day: number, minute: number): Moment => ({ day: (day + Math.floor(minute / 1440)) % 7, minute: minute % 1440 });
+
+export interface Slot { minute: number; crowd: Crowd | null; now: boolean; past: boolean }
+/** Today in half hours, from opening to closing. Minutes run past 1440 for the small hours. */
+export function crowdDay(p: Place, now: Moment): Slot[] {
+  const late = now.minute < 300; // after midnight is still last night
+  const day = late ? (now.day + 6) % 7 : now.day; const minute = now.minute + (late ? 1440 : 0);
+  const slots: Slot[] = [];
+  for (let m = 300; m < 1740; m += STEP) {
+    const current = minute >= m && minute < m + STEP;
+    slots.push({ minute: m, crowd: crowdAt(p, current ? now : at(day, m)), now: current, past: minute >= m + STEP }); // the bar for now agrees with the headline
   }
-  return null;
+  return slots.slice(slots.findIndex((s) => s.crowd), slots.findLastIndex((s) => s.crowd) + 1);
+}
+
+/** When to go today: around the next packed spell, if there is one. */
+export function bestTime(slots: Slot[]): string | null {
+  const ahead = slots.filter((s) => !s.past); const open = ahead.filter((s) => s.crowd);
+  if (!open.length) return null;
+  const start = ahead.findIndex((s) => s.crowd?.name === 'packed');
+  if (start < 0) return 'Shouldn’t get packed today';
+  const calm = ahead.slice(start).find((s) => s.crowd && s.crowd.name !== 'packed');
+  if (ahead[start].now) return calm ? `Go after ${clock(calm.minute)}` : 'Packed until it closes';
+  const before = open[0].minute < ahead[start].minute ? `before ${clock(ahead[start].minute)}` : null;
+  const after = calm ? `after ${clock(calm.minute)}` : null;
+  return before || after ? `Go ${[before, after].filter(Boolean).join(' or ')}` : 'Packed whenever it’s open today';
 }
