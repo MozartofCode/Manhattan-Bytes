@@ -1,7 +1,7 @@
-import { Fragment, useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Check, ChevronRight, Globe, Navigation, Phone, Share, X } from 'lucide-react';
 import type { Place } from '../lib/types.ts';
-import { CLOSED_COLOR, CROWD_IS_SAMPLE, crowdAt, crowdDay, packedSpell, spellText, type Slot } from '../lib/crowd.ts';
+import { CLOSED_COLOR, crowdAt, crowdDay, packedSpell, spellText, type Slot } from '../lib/crowd.ts';
 import { cuisineLabel } from '../lib/format.ts';
 import { clock, openStatus, type Moment } from '../lib/hours.ts';
 import { backup, distanceText, type Spot } from '../lib/near.ts';
@@ -54,7 +54,6 @@ export function PlaceCard({ now, live, away, here, place: p, mobile, others, onC
     : !crowd && hours?.text.startsWith('Closed, opens') ? hours.text.replace('Closed, opens', 'until')
     : away ? `at ${clock(now.minute)}` : 'now');
   const later = spell && !spell.now ? keep(`Packed ${spellText(spell)}`) : null;
-  const sources = [...new Map(p.sources.map((x) => [x.publisher, x])).values()];
 
   const answer = (m: Mine) => { setMine(m); setSaved(save(p.id, m)); };
   const said = tally([...asReports(mine), ...(EXAMPLE ? exampleAnswers(p.id, crowdAt(p, live)) : [])], Date.now());
@@ -92,7 +91,7 @@ export function PlaceCard({ now, live, away, here, place: p, mobile, others, onC
           {today.some((s) => !s.past && s.crowd) && <DayCurve slots={today} level={crowd?.level ?? null} minute={now.minute + (now.minute < 300 ? 1440 : 0)} color={color} peek={peek} onPeek={setPeek} />}
         </header>
 
-        <div className="space-y-[18px] px-5 pt-4 pb-3.5">
+        <div className="space-y-[18px] px-5 pt-4 pb-5">
           <div>
             <p className="text-[16.5px] leading-[1.4] text-pretty">{p.line ? `${p.line}.` : p.verdict}</p>
             {(p.goodToKnow?.length ?? 0) > 0 && (
@@ -122,7 +121,6 @@ export function PlaceCard({ now, live, away, here, place: p, mobile, others, onC
             </dl>
           )}
           <BeenHere mine={mine} tally={said} open={openStatus(p.openingHours, live)?.open !== false} saved={saved} onChange={answer} />
-          <p className="!mt-2 text-[12px] leading-normal text-dim">{p.researched && <>From {sources.map((s, i) => <Fragment key={s.url}>{i > 0 && ', '}<a className="transition-colors hover:text-text hover:underline" href={s.url} target="_blank" rel="noreferrer" title={s.title}>{s.publisher}</a></Fragment>)}. </>}{CROWD_IS_SAMPLE && 'Crowd levels are simulated.'}</p>
         </div>
       </div>
 
