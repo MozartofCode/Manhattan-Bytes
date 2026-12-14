@@ -15,6 +15,7 @@ import { CrowdKey } from './components/CrowdKey.tsx';
 import { HOME_TITLE, idFromPath, pathFor } from './lib/links.ts';
 import { nearby, whereAmI, type Spot } from './lib/near.ts';
 import { useFresh } from './lib/fresh.ts';
+import { rank } from './lib/ranking.ts';
 import { occasionAt, trayFor } from './lib/picks.ts';
 import { Picks } from './components/Picks.tsx';
 import { PlaceCard } from './components/PlaceCard.tsx';
@@ -66,14 +67,16 @@ export function App() {
 
   const result = useMemo(() => {
     const found = search(settled, group, now);
+    // Before any search, everything is there to look through.
+    if (!found.active) { found.matches = data.places.filter((p) => p.status !== 'closed').sort((a, b) => rank(b, 1) - rank(a, 1)); found.note = `All ${found.matches.length} places`; }
     // Browsing by filters puts what's open first; typed words keep the closest match on top.
     if (!found.parsed.rest.length) {
       const isOpen = (p: Place) => (openStatus(p.openingHours, now)?.open ? 1 : 0);
       found.matches = [...found.matches].sort((a, b) => isOpen(b) - isOpen(a));
     }
     if (!here) return found;
-    const near = nearby(found.active ? found.matches : data.places.filter((p) => p.status !== 'closed'), here, now, !found.active); // a search may be for exactly that place
-    return { ...found, active: true, matches: near.matches, note: near.note ?? found.note };
+    const near = nearby(found.matches, here, now, !found.active); // a search may be for exactly that place
+    return { ...found, active: true, matches: near.matches, note: near.note ?? (found.active ? found.note : undefined) };
   }, [search, data, settled, group, now, here]);
   const picks = useMemo(() => (result.active ? [] : trayFor(data.places, now)), [data, now, result.active]);
   const parsed = useMemo(() => parse(query), [query]);
@@ -93,6 +96,17 @@ export function App() {
     window.addEventListener('popstate', back);
     return () => window.removeEventListener('popstate', back);
   }, []);
+
+  // A phone's keyboard covers the list, so the panel rises above it and comes back down after.
+  const [keyboard, setKeyboard] = useState(false);
+  useEffect(() => {
+    const v = window.visualViewport;
+    if (!mobile || !v) return;
+    const on = () => setKeyboard(v.scale < 1.05 && window.innerHeight - v.height > 150);
+    v.addEventListener('resize', on);
+    return () => { v.removeEventListener('resize', on); setKeyboard(false); };
+  }, [mobile]);
+  useEffect(() => { if (keyboard) { setSnap('full'); return () => setSnap((s) => (s === 'full' ? 'half' : s)); } }, [keyboard]);
 
   const near = async () => {
     setTrouble(null);
@@ -147,28 +161,27 @@ export function App() {
     }
   };
 
-  const home = !selectedId && !result.active;
+  const empty = !selectedId && !result.matches.length && !keyboard;
   const insets = mobile
-    ? { top: 104, right: 54, left: 10, bottom: snapHeight(snap === 'full' ? 'half' : snap, vh, home) + (dial ? 114 : 26) }
-    : { top: 126, bottom: 88, left: (result.active || picks.length) && listOpen ? 352 : 24, right: selectedId ? 412 : 24 };
+    ? { top: 104, right: 54, left: 10, bottom: snapHeight(snap === 'full' ? 'half' : snap, vh, empty) + (dial ? 114 : 26) }
+    : { top: 126, bottom: 88, left: result.matches.length && listOpen ? 352 : 24, right: selectedId ? 412 : 24 };
 
   const changeGroup = (g: CuisineGroup | null) => { if (g && query && !search(query, g, now).matches.length) apply(''); setGroup(g); setSelectedId(null); if (g) setSnap((s) => (s === 'peek' ? 'half' : s)); };
   const field = (className: string) => (
     <SearchInput
       className={className} query={query} clearable={Boolean(query) || group !== null || here !== null} inputRef={input}
-      hasResults={result.matches.length > 0} activeOption={hoveredId && result.active ? `opt-${hoveredId}` : undefined}
+      hasResults={result.matches.length > 0} activeOption={hoveredId && result.matches.some((p) => p.id === hoveredId) ? `opt-${hoveredId}` : undefined}
       onQuery={(q) => { setQuery(q); setSelectedId(null); setTray(false); }} onClear={clear} onKeyDown={onInputKey}
-      onFocus={() => { if (mobile) setSnap('full'); }}
+      onFocus={() => { if (mobile) setSnap((s) => (s === 'peek' ? 'half' : s)); }}
     />
   );
   const timepiece = (className: string, onClose?: () => void) => <CityClock onClose={onClose} now={now} live={live} away={Boolean(visit)} sun={sun} openCount={openCount} onChange={setVisit} className={className} />;
   const tokens = (className: string) => <Tokens away={Boolean(visit)} parsed={parsed} onRemove={(f: Facet) => apply(without(query, f))} className={className} />;
   const hide = !mobile && <button type="button" className="icon-btn -mr-2 shrink-0" onClick={() => setListOpen(false)} aria-label="Hide the list" title="Hide the list"><PanelLeftClose size={17} /></button>;
-  const rail = result.active && (
-    <ResultsRail here={here} now={now} action={hide} result={result} shown={shown} hoveredId={hoveredId} selectedId={selectedId} onHover={setHoveredId} onSelect={open} onMore={() => setShown((n) => n + PAGE)} />
+  const rail = result.matches.length > 0 && (
+    <ResultsRail here={here} now={now} action={result.active && hide} result={result} shown={shown} hoveredId={hoveredId} selectedId={selectedId} onHover={setHoveredId} onSelect={open} onMore={() => setShown((n) => n + PAGE)} />
   );
   const ideas = picks.length > 0 && <Picks picks={picks} now={now} away={Boolean(visit)} mobile={mobile} hoveredId={hoveredId} selectedId={selectedId} still={reducedMotion} action={hide} onHover={setHoveredId} onSelect={open} />;
-  const side = rail || ideas;
   const options = occasionAt(now).options;
   const shortcuts = (className = '') => <Shortcuts options={options} parsed={parsed} onToggle={toggle} className={className} />;
   const tuned = options.some((x) => parsed.facets.some((f) => f.text === x.words));
@@ -182,6 +195,7 @@ export function App() {
 
   return (
     <main className="relative h-dvh w-full overflow-hidden">
+      <p role="status" className="sr-only">{result.matches.length ? '' : 'Nothing found'}</p>
       <MapView ref={map} places={data.places} matches={result.active ? result.matches : null} picks={picks} here={here} searchKey={`${settled}|${group}|${here ? `${here.lat},${here.lng}` : ''}`} now={now} sky={sky} selected={selected} hoveredId={hoveredId} insets={insets} frameKey={mobile ? `${dial}` : `${listOpen}`} reducedMotion={reducedMotion} onSelect={(id) => { setTray(false); if (id || selectedId) open(id); }} onHover={setHoveredId} />
 
       {mobile ? (
@@ -190,8 +204,8 @@ export function App() {
             <h1 className="font-display text-[21px]">Manhattan Bytes</h1>
             <CrowdKey className="absolute top-12 left-4 !gap-3 !text-[12px]" />
           </header>
-          {snap !== 'full' && (
-            <div className="absolute inset-x-3 z-10 flex gap-2" style={{ bottom: snapHeight(snap, vh, home) + 12 }}>
+          {(snap !== 'full' || empty) && (
+            <div className="absolute inset-x-3 z-10 flex gap-2" style={{ bottom: snapHeight(snap, vh, empty) + 12 }}>
               {dial ? timepiece('w-full', () => setDial(false)) : (
                 <button type="button" onClick={() => setDial(true)} className="glass flex h-11 items-center gap-2 rounded-full px-4 text-[14px] tabular-nums" aria-label={`${clock(now.minute)} in New York, ${openCount} open. Change the time.`}>
                   <Clock aria-hidden size={16} style={{ color: sky.shore }} />{clock(now.minute)}<span className="text-dim">{openCount} open</span>
@@ -204,7 +218,7 @@ export function App() {
               )}
             </div>
           )}
-          <BottomSheet snap={snap} vh={vh} home={home} reducedMotion={reducedMotion} onSnap={setSnap}>
+          <BottomSheet snap={snap} vh={vh} empty={empty} reducedMotion={reducedMotion} onSnap={setSnap}>
             {card ? <div className="min-h-0 flex-1">{card}</div> : (
               <div className="scroll-quiet min-h-0 flex-1 overflow-y-auto overscroll-contain">
                 <div className="flex flex-col gap-4 px-5 pt-1 pb-1">
@@ -248,14 +262,14 @@ export function App() {
 
             <div className="flex min-h-0 flex-1 items-start justify-between">
               <AnimatePresence mode="popLayout" initial={false}>
-                {side && listOpen && (
+                {rail && listOpen && (
                   <motion.div key="rail" ref={railBox} {...enter} transition={spring} className="glass scroll-quiet pointer-events-auto max-h-[calc(100%-84px)] w-[328px] overflow-y-auto overscroll-contain rounded-[20px]">
-                    {tokens('px-5 pt-4')}{side}
+                    {tokens('px-5 pt-4')}{ideas}{rail}
                   </motion.div>
                 )}
-                {side && !listOpen && (
+                {rail && !listOpen && (
                   <motion.button key="show" type="button" {...enter} transition={spring} onClick={() => setListOpen(true)} className="glass pointer-events-auto flex h-11 items-center gap-2.5 rounded-full px-4 text-[14px] hover:border-white/20">
-                    <List aria-hidden size={17} />Show {rail ? countText(result.matches.length) : 'picks'}
+                    <List aria-hidden size={17} />Show {countText(result.matches.length)}
                   </motion.button>
                 )}
               </AnimatePresence>

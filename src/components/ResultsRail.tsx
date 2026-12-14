@@ -30,7 +30,6 @@ export function ResultsRail({ now, here, action, result, shown, hoveredId, selec
     if (hoveredId && !byPointer) list.current?.querySelector(`[data-id="${hoveredId}"]`)?.scrollIntoView({ block: 'nearest' });
   }, [hoveredId, byPointer]);
 
-  if (!matches.length) return <div className="flex items-center justify-between gap-2 px-5 pt-3 pb-4 text-[13.5px] text-dim"><span aria-live="polite">Nothing found</span>{action}</div>;
   return (
     <>
       <div className="flex items-center justify-between gap-2 px-5 pt-3 pb-1 text-[13.5px] text-dim">
