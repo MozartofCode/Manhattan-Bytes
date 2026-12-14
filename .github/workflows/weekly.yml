@@ -1,0 +1,52 @@
+# Keeps the facts fresh on its own. Plain scripts and open records: no AI and no secrets.
+name: Keep fresh
+on:
+  schedule:
+    - cron: '41 14 * * *' # every day: clear expired spam marks from the shared answers
+    - cron: '17 9 * * 1' # Monday mornings in New York: the check-up
+  workflow_dispatch:
+concurrency: keep-fresh
+jobs:
+  daily:
+    if: github.event.schedule != '17 9 * * 1'
+    runs-on: ubuntu-latest
+    permissions: { contents: read }
+    steps:
+      - uses: actions/checkout@v5
+      - name: Clean up, and check the shared answers are there
+        run: |
+          api=$(sed -n "s/^const API = '\(.*\)';/\1/p" src/lib/shared.ts); key=$(sed -n "s/^const KEY = '\(.*\)';/\1/p" src/lib/shared.ts)
+          curl -fsS --retry 3 -H "apikey: $key" -H 'content-type: application/json' -d '{"tickets":[]}' "${api}mb_forget"
+          curl -fsS --retry 3 -H "apikey: $key" -H 'content-type: application/json' -d '{}' "${api}mb_heard" | head -c 300
+  weekly:
+    if: github.event.schedule != '41 14 * * *'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions: { contents: write, issues: write }
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with: { node-version: 24, cache: npm }
+      - run: npm ci
+      - name: Hours, closures and what visitors taught us
+        run: npm run data:refresh
+      - name: Restaurant links
+        run: |
+          npm run -s data:links | tee links.txt
+          if grep -qE '^(TAKEN|DEAD)' links.txt; then { echo; echo '**Links to check** (some sites only turn robots away):'; grep -E '^(TAKEN|DEAD)' links.txt | sed 's/^/- /'; } >> .cache/report.md; fi
+          rm links.txt
+      - name: Nothing goes out unless every check passes
+        run: npm test && npm run data:validate && npm run build
+      - name: Save what changed
+        run: |
+          git add data/curated.json data/osm.json data/learned.json
+          git diff --cached --quiet && exit 0
+          git config user.name 'github-actions[bot]'; git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'Weekly check-up: hours and crowds'
+          git pull --rebase origin main && git push
+      - name: Tell a person what needs a look
+        env: { GH_TOKEN: '${{ github.token }}' }
+        run: |
+          n=$(gh issue list --label weekly-check --state open --json number -q '.[0].number')
+          if [ ! -s .cache/report.md ]; then [ -z "$n" ] || gh issue close "$n" --comment 'Nothing left to look at.'; exit 0; fi
+          if [ -n "$n" ]; then gh issue edit "$n" --body-file .cache/report.md; else gh issue create --title 'Weekly check-up: places to look at' --label weekly-check --body-file .cache/report.md; fi

@@ -2,6 +2,7 @@
 // Addresses are geocoded with NYC GeoSearch (free, no key) and cached; opening
 // hours and osmId come from the OpenStreetMap baseline when the place matches.
 import fs from 'node:fs';
+import { applyHours } from './osm-hours.mjs';
 const CACHE = '.cache/geo.json';
 fs.mkdirSync('.cache', { recursive: true });
 const cache = fs.existsSync(CACHE) ? JSON.parse(fs.readFileSync(CACHE)) : {};
@@ -85,6 +86,8 @@ for (const [name, url] of Object.entries(JSON.parse(fs.readFileSync('scripts/lin
   if (p.hoursSource === was) { delete p.openingHours; delete p.hoursSource; }
   if (p.sources.length < 2) p.confidence = 0.42;
 }
+// Hours that changed on OpenStreetMap since (npm run data:refresh).
+applyHours(places, JSON.parse(fs.readFileSync('data/osm.json', 'utf8')).hours);
 fs.writeFileSync(CACHE, JSON.stringify(cache, null, 1));
 // Open pages only take data with a later stamp, so it has to move whenever a place changes, and only then.
 const last = fs.existsSync('data/curated.json') ? JSON.parse(fs.readFileSync('data/curated.json', 'utf8')) : null;

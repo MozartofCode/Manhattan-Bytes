@@ -2,6 +2,7 @@ import { useCallback, useEffect, useMemo, useRef, useState, type KeyboardEvent }
 import { AnimatePresence, motion } from 'motion/react';
 import { List, LoaderCircle, LocateFixed, Maximize, Minus, PanelLeftClose, Plus, SlidersHorizontal } from 'lucide-react';
 import curated from '../data/curated.json';
+import learned from '../data/learned.json';
 import { createSearch, parse, without, type Facet } from './lib/search.ts';
 import type { CuisineGroup, CuratedFile, Place } from './lib/types.ts';
 import { useReducedMotion, useViewport } from './lib/useViewport.ts';
@@ -19,10 +20,16 @@ import { useFresh } from './lib/fresh.ts';
 import { rank } from './lib/ranking.ts';
 import { occasionAt, trayFor } from './lib/picks.ts';
 import { Picks } from './components/Picks.tsx';
+import { teach, type Lessons } from './lib/crowd.ts';
+import { record } from './lib/shared.ts';
+import { useHeard } from './lib/useHeard.ts';
+import { askedAbout, load, question, trip, type Mine } from './lib/reports.ts';
+import { HowWasIt } from './components/HowWasIt.tsx';
 import { PlaceCard } from './components/PlaceCard.tsx';
 import { BottomSheet, EMPTY, HANDLE, snapHeight, type Snap } from './components/BottomSheet.tsx';
 
 const bundled = curated as unknown as CuratedFile;
+teach(learned as Lessons);
 const linked = () => { const id = idFromPath(location.pathname); return bundled.places.some((p) => p.id === id) ? id : null; };
 
 export function App() {
@@ -61,7 +68,8 @@ export function App() {
     document.addEventListener('visibilitychange', read);
     return () => { clearInterval(t); document.removeEventListener('visibilitychange', read); };
   }, []);
-  const now = visit ?? live;
+  const [heard, listen] = useHeard();
+  const now = useMemo(() => ({ ...(visit ?? live) }), [visit, live, heard]); // news from others redraws everything that shows a crowd
   const sun = useMemo(() => sunTimes(), [live.day]);
   const sky = useMemo(() => skyAt(now.minute, sun), [now.minute, sun]);
   const openCount = useMemo(() => data.places.filter((p) => openStatus(p.openingHours, now)?.open).length, [data, now]);
@@ -108,6 +116,24 @@ export function App() {
     return () => { v.removeEventListener('resize', on); setKeyboard(false); };
   }, [mobile]);
   useEffect(() => { if (keyboard) { setSnap('full'); return () => setSnap((s) => (s === 'full' ? 'half' : s)); } }, [keyboard]);
+
+  // Back from a place they asked the way to: one question, once.
+  const [ask, setAsk] = useState<{ place: Place; what: 'busy' | 'again' } | null>(null);
+  useEffect(() => {
+    const look = () => {
+      if (document.hidden) return;
+      const t = trip(); const what = question(t, Date.now()); const place = what && bundled.places.find((p) => p.id === t!.id);
+      const done = place && (what === 'again' ? load(place.id).again : openStatus(place.openingHours)?.open === false);
+      setAsk(place && !done ? { place, what } : null);
+    };
+    look(); document.addEventListener('visibilitychange', look);
+    return () => document.removeEventListener('visibilitychange', look);
+  }, []);
+  const reply = (answer?: Mine) => {
+    if (!ask) return;
+    askedAbout(ask.what); setAsk(null);
+    if (answer) { const was = load(ask.place.id); record(ask.place.id, was, { ...was, ...answer }).done.then((k) => { if (k === 'shared') listen(); }); }
+  };
 
   // Only offered where it can work: some browsers, and people who said no, block location.
   const [canLocate, setCanLocate] = useState(false);
@@ -202,7 +228,7 @@ export function App() {
   const options = occasionAt(now).options;
   const shortcuts = (className = '') => <Shortcuts options={options} parsed={parsed} onToggle={toggle} className={className} />;
   const tuned = options.some((x) => parsed.facets.some((f) => f.text === x.words));
-  const card = selected && <PlaceCard here={here} others={data.places} onOpen={open} now={now} live={live} away={Boolean(visit)} place={selected} mobile={mobile} onFit={mobile ? setCardHeight : undefined} onClose={mobile ? () => setSelectedId(null) : close} />;
+  const card = selected && <PlaceCard key={ask ? 'asking' : 'card'} heard={heard} onAnswered={listen} here={here} others={data.places} onOpen={open} now={now} live={live} away={Boolean(visit)} place={selected} mobile={mobile} onFit={mobile ? setCardHeight : undefined} onClose={mobile ? () => setSelectedId(null) : close} />;
   const enter = reducedMotion ? { initial: false as const, animate: {}, exit: { opacity: 0 } } : {
     initial: { opacity: 0, y: 18, filter: 'blur(10px)' }, animate: { opacity: 1, y: 0, filter: 'blur(0px)' }, exit: { opacity: 0, y: 10, filter: 'blur(6px)', transition: { duration: 0.14 } },
   };
@@ -293,6 +319,11 @@ export function App() {
           </div>
           {timepiece('absolute bottom-7 left-5 z-10 w-[min(600px,calc(100vw-560px))]')}
         </>
+      )}
+      {ask && !trouble && (
+        <div className="absolute top-[104px] left-1/2 z-20 w-max -translate-x-1/2 min-[1000px]:top-[120px]">
+          <HowWasIt name={ask.place.name} ask={ask.what} onSkip={() => reply()} onBusy={(level) => reply({ busy: { level, at: Date.now() } })} onAgain={(yes) => reply({ again: { yes, at: Date.now() } })} />
+        </div>
       )}
       {trouble && <p role="alert" className="glass absolute top-28 left-1/2 z-20 w-max max-w-[calc(100vw-32px)] -translate-x-1/2 rounded-2xl px-5 py-3 text-[14.5px] text-text">{trouble}</p>}
     </main>

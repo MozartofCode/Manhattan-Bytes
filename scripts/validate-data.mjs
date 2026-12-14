@@ -1,5 +1,6 @@
 // Fails (exit 1) when data/curated.json breaks the rules in SPEC 7.3.
 import fs from 'node:fs';
+import { parseHours } from '../src/lib/hours.ts';
 const errors = [];
 let data;
 try { data = JSON.parse(fs.readFileSync('data/curated.json', 'utf8')); } catch (e) { console.error(`curated.json does not parse: ${e.message}`); process.exit(1); }
@@ -20,6 +21,7 @@ for (const p of data.places) {
   for (const s of p.sources ?? []) if (!['Its own site', 'NYC Open Data', 'OpenStreetMap'].includes(s.publisher) || s.notes) bad(`${s.publisher} is not a source we use`);
   for (const k of ['ratings', 'love', 'but', 'goIf', 'skipIf', 'split']) if (p[k]) bad(`${k} came from review sites`);
   for (const u of [p.website, p.hoursSource, ...(p.sources ?? []).map((s) => s.url)]) if (u && REVIEWS.test(new URL(u).hostname)) bad(`review or listing site: ${u}`);
+  if (p.openingHours && !parseHours(p.openingHours)) bad(`hours we can't read: ${p.openingHours}`);
   if (p.openingHours && !p.hoursSource) bad('hours need a source');
   if (p.line && (p.line.length > 62 || /[.]$/.test(p.line))) bad('line must be one short phrase without a full stop');
   if (p.goodToKnow && (p.goodToKnow.length > 3 || p.goodToKnow.some((t) => t.length > 42))) bad('goodToKnow takes up to 3 short facts');

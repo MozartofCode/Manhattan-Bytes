@@ -2,11 +2,13 @@ import type { ReactNode } from 'react';
 import { ThumbsDown, ThumbsUp } from 'lucide-react';
 import { LEVELS } from '../lib/crowd.ts';
 import { EXAMPLE, fresh, type Mine, type Tally } from '../lib/reports.ts';
+import type { Kept } from '../lib/shared.ts';
 import { CrowdMark } from './CrowdKey.tsx';
 
 const TAP = 'grid h-8 place-items-center rounded-full text-dim transition-[color,background,opacity] hover:bg-white/[0.08] hover:text-text hover:opacity-100 aria-pressed:bg-white/[0.14] aria-pressed:text-text aria-pressed:opacity-100';
 
-interface Props { mine: Mine; tally: Tally; open: boolean; saved: boolean; onChange(m: Mine): void }
+interface Props { mine: Mine; tally: Tally; open: boolean; kept: Kept | null; onChange(m: Mine): void }
+const KEPT: Record<Kept, string> = { shared: 'Shared, without your name', here: 'Saved on this device', nowhere: 'Can’t be saved here' };
 
 function Ask({ label, caption, children }: { label: string; caption: ReactNode; children: ReactNode }) {
   return (
@@ -21,7 +23,7 @@ function Ask({ label, caption, children }: { label: string; caption: ReactNode; 
  * Two questions answered by tapping a picture, on one quiet row in the corner of the card.
  * They stay dim until used, so the restaurant's name leads. Tap again to take it back.
  */
-export function BeenHere({ mine, tally, open, saved, onChange }: Props) {
+export function BeenHere({ mine, tally, open, kept, onChange }: Props) {
   const busy = fresh(mine, Date.now());
   const { again, live } = tally;
   return (
@@ -42,7 +44,7 @@ export function BeenHere({ mine, tally, open, saved, onChange }: Props) {
           </Ask>
         )}
       </div>
-      <p role="status" className="mt-1 pr-1.5 text-right text-[11.5px] leading-none text-dim empty:hidden">{EXAMPLE ? 'Example answers' : busy || mine.again ? (saved ? 'Saved on this device' : 'Can’t be saved here') : ''}</p>
+      <p role="status" className="mt-1 pr-1.5 text-right text-[11.5px] leading-none text-dim empty:hidden">{EXAMPLE ? 'Example answers' : kept && (busy || mine.again) ? KEPT[kept] : ''}</p>
     </section>
   );
 }

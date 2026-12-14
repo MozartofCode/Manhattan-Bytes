@@ -28,7 +28,8 @@
     "agent:apply": "node scripts/agent/apply.mjs",
     "agent:prove": "node scripts/agent/prove.mjs",
     "data:validate": "node scripts/validate-data.mjs",
-    "data:links": "node scripts/check-links.mjs"
+    "data:links": "node scripts/check-links.mjs",
+    "data:refresh": "node scripts/refresh.mjs"
   },
   "dependencies": {
     "@fontsource-variable/geist": "^5.3.1",

@@ -11,7 +11,8 @@ const places = JSON.parse(fs.readFileSync('data/curated.json', 'utf8')).places.f
 const bad = []; let next = 0;
 await Promise.all(Array.from({ length: 16 }, async () => {
   while (next < places.length) {
-    const p = places[next++]; const r = await open(p.website);
+    const p = places[next++]; let r = await open(p.website);
+    if (r.error || r.code >= 500) { await new Promise((ok) => setTimeout(ok, 4000)); r = await open(p.website); } // one bad moment isn't a dead site
     const words = r.body.replace(/<script[\s\S]*?<\/script>/gi, ' ').match(TAKEN)?.[0];
     // 92 only means the site turns automated readers away; people can still open it.
     if (words) bad.push(`TAKEN?  ${p.name}: ${p.website} says "${words}"`);

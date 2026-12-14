@@ -5,7 +5,8 @@ import { CLOSED_COLOR, crowdAt, crowdDay, packedSpell, spellText, type Slot } fr
 import { cuisineLabel } from '../lib/format.ts';
 import { clock, openStatus, type Moment } from '../lib/hours.ts';
 import { backup, distanceText, type Spot } from '../lib/near.ts';
-import { EXAMPLE, asReports, exampleAnswers, load, save, tally, type Mine } from '../lib/reports.ts';
+import { EXAMPLE, asReports, exampleAnswers, load, setOff, tally, type Mine } from '../lib/reports.ts';
+import { record, toldOf, type Heard, type Kept } from '../lib/shared.ts';
 import { CrowdMark } from './CrowdKey.tsx';
 import { BeenHere } from './BeenHere.tsx';
 import { DayCurve } from './DayCurve.tsx';
@@ -17,6 +18,7 @@ interface Props {
   /** The real time, whatever the time slider says. */
   live: Moment;
   away: boolean; here: Spot | null; place: Place; mobile: boolean; others: Place[];
+  heard: Heard; onAnswered(): void;
   onClose(): void; onOpen(id: string): void; onFit?(height: number): void;
 }
 
@@ -33,7 +35,7 @@ const dish = (s: string) => { const t = s.replace(/\s*\(.*\)/, '').replace(/^(th
  * do I get (dishes on plates), is it any good (visitors' own taps, at the top). Crowd is the
  * only color. Something new joins one of the three; it doesn't get a row.
  */
-export function PlaceCard({ now, live, away, here, place: p, mobile, others, onClose, onOpen, onFit }: Props) {
+export function PlaceCard({ now, live, away, here, place: p, mobile, others, heard, onAnswered, onClose, onOpen, onFit }: Props) {
   const ref = useRef<HTMLDivElement>(null); const body = useRef<HTMLDivElement>(null); const foot = useRef<HTMLElement>(null);
   // Tell the panel how tall the card is, so it opens to exactly that and nothing needs scrolling.
   useEffect(() => {
@@ -45,10 +47,10 @@ export function PlaceCard({ now, live, away, here, place: p, mobile, others, onC
   const [copied, setCopied] = useState(false);
   const [peek, setPeek] = useState<Slot | null>(null);
   const [mine, setMine] = useState<Mine>(() => load(p.id));
-  const [saved, setSaved] = useState(true);
+  const [kept, setKept] = useState<Kept | null>(null); const open = useRef(p.id); open.current = p.id;
   useEffect(() => {
     ref.current?.focus({ preventScroll: true }); ref.current?.scrollTo({ top: 0 });
-    setCopied(false); setPeek(null); setMine(load(p.id));
+    setCopied(false); setPeek(null); setKept(null); setMine(load(p.id));
   }, [p.id]);
 
   const crowd = crowdAt(p, now); const today = crowdDay(p, now);
@@ -58,14 +60,20 @@ export function PlaceCard({ now, live, away, here, place: p, mobile, others, onC
   const shown = peek ? peek.crowd : crowd; const color = shown?.color ?? CLOSED_COLOR;
   // One line says how busy it is and how long that lasts: "Packed until 9:30 pm", "Closed until 5 pm".
   const spell = packedSpell(today);
+  const said = EXAMPLE ? tally([...asReports(mine), ...exampleAnswers(p.id, crowdAt(p, live))], Date.now()) : toldOf(heard, p.id, Date.now());
+  // People there speak for now, not for how long it lasts.
+  const firsthand = !away && said.live !== null && crowd?.name === said.live.level;
   const when = keep(peek && !peek.now ? `at ${clock(peek.minute)}`
+    : firsthand ? 'now'
     : spell?.now ? `until ${spell.to === null ? 'it closes' : clock(spell.to)}`
     : !crowd && hours?.text.startsWith('Closed, opens') ? hours.text.replace('Closed, opens', 'until')
     : away ? `at ${clock(now.minute)}` : 'now');
-  const later = spell && !spell.now ? keep(`Packed ${spellText(spell)}`) : null;
+  const later = spell && !spell.now && !firsthand ? keep(`Packed ${spellText(spell)}`) : null;
 
-  const answer = (m: Mine) => { setMine(m); setSaved(save(p.id, m)); };
-  const said = tally([...asReports(mine), ...(EXAMPLE ? exampleAnswers(p.id, crowdAt(p, live)) : [])], Date.now());
+  const answer = (m: Mine) => {
+    const { mine: next, done } = record(p.id, mine, m); setMine(next); setKept(null);
+    done.then((k) => { if (open.current === p.id) setKept(k); if (k === 'shared') onAnswered(); });
+  };
   const share = async () => {
     const url = location.origin + pathFor(p.id);
     // Phones get their own share sheet; computers get the link copied.
@@ -86,10 +94,10 @@ export function PlaceCard({ now, live, away, here, place: p, mobile, others, onC
               <div className="min-w-0 flex-1">
                 <h2 className="font-display text-[26px] leading-[1.1] tracking-[-0.015em] text-balance">{p.name}</h2>
                 <p className="mt-1.5 text-[14px] leading-[1.3] text-balance text-dim">{cuisineLabel(p)} in {p.neighborhood}, <span role="img" aria-label={`price ${p.priceLevel} of 4`}>{'$'.repeat(p.priceLevel)}</span>{here && `, ${distanceText(p, here)}`}</p>
-                <p className="mt-3 text-[19px] leading-[1.2] font-medium tabular-nums transition-colors" style={{ color }}><span className="inline-block first-letter:uppercase">{shown ? shown.name : hours ? 'Closed' : 'No hours yet'}</span> {hours && when}</p>
+                <p className="mt-3 text-[19px] leading-[1.2] font-medium tabular-nums transition-colors" style={{ color }}><span className="inline-block first-letter:uppercase">{shown ? shown.name : hours ? 'Closed' : 'No hours yet'}</span> {(hours || shown) && when}</p>
                 {later && <p className="mt-1 text-[13.5px] leading-tight text-dim tabular-nums">{later}</p>}
               </div>
-              <BeenHere mine={mine} tally={said} open={openStatus(p.openingHours, live)?.open !== false} saved={saved} onChange={answer} />
+              <BeenHere mine={mine} tally={said} open={openStatus(p.openingHours, live)?.open !== false} kept={kept} onChange={answer} />
             </div>
             {/* When it's no good now, somewhere like it that isn't packed. */}
             {instead && (
@@ -128,7 +136,7 @@ export function PlaceCard({ now, live, away, here, place: p, mobile, others, onC
       </div>
 
       <footer ref={foot} className="card-foot @container shrink-0 border-t border-line px-5"><div className="flex gap-2 @max-[360px]:gap-1.5">
-        <a className={`${MAIN} bg-text text-ink hover:bg-white`} target="_blank" rel="noreferrer"
+        <a className={`${MAIN} bg-text text-ink hover:bg-white`} target="_blank" rel="noreferrer" onClick={() => setOff(p.id)}
           href={`https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(`${p.name}, ${p.address}, New York, NY`)}`}><Navigation aria-hidden size={16} className="hidden @min-[430px]:block" />Directions</a>
         {p.website && <a className={ROUND} href={p.website} target="_blank" rel="noreferrer" aria-label={`${p.name} website`} title="Website"><Globe size={19} strokeWidth={1.7} /></a>}
         {p.phone && <a className={ROUND} href={`tel:${p.phone}`} aria-label={`Call ${p.name}`} title={p.phone.replace(/^\+1(...)(...)/, '($1) $2-')}><Phone size={18} strokeWidth={1.7} /></a>}

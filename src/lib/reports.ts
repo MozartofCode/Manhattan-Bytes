@@ -1,16 +1,19 @@
 import type { Crowd, Level } from './crowd.ts';
 
 /**
- * What visitors say with one tap: how busy it is right now, and whether they'd go again.
- * For now answers live only in this browser. A shared database later replaces `load`,
- * `save` and `OTHERS`; the counting below stays the same. An answer holds the place,
- * the answer and the time, and nothing about the person.
+ * What a visitor said with one tap: how busy it is right now, and whether they'd go again.
+ * This is their own copy, so the buttons remember; shared.ts sends it and reads everyone's.
+ * An answer holds the place, the answer and the time, and nothing about the person. Its
+ * ticket, known only to this browser, lets them change it or take it back.
  */
 export interface Report { at: number; busy?: Level; again?: boolean }
 /** One person's answers for one place. */
-export interface Mine { busy?: { level: Level; at: number }; again?: { yes: boolean; at: number } }
+export interface Mine { busy?: { level: Level; at: number; ticket?: string }; again?: { yes: boolean; at: number; ticket?: string } }
 
 const KEY = 'manhattan-bytes:answers';
+/** Every ticket given out, so old answers can be deleted too. */
+const TICKETS = 'manhattan-bytes:tickets';
+const TRIP = 'manhattan-bytes:trip';
 const HOUR = 3_600_000;
 /** Too few answers say more about who answered than about the place. */
 export const ENOUGH = 5;
@@ -27,8 +30,31 @@ export function save(id: string, mine: Mine): boolean {
   try { localStorage.setItem(KEY, JSON.stringify(all)); return true; } catch { return false; }
 }
 
-/** Deletes every answer kept in this browser. */
-export function forgetAll(): boolean { try { localStorage.removeItem(KEY); return true; } catch { return false; } }
+/** A new answer's ticket, remembered so it can be taken back. */
+export function newTicket(): string {
+  const t = crypto.randomUUID();
+  try { localStorage.setItem(TICKETS, JSON.stringify([...tickets(), t])); } catch { /* it can't be deleted later, only by us */ }
+  return t;
+}
+export function tickets(): string[] { try { const x: unknown = JSON.parse(localStorage.getItem(TICKETS) ?? '[]'); return Array.isArray(x) ? x : []; } catch { return []; } }
+
+/** Clears everything this site keeps in this browser. */
+export function forgetAll(): boolean { try { for (const k of [KEY, TICKETS, TRIP]) localStorage.removeItem(k); return true; } catch { return false; } }
+
+/**
+ * The last place they asked the way to, kept only in this browser, so we can ask once how it was.
+ * Soon after they're probably there ("busy?"); later they've probably been ("again?").
+ */
+export interface Trip { id: string; at: number; asked?: ('busy' | 'again')[] }
+export const setOff = (id: string) => { try { localStorage.setItem(TRIP, JSON.stringify({ id, at: Date.now() } satisfies Trip)); } catch { /* then we don't ask */ } };
+export function trip(): Trip | null { try { const t = JSON.parse(localStorage.getItem(TRIP) ?? 'null') as Trip | null; return t && typeof t.id === 'string' && t.at > 0 ? t : null; } catch { return null; } }
+export function question(t: Trip | null, now: number): 'busy' | 'again' | null {
+  if (!t) return null;
+  const min = (now - t.at) / 60_000;
+  const ask = min >= 10 && min < 75 ? 'busy' : min >= 75 && min < 3 * 1440 ? 'again' : null;
+  return ask && !t.asked?.includes(ask) ? ask : null;
+}
+export function askedAbout(what: 'busy' | 'again') { const t = trip(); if (t) try { localStorage.setItem(TRIP, JSON.stringify({ ...t, asked: [...(t.asked ?? []), what] })); } catch { /* fine */ } }
 
 /** A crowd answer is only news for an hour. */
 export const fresh = (mine: Mine, now: number) => (mine.busy && now - mine.busy.at < HOUR ? mine.busy : undefined);

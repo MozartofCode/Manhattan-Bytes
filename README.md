@@ -20,10 +20,11 @@ A 3D night map of 1,000 restaurants, bars, bakeries and slice shops. Free, open 
 - **Buildings fill up.** The fuller and redder a building, the busier the place is likely to be at that hour.
 - **Drag the clock.** See the city at breakfast, at dinner or at 2 am, with the sky to match. The map knows what's open when.
 - **One calm card per place.** When it gets busy, what to order, and somewhere nearby if it's packed.
+- **One tap helps everyone.** Two people say it's packed, and the card says so for the next hour. Enough "Go again?" answers move a place up or down.
 - **Near me.** What's open and not packed within a short walk. Your location never leaves your browser.
 
 > [!IMPORTANT]
-> **Crowd levels are estimates, not live counts.** They are simulated from the kind of place, the day and the hour. Hours and menus change too, so check with the restaurant before you go.
+> **Crowd levels are estimates, not live counts.** They start as a guess from the kind of place, the day and the hour, and get better as visitors tap "How busy?". Hours and menus change too, so check with the restaurant before you go.
 
 ## A look around
 
@@ -41,7 +42,7 @@ A 3D night map of 1,000 restaurants, bars, bakeries and slice shops. Free, open 
 
 ## Run it
 
-You need [Node](https://nodejs.org) 22.18 or newer. No keys, no accounts, no server.
+You need [Node](https://nodejs.org) 22.18 or newer. No keys and no accounts. While developing, answers stay in your browser.
 
 ```bash
 git clone https://github.com/MozartofCode/Manhattan-Bytes.git
@@ -68,17 +69,22 @@ Before each release, run `npm run data:links`. It opens every restaurant's websi
 | Opening hours, for 717 places | The restaurant's own site, or OpenStreetMap. The rest say "No hours yet" |
 | Dishes and tips | The restaurant's own site. Where a top-100 place has no menu we could read, the dish is our own pick |
 | The choice of places, price signs, one-line descriptions | Our own |
-| How busy a place is | Simulated, see [`crowd.ts`](src/lib/crowd.ts). A real feed can replace one function |
+| How busy a place is | Visitors there now, if two agree. Otherwise a guess from [`crowd.ts`](src/lib/crowd.ts), corrected weekly by [what visitors said](src/lib/learn.ts) |
+| Would go again | This site's own visitors, once five have answered |
 
-**No reviews or scores, on purpose.** `npm run data:validate` fails if a review or listing site gets in.
+**Nothing from review sites, on purpose.** `npm run data:validate` fails if a review or listing site gets in.
+
+Every Monday a [free GitHub job](.github/workflows/weekly.yml) picks up changed hours from OpenStreetMap, learns from the week's answers and checks every link. It opens an issue when a place seems to have closed. It uses no AI and no secrets.
 
 ## Privacy
 
-No accounts, cookies, ads or tracking. Search runs in the browser, and the two one-tap questions on a card are saved only on the visitor's own device. The site's [about page](about/index.html) has the full privacy notice and terms.
+No accounts, cookies, ads or tracking. Search runs in the browser. A tapped answer is saved as a place, an answer and a time, with nothing about who gave it, and visitors can delete theirs. The site's [about page](about/index.html) has the full privacy notice and terms.
 
 ## How it's built
 
-React 19, TypeScript, Vite, Tailwind CSS and MapLibre GL. The glowing buildings are a small custom WebGL layer. There is no backend.
+React 19, TypeScript, Vite, Tailwind CSS and MapLibre GL. The glowing buildings are a small custom WebGL layer. The only backend is one small Supabase table behind four functions, in [`supabase/migrations`](supabase/migrations/20261214000000_shared_answers.sql).
+
+Running your own copy? Apply that file to your own Supabase project, then change the address and key in [`shared.ts`](src/lib/shared.ts) and the address in `vercel.json`. The key is the public kind and can only call those functions.
 
 <details>
 <summary><strong>Where things are</strong></summary>
@@ -86,12 +92,12 @@ React 19, TypeScript, Vite, Tailwind CSS and MapLibre GL. The glowing buildings 
 | | |
 |---|---|
 | `src/lib/search.ts`, `synonyms.ts`, `neighborhoods.ts` | How a search is understood |
-| `src/lib/crowd.ts` | How busy each place is (simulated) |
+| `src/lib/crowd.ts`, `learn.ts` | How busy each place is, and how it learns |
 | `src/lib/hours.ts` | What's open at a given moment |
 | `src/lib/towers.ts` | The 3D buildings that fill with light |
 | `src/lib/sky.ts` | Colors for each hour, from New York's real sunrise and sunset |
 | `src/lib/picks.ts`, `near.ts` | Suggestions for right now, and Near me |
-| `src/lib/reports.ts` | The one-tap answers, kept on the visitor's device. In development, add `?example` to see made-up ones |
+| `src/lib/reports.ts`, `shared.ts` | The one-tap answers: the visitor's copy, and everyone's. In development, add `?example` to see made-up ones |
 | `src/components/` | The card, the list, the clock, the phone panel |
 | `about/` | Privacy, terms and credits |
 | `data/curated.json` | The 1,000 places. Built by `npm run data:seed`, never edited by hand |
@@ -110,6 +116,7 @@ React 19, TypeScript, Vite, Tailwind CSS and MapLibre GL. The glowing buildings 
 | `npm test` | Check search, hours, crowds and data |
 | `npm run data:seed` | Rebuild the places after an edit |
 | `npm run data:validate` | Check every place against the rules |
+| `npm run data:refresh` | The weekly check-up, by hand |
 | `npm run data:links` | Find dead or hijacked restaurant links |
 | `npm run data:baseline`, `data:contacts`, `data:buildings` | Refresh from OpenStreetMap and NYC Open Data |
 

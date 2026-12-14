@@ -213,3 +213,53 @@ test('common words find the new kinds of places', () => {
   for (const q of ['coffee', 'ice cream', 'vietnamese', 'spanish', 'wine bar', 'barbecue', 'doughnuts', 'turkish', 'gramercy', 'bubble tea']) assert.ok(search(q).matches.length >= 2, `${q}: ${search(q).matches.length}`);
 });
 test('search stays quick with every place', () => { const t = performance.now(); for (let i = 0; i < 20; i++) search('cheap noodles in chinatown open now'); assert.ok((performance.now() - t) / 20 < 60); });
+
+const crowds = await import('../src/lib/crowd.ts');
+const { learn } = await import('../src/lib/learn.ts');
+const { quality, hearAgain, rank } = await import('../src/lib/ranking.ts');
+const { read, toldOf } = await import('../src/lib/shared.ts');
+const { question } = await import('../src/lib/reports.ts');
+test('two people there beat the guess, for an hour and for that place only', () => {
+  const now = { day: 5, minute: 1170 }; const p = places.find((x) => crowdAt(x, now)?.name === 'packed'); const other = places.find((x) => x !== p && crowdAt(x, now)?.name === 'packed');
+  const usual = [{ day: 5, minute: 1159 }, { day: 4, minute: 1170 }, { day: 5, minute: 1220 }]; const was = usual.map((m) => crowdAt(p, m)?.level);
+  crowds.hearBusy(new Map([[p.id, { level: 'quiet', from: { day: 5, minute: 1160 } }]]));
+  assert.equal(crowdAt(p, now).name, 'quiet'); assert.equal(crowdAt(other, now).name, 'packed');
+  assert.equal(crowdAt(p, { day: 5, minute: 1219 })?.name, 'quiet'); assert.deepEqual(usual.map((m) => crowdAt(p, m)?.level), was);
+  crowds.hearBusy(new Map([[p.id, { level: 'steady', from: { day: 5, minute: 1430 } }]])); const past = crowdAt(p, { day: 6, minute: 20 }); if (past) assert.equal(past.name, 'steady');
+  crowds.hearBusy(new Map()); assert.equal(crowdAt(p, now).name, 'packed');
+});
+test('nobody can open a closed place by tapping', () => {
+  const now = { day: 2, minute: 400 }; const p = places.find((x) => x.openingHours && !crowdAt(x, now));
+  crowds.hearBusy(new Map([[p.id, { level: 'packed', from: now }]])); assert.equal(crowdAt(p, now), null); crowds.hearBusy(new Map());
+});
+test('learning: kinds learn together, a few answers barely move things, and nothing runs away', () => {
+  const asian = places.filter((p) => p.group === 'asian'); const at = { day: 2, minute: 19 * 60 + 30 };
+  const few = learn([[asian[0].id, 2, 19, 0, 1]], places); assert.ok(Math.abs(few.kinds['asian week'][19]) < 0.1);
+  const many = learn(asian.slice(0, 40).map((p) => [p.id, 2, 19, 0, 2]), places);
+  assert.ok(many.kinds['asian week'][19] < -0.2); assert.ok(Object.values(many.kinds).flat().every((x) => Math.abs(x) <= 0.35)); assert.equal(many.kinds['french week'], undefined);
+  const never = asian[50]; const was = crowds.crowdAt(never, at)?.level; crowds.teach(many); const is = crowds.crowdAt(never, at)?.level;
+  if (was) assert.ok(is < was, 'a place nobody answered for learns from its kind'); crowds.teach({ kinds: {}, places: {} });
+  assert.deepEqual(learn([['no-such-place', 2, 19, 0, 5], [asian[0].id, 2, 19, 7, 5]], places), { kinds: {}, places: {} });
+});
+test('would go again nudges the order without taking it over', () => {
+  const [p] = places; const base = quality(p);
+  hearAgain(new Map([[p.id, [5, 5]]])); const five = quality(p) - base; hearAgain(new Map([[p.id, [95, 100]]])); const hundred = quality(p) - base; hearAgain(new Map([[p.id, [0, 50]]])); const none = quality(p) - base;
+  hearAgain(new Map()); assert.ok(five > 0 && five < hundred && hundred < 0.1 && none < -0.2 && none > -0.45); assert.ok(rank(p, 1) > 0);
+});
+test('shared answers: totals are read safely and crowd news fades', () => {
+  const h = read({ again: { a: [4, 5], bad: [9, 5] }, busy: [['a', 2, 3, 10], ['b', 7, 2, 1]] }, 1e12);
+  assert.deepEqual(toldOf(h, 'a', 1e12), { again: { yes: 4, total: 5 }, live: { level: 'packed', people: 3, minutes: 10 } });
+  assert.equal(toldOf(h, 'a', 1e12 + 51 * 60_000).live, null); assert.deepEqual(toldOf(h, 'b', 1e12), { again: null, live: null }); assert.equal(toldOf(h, 'bad', 1e12).again, null); assert.equal(read(null, 0).votes.size, 0);
+});
+test('after Directions: busy while there, go again later, each only once', () => {
+  const min = (m) => m * 60_000; const t = { id: 'a', at: 0 };
+  assert.deepEqual([5, 20, 74, 90, 4000, 4400].map((m) => question(t, min(m))), [null, 'busy', 'busy', 'again', 'again', null]);
+  assert.equal(question({ ...t, asked: ['busy'] }, min(20)), null); assert.equal(question({ ...t, asked: ['busy'] }, min(90)), 'again'); assert.equal(question(null, 0), null);
+});
+const { applyHours, believable } = await import('./osm-hours.mjs');
+test('hours from the open map: only sensible ones, and never over a restaurant\'s own site', () => {
+  for (const s of ['Mo-Su 11:00-22:00', 'Tu-Su 17:00-02:00', '24/7', 'Mo-Fr 08:00-16:00; Sa,Su 09:00-17:00']) assert.ok(believable(s), s);
+  for (const s of ['', 'sunrise-sunset', 'Mo-Su 11:00-11:10', 'Mo 10:00-12:00', 'call us', 'Jan-Mar Mo-Su 10:00-20:00', 'Mo-Su 03:00-11:00']) assert.ok(!believable(s), s);
+  const p = [{ id: 'a', osmId: 'node/1', openingHours: 'x', hoursSource: 'https://own.com' }, { id: 'b', osmId: 'node/2' }, { id: 'c', openingHours: 'x', osmId: 'node/3', hoursSource: 'https://www.openstreetmap.org/node/3' }];
+  applyHours(p, { a: 'new', b: 'new', c: 'new' }); assert.deepEqual(p.map((x) => x.openingHours), ['x', 'new', 'new']); assert.equal(p[1].hoursSource, 'https://www.openstreetmap.org/node/2');
+});

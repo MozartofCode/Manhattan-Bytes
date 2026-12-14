@@ -315,7 +315,7 @@ export const MapView = forwardRef<MapHandle, Props>(function MapView(props, ref)
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [ready, matchKey, props.searchKey]);
 
-  // The hour: relight the pins and repaint the sky.
+  // The hour, or news from people there: relight the pins and repaint the sky.
   useEffect(() => {
     const map = mapRef.current;
     if (!ready || !map?.getSource('labels')) return;
@@ -324,7 +324,7 @@ export const MapView = forwardRef<MapHandle, Props>(function MapView(props, ref)
     const settled = setTimeout(() => { if (mapRef.current === map) paintBuildings(map, sky); }, 220);
     return () => clearTimeout(settled);
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [ready, now.day, now.minute, sky]);
+  }, [ready, now, sky]);
 
   // Re-center when the results list is hidden or shown.
   const lastFrame = useRef(props.frameKey);
@@ -352,7 +352,7 @@ export const MapView = forwardRef<MapHandle, Props>(function MapView(props, ref)
     map.setFilter('names', ['!', ['in', ['get', 'id'], ['literal', named.map((p) => p.id)]]]);
     map.setFilter('chosen', ['==', ['get', 'id'], selected?.id ?? '']);
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [ready, matchKey, props.picks.map((x) => x.place.id).join(), selected, now.day, now.minute]);
+  }, [ready, matchKey, props.picks.map((x) => x.place.id).join(), selected, now]);
 
   // "You are here".
   const { here } = props;

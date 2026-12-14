@@ -2,12 +2,12 @@ import { clock, openStatus, type Moment } from './hours.ts';
 import type { Place } from './types.ts';
 
 /**
- * SAMPLE DATA. Crowd levels are simulated from the kind of place, the hour and the day,
- * so the design can be tried before a real feed is connected. A real feed replaces `simulate`;
- * everything else reads `crowdAt`. Like the feeds on sale, a level is relative to the
- * place's own busiest hour (1), not a share of seats taken.
+ * How busy a place is, from three things, the surest first:
+ *   1. people there now: two who agree within the hour (`hearBusy`)
+ *   2. what earlier answers taught us about that place and that kind of place (`teach`)
+ *   3. `simulate`, a guess from the kind of place, the hour and the day
+ * A level is relative to the place's own busiest hour (1), not a share of seats taken.
  */
-export const CROWD_IS_SAMPLE = true;
 
 export type Level = 'quiet' | 'steady' | 'packed';
 export interface Crowd { level: number; name: Level; color: string }
@@ -23,7 +23,7 @@ export const CLOSED_COLOR = '#8390b5';
 const hash = (s: string) => { let h = 2166136261; for (let i = 0; i < s.length; i++) h = Math.imul(h ^ s.charCodeAt(i), 16777619); return (h >>> 0) / 2 ** 32; };
 const bump = (h: number, at: number, width: number) => Math.exp(-(((h - at) / width) ** 2) / 2);
 
-function simulate(p: Place, { day, minute }: Moment) {
+export function simulate(p: Place, { day, minute }: Moment) {
   // After midnight still belongs to the night before.
   const late = minute < 300;
   const d = late ? (day + 6) % 7 : day; const h = minute / 60 + (late ? 24 : 0);
@@ -40,10 +40,38 @@ function simulate(p: Place, { day, minute }: Moment) {
   return Math.min(1, Math.max(0.07, v * week * (0.62 + 0.5 * hash(`${p.name}!`))));
 }
 
+/** What people there said, and since when. It holds for an hour from then. */
+let told = new Map<string, { level: Level; from: Moment }>();
+export const hearBusy = (t: typeof told) => { told = t; };
+const SAID: Record<Level, number> = { quiet: 0.22, steady: 0.57, packed: 0.88 };
+function saidAt(id: string, now: Moment): Level | null {
+  const t = told.get(id); if (!t) return null;
+  const since = (now.day - t.from.day + 7) % 7 * 1440 + now.minute - t.from.minute;
+  return since >= 0 && since < 60 ? t.level : null;
+}
+
+/** Corrections worked out from everyone's answers once a week (learn.ts). Empty until there are enough. */
+export interface Lessons { kinds: Record<string, number[]>; places: Record<string, number> }
+let lessons: Lessons = { kinds: {}, places: {} };
+export const teach = (l: Lessons) => { lessons = l; };
+/** Places that fill up alike: the same kind, on a school night or a weekend. After midnight still belongs to the night before. */
+export function kindAt(p: Place, { day, minute }: Moment): string {
+  const d = minute < 300 ? (day + 6) % 7 : day;
+  return `${p.group} ${d === 0 || d >= 5 ? 'weekend' : 'week'}`;
+}
+/** Between two hours the correction slides, so the day's line has no steps in it. Each one counts for the middle of its hour. */
+function lesson(p: Place, now: Moment): number {
+  const hours = lessons.kinds[kindAt(p, now)]; const own = lessons.places[p.id] ?? 0; if (!hours) return own;
+  const h = (now.minute / 60 + 23.5) % 24; const a = Math.floor(h); const part = h - a;
+  return hours[a] * (1 - part) + hours[(a + 1) % 24] * part + own;
+}
+
 /** How busy a place is at a moment, or null when it's closed or we don't know its hours. */
 export function crowdAt(p: Place, now: Moment): Crowd | null {
-  if (openStatus(p.openingHours, now)?.open !== true) return null;
-  const level = simulate(p, now);
+  const open = openStatus(p.openingHours, now)?.open; const said = saidAt(p.id, now);
+  if (open === false || (open === undefined && !said)) return null;
+  const guess = Math.min(1, Math.max(0.07, simulate(p, now) + lesson(p, now)));
+  const level = said && nameOf(guess).name !== said ? SAID[said] : guess;
   const { name, color } = nameOf(level);
   return { level, name, color };
 }
@@ -54,6 +82,7 @@ const at = (day: number, minute: number): Moment => ({ day: (day + Math.floor(mi
 export interface Slot { minute: number; crowd: Crowd | null; now: boolean; past: boolean }
 /** Today in half hours, from opening to closing. Minutes run past 1440 for the small hours. */
 export function crowdDay(p: Place, now: Moment): Slot[] {
+  if (!p.openingHours) return [];
   const late = now.minute < 300; // after midnight is still last night
   const day = late ? (now.day + 6) % 7 : now.day; const minute = now.minute + (late ? 1440 : 0);
   const slots: Slot[] = [];

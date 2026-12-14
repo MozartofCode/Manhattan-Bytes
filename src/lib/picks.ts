@@ -2,6 +2,7 @@ import type { Place } from './types.ts';
 import { openStatus, type Moment } from './hours.ts';
 import { crowdAt } from './crowd.ts';
 import { hardToWalkInto } from './near.ts';
+import { quality } from './ranking.ts';
 
 export interface Pick { why: string; place: Place }
 type Fits = (p: Place) => boolean;
@@ -57,7 +58,7 @@ export function picksFor(places: Place[], now: Moment, turn = 0): Pick[] {
   const ready = places.filter((p) => p.status === 'open' && !hardToWalkInto(p)
     && openStatus(p.openingHours, now)?.open && openStatus(p.openingHours, later(now, 60))?.open
     && crowdAt(p, now)?.name !== 'packed' && crowdAt(p, later(now, 30))?.name !== 'packed');
-  const rank = new Map(ready.map((p) => [p, p.score + hash(`${p.id}${now.day}`) * 0.3]));
+  const rank = new Map(ready.map((p) => [p, quality(p) + hash(`${p.id}${now.day}`) * 0.3]));
   const picks: Pick[] = [];
   for (const [why, fits] of occasionAt(now).slots) {
     const fit = ready.filter((p) => fits(p) && !picks.some((x) => x.place === p)).sort((a, b) => rank.get(b)! - rank.get(a)!);
