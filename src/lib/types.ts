@@ -23,4 +23,4 @@ export interface Place {
   firstResearchedAt: string; lastResearchedAt: string; status: 'open' | 'closed' | 'unsure';
 }
 
-export interface CuratedFile { updatedAt: string; sample?: boolean; places: Place[] }
+export interface CuratedFile { updatedAt: string; places: Place[] }

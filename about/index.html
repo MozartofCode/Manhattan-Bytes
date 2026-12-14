@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#07090f" />
+    <meta name="color-scheme" content="dark" />
+    <meta name="description" content="How Manhattan Bytes works, what it doesn't collect, the terms of use and where its facts come from." />
+    <meta property="og:title" content="About Manhattan Bytes" />
+    <meta property="og:description" content="How it works, privacy, terms and credits." />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <title>About, privacy and terms | Manhattan Bytes</title>
+  </head>
+  <body class="about">
+    <main>
+      <a class="home" href="/">Back to the map</a>
+      <h1>About Manhattan Bytes</h1>
+      <p class="lead">A free, open source map of 1,000 places to eat and drink in Manhattan. It's an independent project for general information. No restaurant pays to be here.</p>
+      <nav aria-label="On this page"><a href="#crowds">Crowd levels</a><a href="#facts">The facts</a><a href="#privacy">Privacy</a><a href="#terms">Terms</a><a href="#credits">Credits</a></nav>
+
+      <section id="crowds">
+        <h2>Crowd levels are estimates</h2>
+        <p>Quiet, Steady and Packed are <strong>not live counts</strong>. They are a computer's guess from the kind of place, the day and the hour. Nobody is measuring the room, so a place marked Quiet can have a line out the door. That goes for "Packed until" times and the suggestions of somewhere calmer too.</p>
+      </section>
+
+      <section id="facts">
+        <h2>Where the facts come from</h2>
+        <p>Names, addresses, hours, phone numbers and dishes come from the restaurants' own websites, New York City's open records and OpenStreetMap. The choice of places, the short descriptions, the price signs and some of the dishes are our own. Nothing is copied from review sites.</p>
+        <p>Restaurants change hours, menus and prices, move and close, often without notice. <strong>Check with the restaurant before you go</strong>, above all on holidays.</p>
+        <p><strong>Allergies and diets:</strong> never rely on this site. Dishes, ingredients and words like "vegetarian" or "kosher" may be wrong or out of date. Ask the restaurant.</p>
+        <p>Run one of these places, or spotted a mistake? <a href="https://github.com/MozartofCode/Manhattan-Bytes/issues/new/choose">Tell us here</a> and we'll correct it or take it down.</p>
+      </section>
+
+      <section id="privacy">
+        <h2>Privacy</h2>
+        <p>There are no accounts, no cookies, no ads and no visitor tracking. We don't ask for your name or email, and we don't sell or share personal information because we don't collect any.</p>
+        <dl>
+          <dt>What you search</dt><dd>Search runs inside your browser. What you type is never sent to us.</dd>
+          <dt>Your location</dt><dd>Only used if you tap Near me and your browser asks you first. It stays in the open page, is never sent to us or saved, and is gone when you close the page.</dd>
+          <dt>Your answers</dt><dd>When you tap "Go again?" or "How busy?", the answer and the time are saved in this browser only. <button type="button" id="forget">Delete my answers</button> <span id="forgot" role="status"></span></dd>
+          <dt>Other companies</dt><dd>Like any website, the company that hosts this site, and OpenFreeMap, which supplies the map, receive your IP address and basic browser details when your browser asks them for a page or a piece of map. The pieces asked for show which area you're looking at. They follow their own privacy policies.</dd>
+          <dt>Links out</dt><dd>Directions open in Google Maps, and website buttons open the restaurant's own site. From there, their rules apply.</dd>
+        </dl>
+        <p>If this ever changes, this page will change first.</p>
+      </section>
+
+      <section id="terms">
+        <h2>Terms of use</h2>
+        <p>By using Manhattan Bytes you agree to these terms. If you don't agree, please don't use the site.</p>
+        <ul>
+          <li><strong>Information only.</strong> This is a free guide for general information. It isn't professional, health, dietary or safety advice, and it isn't a booking service.</li>
+          <li><strong>No promises.</strong> The site is provided "as is" and "as available", without warranties of any kind, express or implied, including accuracy, availability, fitness for a particular purpose and non-infringement. Anything here may be wrong, incomplete or out of date.</li>
+          <li><strong>Your own judgment.</strong> You decide where to go, what to eat and how to get there. Walking times are rough estimates. Watch the street, not the map.</li>
+          <li><strong>Not affiliated.</strong> We aren't connected with, endorsed by or paid by the restaurants shown, the City of New York or any other company named here. Names and trademarks belong to their owners and are used only to identify them.</li>
+          <li><strong>Other websites.</strong> We don't control the sites we link to, and we aren't responsible for them.</li>
+          <li><strong>Limit of liability.</strong> To the fullest extent the law allows, the people who make Manhattan Bytes are not liable for any loss, injury, illness, cost or damage of any kind, direct or indirect, that comes from using the site, being unable to use it, or relying on anything in it.</li>
+          <li><strong>Fair use of the site.</strong> Don't break the law with it, attack it or overload it.</li>
+          <li><strong>Changes and law.</strong> We may change the site or these terms at any time; the date below shows the latest version. New York State law applies. If one part of these terms can't be enforced, the rest still stands. Nothing here limits rights the law doesn't let you give up.</li>
+        </ul>
+      </section>
+
+      <section id="credits">
+        <h2>Credits</h2>
+        <ul>
+          <li>Map data © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>, under the Open Database License</li>
+          <li>Map tiles by <a href="https://openfreemap.org/">OpenFreeMap</a>, © <a href="https://openmaptiles.org/">OpenMapTiles</a></li>
+          <li>Restaurant records, building shapes and the borough outline from <a href="https://opendata.cityofnewyork.us/">NYC Open Data</a></li>
+          <li>The code is open source under the MIT license, <a href="https://github.com/MozartofCode/Manhattan-Bytes">on GitHub</a>. It's built on <a href="/licenses.txt">other people's open source work</a></li>
+        </ul>
+      </section>
+
+      <footer>Last updated December 13, 2026. Questions: <a href="https://github.com/MozartofCode/Manhattan-Bytes/issues/new/choose">write to us on GitHub</a>. It's public, so please leave out anything private.</footer>
+    </main>
+    <script type="module" src="/src/about/main.ts"></script>
+  </body>
+</html>

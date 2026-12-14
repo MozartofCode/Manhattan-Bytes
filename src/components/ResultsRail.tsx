@@ -49,7 +49,7 @@ export function ResultsRail({ now, here, action, result, shown, hoveredId, selec
                 <CrowdMark crowd={crowd} height={30} />
                 <span className="min-w-0 flex-1">
                   <span className="block truncate font-display text-[16.5px] leading-snug">{p.name}</span>
-                  <span className="block truncate text-[13.5px] text-dim">{here ? `${distanceText(p, here)}, ${cuisineLabel(p).toLowerCase()}` : `${cuisineLabel(p)} in ${p.neighborhood}`}</span>
+                  <span className="block truncate text-[13.5px] text-dim">{here ? `${distanceText(p, here)}, ${cuisineLabel(p)}` : `${cuisineLabel(p)} in ${p.neighborhood}`}</span>
                 </span>
                 <span className="shrink-0 text-right text-[13px] leading-snug text-dim"><span className="block font-medium first-letter:uppercase" style={{ color: crowd?.color }}>{crowd?.name ?? (p.openingHours ? 'Closed' : 'No hours')}</span><Price level={p.priceLevel} /></span>
               </button>

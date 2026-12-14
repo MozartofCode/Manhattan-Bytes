@@ -1,0 +1,17 @@
+name: Fix or suggest a restaurant
+description: Wrong hours, a closed place, a bad link, or somewhere we should add
+labels: [data]
+body:
+  - type: markdown
+    attributes: { value: "Issues are public, so please leave out emails, phone numbers and anything else that's private. A restaurant's own public number is fine." }
+  - type: input
+    id: place
+    attributes: { label: Which restaurant?, placeholder: "Katz's Delicatessen, Lower East Side" }
+    validations: { required: true }
+  - type: textarea
+    id: wrong
+    attributes: { label: What should change?, placeholder: "It opens at 8 am on Sundays, not 10." }
+    validations: { required: true }
+  - type: input
+    id: proof
+    attributes: { label: Link to the restaurant's own page that shows it, description: "Not a review or listing site. Leave empty if you work there and say so above." }

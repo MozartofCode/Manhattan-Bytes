@@ -1,55 +1,128 @@
+<div align="center">
+
 # Manhattan Bytes
 
-Type what you're craving and the map lights up with where to eat in Manhattan.
+**Type what you're craving and Manhattan lights up with where to eat.**
 
-This is the UI-first preview: 1,000 real places to eat and drink, a custom night map and instant in-browser search. No keys, accounts or server.
+A 3D night map of 1,000 restaurants, bars, bakeries and slice shops. Free, open source, no account.
+
+[![Check](https://github.com/MozartofCode/Manhattan-Bytes/actions/workflows/check.yml/badge.svg)](https://github.com/MozartofCode/Manhattan-Bytes/actions/workflows/check.yml)
+[![Code: MIT](https://img.shields.io/badge/code-MIT-7c5cff)](LICENSE)
+[![Data: ODbL](https://img.shields.io/badge/data-ODbL-35d6c6)](data/LICENSE.md)
+
+<img src="docs/demo.gif" width="720" alt="Dragging the clock from morning to dinner time, searching for pasta in the West Village, and opening a restaurant's card" />
+
+</div>
+
+## What it does
+
+- **Search like you talk.** "Cheap late-night ramen", "date night West Village", "brunch on the Upper West Side".
+- **Buildings fill up.** The fuller and redder a building, the busier the place is likely to be at that hour.
+- **Drag the clock.** See the city at breakfast, at dinner or at 2 am, with the sky to match. The map knows what's open when.
+- **One calm card per place.** When it gets busy, what to order, and somewhere nearby if it's packed.
+- **Near me.** What's open and not packed within a short walk. Your location never leaves your browser.
+
+> [!IMPORTANT]
+> **Crowd levels are estimates, not live counts.** They are simulated from the kind of place, the day and the hour. Hours and menus change too, so check with the restaurant before you go.
+
+## A look around
+
+| Search | A place |
+|---|---|
+| ![Search results for ramen, numbered on the map](docs/search.jpg) | ![A restaurant's card beside its building](docs/card.jpg) |
+
+| The city at 1 pm |
+|---|
+| ![The West Village in daylight colors at lunch time](docs/day.jpg) |
+
+| On a phone | A card | Near me |
+|---|---|---|
+| ![The whole island on a phone](docs/phone-home.jpg) | ![A restaurant card on a phone](docs/phone-card.jpg) | ![Places within a short walk](docs/phone-near.jpg) |
+
+## Run it
+
+You need [Node](https://nodejs.org) 22.18 or newer. No keys, no accounts, no server.
 
 ```bash
+git clone https://github.com/MozartofCode/Manhattan-Bytes.git
+cd Manhattan-Bytes
 npm install
 npm run dev
 ```
 
-## What's real and what's a placeholder
+Then open http://localhost:5173.
 
-| Real | Placeholder |
+## Put it online
+
+`npm run build` writes a plain static site to `dist`, with a page for every restaurant. Any static host works.
+
+On Vercel, import the repository and press Deploy: [`vercel.json`](vercel.json) already has the settings and security headers. On another host, set `SITE_URL=https://your-domain` when you build, so link previews and the sitemap use the right address, and copy the headers from `vercel.json`.
+
+Before each release, run `npm run data:links`. It opens every restaurant's website and flags the ones that died or were taken over. It happens more than you'd think.
+
+## Where the facts come from
+
+| | |
 |---|---|
-| Restaurant names, addresses and map positions | How busy each place is (simulated) |
-| Opening hours for 717 of them, each with the page it came from. The rest say "No hours yet" | Ranking scores, confidence and the new places' price levels |
-| 7,426 background dots from OpenStreetMap | The run log in `data/runs` |
-| 100 full cards: our own one-line reason to go, what to order, and tips from the place's own site | What to order, where a place has no menu we could read: our own pick |
-| 900 shorter cards, made only of open records and the places' own sites | |
+| Names, addresses, positions | New York City's restaurant records and OpenStreetMap |
+| Opening hours, for 717 places | The restaurant's own site, or OpenStreetMap. The rest say "No hours yet" |
+| Dishes and tips | The restaurant's own site. Where a top-100 place has no menu we could read, the dish is our own pick |
+| The choice of places, price signs, one-line descriptions | Our own |
+| How busy a place is | Simulated, see [`crowd.ts`](src/lib/crowd.ts). A real feed can replace one function |
 
-**No reviews or scores.** Facts come only from the places' own sites, NYC Open Data and OpenStreetMap. `npm run data:validate` fails if a review or listing site gets in.
+**No reviews or scores, on purpose.** `npm run data:validate` fails if a review or listing site gets in.
 
-**How the 1,000 were chosen.** They are our own pick of well-regarded places, not a ranking from anyone's ratings. A place got in only if New York City's current restaurant records, the open map or its own site confirm it exists at that address.
+## Privacy
 
-Both `data/curated.json` and the sample run log in `data/runs` carry `"sample": true`. Remove the flag and the preview notices disappear.
+No accounts, cookies, ads or tracking. Search runs in the browser, and the two one-tap questions on a card are saved only on the visitor's own device. The site's [about page](about/index.html) has the full privacy notice and terms.
 
-## Where things are
+## How it's built
 
-- `src/lib/search.ts`, `synonyms.ts`, `neighborhoods.ts`: how a query is understood
-- `src/lib/ranking.ts`: the ranking formula
-- `src/lib/mapStyle.ts`: the map's look
-- `src/lib/sky.ts`: colors for each time of day, from New York's real sunrise and sunset
-- `src/lib/hours.ts`: what's open at a given moment
-- `src/lib/crowd.ts`: how busy each place is. **Simulated for now**; a real feed replaces `simulate`
-- `scripts/seed-contacts.json`: each place's website and phone, from `npm run data:contacts`
-- `src/lib/links.ts`: each restaurant's own address, like `/r/raos-east-harlem`. The build writes a real page for each one, with its own title and preview text
-- `src/lib/reports.ts`: one-tap answers ("how busy is it", "would you go again"), saved only in the visitor's browser for now. On the dev server, add `?example` to the address to see made-up answers
-- `src/lib/pictures.tsx`: the little drawings for dishes and notes, matched by word
-- `src/lib/picks.ts`: the three suggestions on the first screen, by time of day
-- `src/lib/near.ts`: "Near me". The browser asks permission; the location stays in the page's memory and is never saved or received by us
-- `src/lib/fresh.ts`: open pages re-read `places.json` every 30 minutes and update themselves. Something still has to publish newer data
-- `src/lib/towers.ts`: the 3D buildings that fill with light
-- `scripts/fetch-buildings.mjs`: real building outlines and heights (NYC Open Data), saved to `data/buildings.json`
-- `src/styles/tokens.css`: colors, type and surfaces
-- `scripts/more/`: the 900 shorter cards. `*.txt` holds our picks, `match.py` and `trim.py` match them to the city's records and the open map, `sites.mjs` reads their own sites, and `build.mjs` writes `places.json`. A dish, a phrase or opening hours we can't back up are left out
-- `scripts/agent/`: checks the cards against the restaurants' own sites, with proof for every change
-- `scripts/seed-places.txt`: the first 100 picks, one per line. Edit, then run `npm run data:seed`
-- `scripts/seed-cards.txt`: the words on the first 100 cards: one line, what to order, tips
-- `scripts/seed-sources.json`: the own sites and open records behind them
-- `scripts/seed-hours.txt`: hours that OpenStreetMap lacks or has wrong, from the places' own sites
+React 19, TypeScript, Vite, Tailwind CSS and MapLibre GL. The glowing buildings are a small custom WebGL layer. There is no backend.
 
-`npm test` checks search, `npm run data:validate` checks the data, and `npm run data:baseline` refreshes OpenStreetMap.
+<details>
+<summary><strong>Where things are</strong></summary>
 
-Map data © OpenStreetMap contributors. Tiles by OpenFreeMap with the OpenMapTiles schema. Borough outline from NYC Open Data.
+| | |
+|---|---|
+| `src/lib/search.ts`, `synonyms.ts`, `neighborhoods.ts` | How a search is understood |
+| `src/lib/crowd.ts` | How busy each place is (simulated) |
+| `src/lib/hours.ts` | What's open at a given moment |
+| `src/lib/towers.ts` | The 3D buildings that fill with light |
+| `src/lib/sky.ts` | Colors for each hour, from New York's real sunrise and sunset |
+| `src/lib/picks.ts`, `near.ts` | Suggestions for right now, and Near me |
+| `src/lib/reports.ts` | The one-tap answers, kept on the visitor's device. In development, add `?example` to see made-up ones |
+| `src/components/` | The card, the list, the clock, the phone panel |
+| `about/` | Privacy, terms and credits |
+| `data/curated.json` | The 1,000 places. Built by `npm run data:seed`, never edited by hand |
+| `scripts/seed-*` and `scripts/more/` | What the places are built from: the first 100, and the other 900 |
+| `scripts/agent/` | A research assistant that checks cards against restaurants' own sites, [with proof for every change](scripts/agent/README.md) |
+
+</details>
+
+<details>
+<summary><strong>Commands</strong></summary>
+
+| | |
+|---|---|
+| `npm run dev` | Start it on your computer |
+| `npm run build`, `npm run preview` | Build the real site, and try it with its security headers |
+| `npm test` | Check search, hours, crowds and data |
+| `npm run data:seed` | Rebuild the places after an edit |
+| `npm run data:validate` | Check every place against the rules |
+| `npm run data:links` | Find dead or hijacked restaurant links |
+| `npm run data:baseline`, `data:contacts`, `data:buildings` | Refresh from OpenStreetMap and NYC Open Data |
+
+</details>
+
+## Help out
+
+Wrong hours? A place that closed? Run one of these restaurants? [Open an issue](https://github.com/MozartofCode/Manhattan-Bytes/issues/new/choose), no code needed. [CONTRIBUTING.md](CONTRIBUTING.md) has the rest.
+
+## License and credits
+
+The code is [MIT](LICENSE). The restaurant data is under the [Open Database License](data/LICENSE.md), because parts of it come from OpenStreetMap.
+
+Map data © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright). Tiles by [OpenFreeMap](https://openfreemap.org), © [OpenMapTiles](https://openmaptiles.org). Restaurant records, building shapes and the borough outline from [NYC Open Data](https://opendata.cityofnewyork.us).
+
+An independent project, not affiliated with the restaurants shown or the City of New York. Names and trademarks belong to their owners. Provided as is, with no warranty.

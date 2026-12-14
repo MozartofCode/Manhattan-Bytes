@@ -1,0 +1,10 @@
+name: Bug or idea
+description: Something doesn't work, or could be better
+body:
+  - type: textarea
+    id: what
+    attributes: { label: What happened, or what would you like? }
+    validations: { required: true }
+  - type: input
+    id: where
+    attributes: { label: Phone or computer, and which browser?, placeholder: "iPhone, Safari" }

@@ -12,6 +12,7 @@ import { CityClock, ClockButton } from './components/CityClock.tsx';
 import { nycNow, openStatus, type Moment } from './lib/hours.ts';
 import { skyAt, sunTimes } from './lib/sky.ts';
 import { CrowdKey } from './components/CrowdKey.tsx';
+import { ESTIMATES, Fine } from './components/Fine.tsx';
 import { HOME_TITLE, idFromPath, pathFor } from './lib/links.ts';
 import { nearby, whereAmI, type Spot } from './lib/near.ts';
 import { useFresh } from './lib/fresh.ts';
@@ -214,9 +215,10 @@ export function App() {
 
       {mobile ? (
         <>
-          <header className="pointer-events-none absolute inset-x-0 top-0 z-10 flex items-center justify-between bg-gradient-to-b from-ink from-30% to-transparent px-4 pt-3 pb-16">
-            <h1 className="font-display text-[21px]">Manhattan Bytes</h1>
-            <CrowdKey className="absolute top-12 left-4 !gap-3 !text-[12px]" />
+          <header className="pointer-events-none absolute inset-x-0 top-0 z-10 flex items-center justify-between bg-gradient-to-b from-ink from-60% to-transparent px-4 pt-3 pb-16">
+            <h1 className="font-display text-[21px] max-[350px]:text-[18px]">Manhattan Bytes</h1>
+            <CrowdKey className="absolute top-12 left-4 !gap-3 max-[350px]:!gap-2 !text-[12px]"><a href={ESTIMATES} className="fine pointer-events-auto underline decoration-white/30 underline-offset-2">estimates</a></CrowdKey>
+            <Fine crowds={false} className="absolute inset-x-4 top-[72px]" />
             <ClockButton now={now} away={Boolean(visit)} sun={sun} openCount={openCount} open={dial} onClick={() => setDial((d) => !d)} />
           </header>
           {dial && timepiece('!absolute inset-x-3 top-[76px] z-30', true)}
@@ -237,7 +239,7 @@ export function App() {
         </>
       ) : (
         <>
-          <div className="pointer-events-none absolute inset-x-5 top-5 bottom-5 z-10 flex flex-col gap-3">
+          <div className="pointer-events-none absolute inset-x-5 top-5 bottom-7 z-10 flex flex-col gap-3">
             <header className="glass pointer-events-auto mx-auto w-full max-w-[1180px] shrink-0 rounded-[22px]">
               <div className="flex items-center gap-4 py-2 pr-3 pl-5 xl:gap-6">
                 <h1 className="shrink-0 font-display text-[21px] leading-none tracking-[-0.01em] xl:text-[24px]">Manhattan Bytes</h1>
@@ -280,7 +282,8 @@ export function App() {
             </div>
           </div>
 
-          <div className={`absolute bottom-5 z-10 flex items-center gap-3 ${selected ? 'right-[416px]' : 'right-5'}`}>
+          <Fine className="absolute right-4 bottom-[3px] z-10 rounded-md bg-ink/65 px-1.5 py-0.5" />
+          <div className={`absolute bottom-7 z-10 flex items-center gap-3 ${selected ? 'right-[416px]' : 'right-5'}`}>
             {!selected && <CrowdKey className="glass h-11 rounded-full px-4" />}
             <div className="glass flex h-11 items-center rounded-full px-1">
               <button type="button" className="icon-btn" aria-label="Zoom out" onClick={() => map.current?.zoom(-0.8)}><Minus size={17} /></button>
@@ -288,7 +291,7 @@ export function App() {
               <button type="button" className="icon-btn" aria-label="Show the whole island" title="Show the whole island" onClick={() => { setSelectedId(null); map.current?.home(); }}><Maximize size={16} /></button>
             </div>
           </div>
-          {timepiece('absolute bottom-5 left-5 z-10 w-[min(600px,calc(100vw-560px))]')}
+          {timepiece('absolute bottom-7 left-5 z-10 w-[min(600px,calc(100vw-560px))]')}
         </>
       )}
       {trouble && <p role="alert" className="glass absolute top-28 left-1/2 z-20 w-max max-w-[calc(100vw-32px)] -translate-x-1/2 rounded-2xl px-5 py-3 text-[14.5px] text-text">{trouble}</p>}

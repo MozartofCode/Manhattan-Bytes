@@ -27,6 +27,9 @@ export function save(id: string, mine: Mine): boolean {
   try { localStorage.setItem(KEY, JSON.stringify(all)); return true; } catch { return false; }
 }
 
+/** Deletes every answer kept in this browser. */
+export function forgetAll(): boolean { try { localStorage.removeItem(KEY); return true; } catch { return false; } }
+
 /** A crowd answer is only news for an hour. */
 export const fresh = (mine: Mine, now: number) => (mine.busy && now - mine.busy.at < HOUR ? mine.busy : undefined);
 

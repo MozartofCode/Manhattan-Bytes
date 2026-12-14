@@ -1,6 +1,5 @@
 {
- "updatedAt": "2026-12-14T04:09:48.478Z",
- "sample": true,
+ "updatedAt": "2026-12-14T04:20:58.589Z",
  "places": [
   {
    "id": "katzs-delicatessen-lower-east-side",
@@ -5600,7 +5599,6 @@
    ],
    "goodToKnow": [],
    "bookAhead": true,
-   "website": "http://raosrestaurants.com/location_ny.html",
    "phone": "+12127226709",
    "skipThis": [],
    "tags": [
@@ -5633,7 +5631,8 @@
    ],
    "firstResearchedAt": "2026-12-13",
    "lastResearchedAt": "2026-12-13",
-   "status": "open"
+   "status": "open",
+   "website": "https://raossince1896.com/"
   },
   {
    "id": "sylvias-harlem",
@@ -6811,7 +6810,6 @@
    ],
    "priceLevel": 2,
    "verdict": "",
-   "website": "https://www.456newshanghai.com/",
    "phone": "+12123499999",
    "orderThis": [],
    "skipThis": [],
@@ -6833,12 +6831,6 @@
      "title": "456 New Shanghai on the open map",
      "url": "https://www.openstreetmap.org/node/9771053151",
      "publisher": "OpenStreetMap",
-     "retrievedAt": "2026-12-13"
-    },
-    {
-     "title": "456 New Shanghai's own site",
-     "url": "https://www.456newshanghai.com/",
-     "publisher": "Its own site",
      "retrievedAt": "2026-12-13"
     }
    ],
@@ -7241,7 +7233,6 @@
    ],
    "priceLevel": 2,
    "verdict": "",
-   "website": "https://www.alachimasalany.com/",
    "phone": "+12128740737",
    "orderThis": [],
    "skipThis": [],
@@ -8026,7 +8017,6 @@
    ],
    "priceLevel": 3,
    "verdict": "",
-   "website": "https://www.apothekenyc.com/",
    "phone": "+12124060400",
    "orderThis": [],
    "skipThis": [],
@@ -8076,7 +8066,6 @@
    ],
    "priceLevel": 4,
    "verdict": "",
-   "website": "http://www.aquavit.org/",
    "phone": "+12123077311",
    "orderThis": [],
    "skipThis": [],
@@ -8104,14 +8093,15 @@
     },
     {
      "title": "Aquavit's own site",
-     "url": "http://www.aquavit.org/",
+     "url": "https://www.aquavit.org/",
      "publisher": "Its own site",
      "retrievedAt": "2026-12-13"
     }
    ],
    "firstResearchedAt": "2026-12-13",
    "lastResearchedAt": "2026-12-13",
-   "status": "open"
+   "status": "open",
+   "website": "https://www.aquavit.org/"
   },
   {
    "id": "archer-goat-harlem",
@@ -8220,7 +8210,6 @@
    "priceLevel": 1,
    "line": "Afghan kebabs",
    "verdict": "Afghan kebabs.",
-   "website": "https://www.ariananewyorkcity.com/",
    "phone": "+12122622323",
    "orderThis": [],
    "skipThis": [],
@@ -8247,12 +8236,6 @@
      "title": "Ariana Afghan Kebab on the open map",
      "url": "https://www.openstreetmap.org/node/12662579801",
      "publisher": "OpenStreetMap",
-     "retrievedAt": "2026-12-13"
-    },
-    {
-     "title": "Ariana Afghan Kebab's own site",
-     "url": "https://www.ariananewyorkcity.com/",
-     "publisher": "Its own site",
      "retrievedAt": "2026-12-13"
     }
    ],
@@ -12273,7 +12256,6 @@
    ],
    "priceLevel": 2,
    "verdict": "",
-   "website": "http://bubbys.com/tribeca/",
    "phone": "+12122190666",
    "orderThis": [],
    "skipThis": [],
@@ -12302,7 +12284,8 @@
    ],
    "firstResearchedAt": "2026-12-13",
    "lastResearchedAt": "2026-12-13",
-   "status": "open"
+   "status": "open",
+   "website": "https://www.bubbys.com/"
   },
   {
    "id": "buddakan-chelsea",
@@ -14887,7 +14870,6 @@
    ],
    "priceLevel": 3,
    "verdict": "",
-   "website": "http://www.chezjosephine.com/",
    "phone": "+12125941925",
    "orderThis": [],
    "skipThis": [],
@@ -14914,7 +14896,8 @@
    ],
    "firstResearchedAt": "2026-12-13",
    "lastResearchedAt": "2026-12-13",
-   "status": "open"
+   "status": "open",
+   "website": "https://chezjosephinenyc.com/"
   },
   {
    "id": "chez-napoleon-hells-kitchen",
@@ -15185,7 +15168,6 @@
    ],
    "priceLevel": 4,
    "verdict": "",
-   "website": "https://plataformaonline.com/",
    "phone": "+12122450505",
    "orderThis": [],
    "skipThis": [],
@@ -15320,7 +15302,6 @@
    ],
    "priceLevel": 2,
    "verdict": "",
-   "website": "https://citizens.coffee/citizens-of-soho",
    "phone": "+13475351245",
    "orderThis": [],
    "skipThis": [],
@@ -15361,7 +15342,6 @@
    ],
    "priceLevel": 1,
    "verdict": "",
-   "website": "https://citydinernyc.net/",
    "phone": "+12128772720",
    "orderThis": [],
    "skipThis": [],
@@ -15390,12 +15370,6 @@
      "title": "City Diner on the open map",
      "url": "https://www.openstreetmap.org/node/1821015959",
      "publisher": "OpenStreetMap",
-     "retrievedAt": "2026-12-13"
-    },
-    {
-     "title": "City Diner's own site",
-     "url": "https://citydinernyc.net/",
-     "publisher": "Its own site",
      "retrievedAt": "2026-12-13"
     }
    ],
@@ -15706,7 +15680,6 @@
    ],
    "priceLevel": 2,
    "verdict": "",
-   "website": "http://communityrestaurant.com/",
    "phone": "+12126652800",
    "orderThis": [],
    "skipThis": [],
@@ -15730,12 +15703,6 @@
      "title": "Community Food & Juice on the open map",
      "url": "https://www.openstreetmap.org/node/2796448525",
      "publisher": "OpenStreetMap",
-     "retrievedAt": "2026-12-13"
-    },
-    {
-     "title": "Community Food & Juice's own site",
-     "url": "http://communityrestaurant.com/",
-     "publisher": "Its own site",
      "retrievedAt": "2026-12-13"
     }
    ],
@@ -15802,7 +15769,6 @@
    ],
    "priceLevel": 3,
    "verdict": "",
-   "website": "https://www.machiavellinyc.com/",
    "phone": "+16467819288",
    "orderThis": [],
    "skipThis": [],
@@ -15828,12 +15794,6 @@
      "title": "The Consulate on the open map",
      "url": "https://www.openstreetmap.org/node/2409398838",
      "publisher": "OpenStreetMap",
-     "retrievedAt": "2026-12-13"
-    },
-    {
-     "title": "The Consulate's own site",
-     "url": "https://www.machiavellinyc.com/",
-     "publisher": "Its own site",
      "retrievedAt": "2026-12-13"
     }
    ],
@@ -16014,7 +15974,6 @@
    ],
    "priceLevel": 1,
    "verdict": "",
-   "website": "http://cornerbistrony.com/",
    "phone": "+12122429502",
    "orderThis": [
     "Bistro burger"
@@ -16049,14 +16008,15 @@
     },
     {
      "title": "Corner Bistro's own site",
-     "url": "http://cornerbistrony.com/",
+     "url": "https://cornerbistrony.com/",
      "publisher": "Its own site",
      "retrievedAt": "2026-12-13"
     }
    ],
    "firstResearchedAt": "2026-12-13",
    "lastResearchedAt": "2026-12-13",
-   "status": "open"
+   "status": "open",
+   "website": "https://cornerbistrony.com/"
   },
   {
    "id": "corner-social-harlem",
@@ -16181,7 +16141,6 @@
    ],
    "priceLevel": 2,
    "verdict": "",
-   "website": "http://www.cowgirlsrahorse.com/",
    "phone": "+12126087873",
    "orderThis": [],
    "skipThis": [],
@@ -18312,11 +18271,8 @@
    ],
    "priceLevel": 3,
    "verdict": "",
-   "website": "https://theeastpolenyc.com/",
    "phone": "+12129666032",
-   "orderThis": [
-    "Burger"
-   ],
+   "orderThis": [],
    "skipThis": [],
    "tags": [],
    "vibe": [],
@@ -18324,18 +18280,12 @@
     "brunch"
    ],
    "score": 0.62,
-   "confidence": 0.59,
+   "confidence": 0.42,
    "sources": [
     {
      "title": "THE EAST POLE in New York City's restaurant records",
      "url": "https://data.cityofnewyork.us/resource/43nn-pn8j.json?camis=50175761",
      "publisher": "NYC Open Data",
-     "retrievedAt": "2026-12-13"
-    },
-    {
-     "title": "The East Pole's own site",
-     "url": "https://theeastpolenyc.com/",
-     "publisher": "Its own site",
      "retrievedAt": "2026-12-13"
     }
    ],
@@ -18668,7 +18618,6 @@
    ],
    "priceLevel": 1,
    "verdict": "",
-   "website": "https://www.revidoofficiating.com/contact",
    "phone": "+12124262221",
    "orderThis": [],
    "skipThis": [],
@@ -18695,12 +18644,6 @@
      "title": "El Aguila on the open map",
      "url": "https://www.openstreetmap.org/node/1749011039",
      "publisher": "OpenStreetMap",
-     "retrievedAt": "2026-12-13"
-    },
-    {
-     "title": "El Aguila's own site",
-     "url": "https://www.revidoofficiating.com/contact",
-     "publisher": "Its own site",
      "retrievedAt": "2026-12-13"
     }
    ],
@@ -21523,7 +21466,6 @@
    ],
    "priceLevel": 2,
    "verdict": "",
-   "website": "http://www.gennaronyc.com/",
    "phone": "+12126655348",
    "orderThis": [
     "Gnocchi"
@@ -21551,14 +21493,15 @@
     },
     {
      "title": "Gennaro's own site",
-     "url": "http://www.gennaronyc.com/",
+     "url": "https://www.gennaronyc.com/",
      "publisher": "Its own site",
      "retrievedAt": "2026-12-13"
     }
    ],
    "firstResearchedAt": "2026-12-13",
    "lastResearchedAt": "2026-12-13",
-   "status": "open"
+   "status": "open",
+   "website": "https://www.gennaronyc.com/"
   },
   {
    "id": "gigino-trattoria-tribeca",
@@ -21932,7 +21875,6 @@
    ],
    "priceLevel": 2,
    "verdict": "",
-   "website": "https://www.gopchangbbq.com/",
    "phone": "+16463719469",
    "orderThis": [],
    "skipThis": [],
@@ -22086,7 +22028,6 @@
    ],
    "priceLevel": 2,
    "verdict": "",
-   "website": "http://www.gramercycafenyc.com/",
    "phone": "+19172658884",
    "orderThis": [],
    "skipThis": [],
@@ -23192,7 +23133,6 @@
    ],
    "priceLevel": 3,
    "verdict": "",
-   "website": "https://www.harrysbarrestaurant.com/",
    "phone": "+12127859200",
    "orderThis": [
     "Beef wellington"
@@ -23222,14 +23162,15 @@
     },
     {
      "title": "Harry's's own site",
-     "url": "https://www.harrysbarrestaurant.com/",
+     "url": "https://www.harrysnyc.com",
      "publisher": "Its own site",
      "retrievedAt": "2026-12-13"
     }
    ],
    "firstResearchedAt": "2026-12-13",
    "lastResearchedAt": "2026-12-13",
-   "status": "open"
+   "status": "open",
+   "website": "https://www.harrysnyc.com"
   },
   {
    "id": "has-snack-bar-lower-east-side",
@@ -23484,7 +23425,6 @@
    ],
    "priceLevel": 2,
    "verdict": "",
-   "website": "http://www.heidelberg-nyc.com/",
    "phone": "+12126282332",
    "orderThis": [],
    "skipThis": [],
@@ -23510,14 +23450,15 @@
     },
     {
      "title": "Heidelberg's own site",
-     "url": "http://www.heidelberg-nyc.com/",
+     "url": "https://www.heidelberg-nyc.com/",
      "publisher": "Its own site",
      "retrievedAt": "2026-12-13"
     }
    ],
    "firstResearchedAt": "2026-12-13",
    "lastResearchedAt": "2026-12-13",
-   "status": "open"
+   "status": "open",
+   "website": "https://www.heidelberg-nyc.com/"
   },
   {
    "id": "heights-bar-grill-morningside-heights",
@@ -24560,7 +24501,6 @@
    ],
    "priceLevel": 1,
    "verdict": "",
-   "website": "https://ilcaffelatte.com/",
    "phone": "+12122222241",
    "orderThis": [],
    "skipThis": [],
@@ -25783,7 +25723,6 @@
    ],
    "priceLevel": 1,
    "verdict": "",
-   "website": "https://www.jeremysalehouse.com/",
    "phone": "+12129643537",
    "orderThis": [],
    "skipThis": [],
@@ -26650,7 +26589,6 @@
    ],
    "priceLevel": 4,
    "verdict": "",
-   "website": "http://newyork.junoonrestaurants.com/",
    "phone": "+12124902100",
    "orderThis": [],
    "skipThis": [],
@@ -26837,7 +26775,6 @@
    ],
    "priceLevel": 1,
    "verdict": "",
-   "website": "http://www.kailashparbatny.com/",
    "phone": "+13479723788",
    "orderThis": [],
    "skipThis": [],
@@ -26982,7 +26919,6 @@
    ],
    "priceLevel": 2,
    "verdict": "",
-   "website": "http://kashkavalgarden.com/",
    "phone": "+12122451758",
    "orderThis": [],
    "skipThis": [],
@@ -27013,7 +26949,8 @@
    ],
    "firstResearchedAt": "2026-12-13",
    "lastResearchedAt": "2026-12-13",
-   "status": "open"
+   "status": "open",
+   "website": "https://kashkavalgarden.com/"
   },
   {
    "id": "katagiri-midtown",
@@ -27195,7 +27132,6 @@
    ],
    "priceLevel": 2,
    "verdict": "",
-   "website": "https://katsu-hama.club/",
    "phone": "+19174052160",
    "orderThis": [],
    "skipThis": [],
@@ -29186,7 +29122,6 @@
    ],
    "priceLevel": 2,
    "verdict": "",
-   "website": "http://www.thelandmarktavern.org/",
    "phone": "+12122472562",
    "orderThis": [],
    "skipThis": [],
@@ -29218,7 +29153,8 @@
    ],
    "firstResearchedAt": "2026-12-13",
    "lastResearchedAt": "2026-12-13",
-   "status": "open"
+   "status": "open",
+   "website": "https://thelandmarktavern.com/"
   },
   {
    "id": "lattanzi-hells-kitchen",
@@ -30527,7 +30463,6 @@
    "priceLevel": 1,
    "line": "Layer cakes and cupcakes",
    "verdict": "Layer cakes and cupcakes.",
-   "website": "http://www.littlecupcakebakeshop.com/",
    "phone": "+12129419100",
    "orderThis": [
     "Brooklyn blackout",
@@ -30563,14 +30498,15 @@
     },
     {
      "title": "Little Cupcake Bakeshop's own site",
-     "url": "http://www.littlecupcakebakeshop.com/",
+     "url": "https://www.littlecupcakebakeshop.com/",
      "publisher": "Its own site",
      "retrievedAt": "2026-12-13"
     }
    ],
    "firstResearchedAt": "2026-12-13",
    "lastResearchedAt": "2026-12-13",
-   "status": "open"
+   "status": "open",
+   "website": "https://www.littlecupcakebakeshop.com/"
   },
   {
    "id": "little-owl-west-village",
@@ -30694,7 +30630,6 @@
    ],
    "priceLevel": 1,
    "verdict": "",
-   "website": "https://www.littlepolandnyc.com/",
    "phone": "+12127779728",
    "orderThis": [],
    "skipThis": [],
@@ -32306,7 +32241,6 @@
    ],
    "priceLevel": 3,
    "verdict": "",
-   "website": "http://www.marivanna.ru/ny",
    "phone": "+12127771955",
    "orderThis": [],
    "skipThis": [],
@@ -33056,7 +32990,6 @@
    ],
    "priceLevel": 1,
    "verdict": "",
-   "website": "https://milkbarstore.com/pages/new-york-city-flagship",
    "phone": "+13479744975",
    "orderThis": [],
    "skipThis": [],
@@ -33091,7 +33024,8 @@
    ],
    "firstResearchedAt": "2026-12-13",
    "lastResearchedAt": "2026-12-13",
-   "status": "open"
+   "status": "open",
+   "website": "https://milkbarstore.com/"
   },
   {
    "id": "mille-feuille-bakery-greenwich-village",
@@ -33166,7 +33100,6 @@
    ],
    "priceLevel": 3,
    "verdict": "",
-   "website": "https://www.themillingroom.com/",
    "phone": "+12125952624",
    "orderThis": [],
    "skipThis": [],
@@ -33186,12 +33119,6 @@
      "title": "The Milling Room on the open map",
      "url": "https://www.openstreetmap.org/node/12024393753",
      "publisher": "OpenStreetMap",
-     "retrievedAt": "2026-12-13"
-    },
-    {
-     "title": "The Milling Room's own site",
-     "url": "https://www.themillingroom.com/",
-     "publisher": "Its own site",
      "retrievedAt": "2026-12-13"
     }
    ],
@@ -34056,7 +33983,6 @@
    ],
    "priceLevel": 2,
    "verdict": "",
-   "website": "https://www.mudville9.com/",
    "phone": "+12129649464",
    "orderThis": [],
    "skipThis": [],
@@ -34083,7 +34009,8 @@
    ],
    "firstResearchedAt": "2026-12-13",
    "lastResearchedAt": "2026-12-13",
-   "status": "open"
+   "status": "open",
+   "website": "https://www.mudvilleny.com/"
   },
   {
    "id": "murrays-bagels-west-village",
@@ -35276,7 +35203,6 @@
    ],
    "priceLevel": 1,
    "verdict": "",
-   "website": "http://nydosas.com/",
    "phone": "+19177102092",
    "orderThis": [
     "Dosa"
@@ -35304,14 +35230,15 @@
     },
     {
      "title": "NY Dosas's own site",
-     "url": "http://nydosas.com/",
+     "url": "https://nydosas.com/",
      "publisher": "Its own site",
      "retrievedAt": "2026-12-13"
     }
    ],
    "firstResearchedAt": "2026-12-13",
    "lastResearchedAt": "2026-12-13",
-   "status": "open"
+   "status": "open",
+   "website": "https://nydosas.com/"
   },
   {
    "id": "ny-pizza-suprema-midtown",
@@ -36383,7 +36310,6 @@
    ],
    "priceLevel": 2,
    "verdict": "",
-   "website": "http://www.osterialagunanyc.com/",
    "phone": "+12125570001",
    "orderThis": [],
    "skipThis": [],
@@ -36411,14 +36337,15 @@
     },
     {
      "title": "Osteria Laguna's own site",
-     "url": "http://www.osterialagunanyc.com/",
+     "url": "https://www.osterialagunanyc.com/",
      "publisher": "Its own site",
      "retrievedAt": "2026-12-13"
     }
    ],
    "firstResearchedAt": "2026-12-13",
    "lastResearchedAt": "2026-12-13",
-   "status": "open"
+   "status": "open",
+   "website": "https://www.osterialagunanyc.com/"
   },
   {
    "id": "otheroom-west-village",
@@ -36435,7 +36362,6 @@
    ],
    "priceLevel": 2,
    "verdict": "",
-   "website": "https://theotheroomnyc.com/",
    "phone": "+12126459758",
    "orderThis": [],
    "skipThis": [],
@@ -36533,7 +36459,6 @@
    ],
    "priceLevel": 1,
    "verdict": "",
-   "website": "https://www.paddymaguiresnyc.com/",
    "phone": "+12122530031",
    "orderThis": [],
    "skipThis": [],
@@ -36811,7 +36736,6 @@
    ],
    "priceLevel": 1,
    "verdict": "",
-   "website": "https://block.charter-prod.hosted.cujo.io/warn.html?url=http://www.parisibakery.com/our_deli.html&token=19f151f5",
    "phone": "+12122266378",
    "orderThis": [],
    "skipThis": [],
@@ -36838,12 +36762,6 @@
      "title": "Parisi Bakery Delicatessen on the open map",
      "url": "https://www.openstreetmap.org/node/5243563306",
      "publisher": "OpenStreetMap",
-     "retrievedAt": "2026-12-13"
-    },
-    {
-     "title": "Parisi Bakery's own site",
-     "url": "https://block.charter-prod.hosted.cujo.io/warn.html?url=http://www.parisibakery.com/our_deli.html&token=19f151f5",
-     "publisher": "Its own site",
      "retrievedAt": "2026-12-13"
     }
    ],
@@ -38354,7 +38272,6 @@
    ],
    "priceLevel": 1,
    "verdict": "",
-   "website": "https://www.pickabagel.net/",
    "phone": "+13476478811",
    "orderThis": [],
    "skipThis": [],
@@ -38381,12 +38298,6 @@
      "title": "Pick a Bagel on the open map",
      "url": "https://www.openstreetmap.org/node/4479721389",
      "publisher": "OpenStreetMap",
-     "retrievedAt": "2026-12-13"
-    },
-    {
-     "title": "Pick A Bagel's own site",
-     "url": "https://www.pickabagel.net/",
-     "publisher": "Its own site",
      "retrievedAt": "2026-12-13"
     }
    ],
@@ -39268,7 +39179,6 @@
    ],
    "priceLevel": 2,
    "verdict": "",
-   "website": "https://prohibitionny.com/",
    "phone": "+12125793100",
    "orderThis": [],
    "skipThis": [],
@@ -40504,7 +40414,6 @@
    ],
    "priceLevel": 2,
    "verdict": "",
-   "website": "https://www.rintintinnyc.com/",
    "phone": "+16466660114",
    "orderThis": [],
    "skipThis": [],
@@ -41283,7 +41192,6 @@
    ],
    "priceLevel": 2,
    "verdict": "",
-   "website": "https://safariharlem.com/",
    "phone": "+19175540265",
    "orderThis": [],
    "skipThis": [],
@@ -42739,7 +42647,6 @@
    ],
    "priceLevel": 1,
    "verdict": "",
-   "website": "https://shujiao-fuzhou.site/",
    "phone": "+19177706686",
    "orderThis": [],
    "skipThis": [],
@@ -42913,7 +42820,6 @@
    ],
    "priceLevel": 3,
    "verdict": "",
-   "website": "https://www.shunleewest.com/",
    "phone": "+12125958895",
    "orderThis": [],
    "skipThis": [],
@@ -42933,12 +42839,6 @@
      "title": "Shun Lee on the open map",
      "url": "https://www.openstreetmap.org/node/3369582795",
      "publisher": "OpenStreetMap",
-     "retrievedAt": "2026-12-13"
-    },
-    {
-     "title": "Shun Lee West's own site",
-     "url": "https://www.shunleewest.com/",
-     "publisher": "Its own site",
      "retrievedAt": "2026-12-13"
     }
    ],
@@ -44477,7 +44377,6 @@
    ],
    "priceLevel": 1,
    "verdict": "",
-   "website": "https://www.sundaescones.com/",
    "phone": "+12129799398",
    "orderThis": [],
    "skipThis": [],
@@ -44505,12 +44404,6 @@
      "title": "Sundaes and Cones on the open map",
      "url": "https://www.openstreetmap.org/node/419360637",
      "publisher": "OpenStreetMap",
-     "retrievedAt": "2026-12-13"
-    },
-    {
-     "title": "Sundaes and Cones's own site",
-     "url": "https://www.sundaescones.com/",
-     "publisher": "Its own site",
      "retrievedAt": "2026-12-13"
     }
    ],
@@ -45484,7 +45377,6 @@
    ],
    "priceLevel": 1,
    "verdict": "",
-   "website": "https://taimfalafel.com/",
    "phone": "+12122190600",
    "orderThis": [],
    "skipThis": [],
@@ -45754,7 +45646,6 @@
    "priceLevel": 2,
    "line": "Korean small plates and drinks",
    "verdict": "Korean small plates and drinks.",
-   "website": "http://www.mytake31.com/",
    "phone": "+16463989990",
    "orderThis": [],
    "skipThis": [],
@@ -45778,14 +45669,15 @@
     },
     {
      "title": "Take31's own site",
-     "url": "http://www.mytake31.com/",
+     "url": "https://www.mytake31.com/",
      "publisher": "Its own site",
      "retrievedAt": "2026-12-13"
     }
    ],
    "firstResearchedAt": "2026-12-13",
    "lastResearchedAt": "2026-12-13",
-   "status": "open"
+   "status": "open",
+   "website": "https://www.mytake31.com/"
   },
   {
    "id": "tal-bagels-upper-west-side",
@@ -45801,7 +45693,6 @@
    ],
    "priceLevel": 1,
    "verdict": "",
-   "website": "https://www.talbagels.info/",
    "phone": "+19148747075",
    "orderThis": [],
    "skipThis": [],
@@ -45828,12 +45719,6 @@
      "title": "Tal Bagels on the open map",
      "url": "https://www.openstreetmap.org/node/2759204916",
      "publisher": "OpenStreetMap",
-     "retrievedAt": "2026-12-13"
-    },
-    {
-     "title": "Tal Bagels's own site",
-     "url": "https://www.talbagels.info/",
-     "publisher": "Its own site",
      "retrievedAt": "2026-12-13"
     }
    ],
@@ -49182,7 +49067,6 @@
    "priceLevel": 2,
    "line": "Belgian beer in a hidden courtyard",
    "verdict": "Belgian beer in a hidden courtyard.",
-   "website": "https://voldenuitbar.com/",
    "phone": "+16464768366",
    "orderThis": [],
    "skipThis": [],
@@ -49209,12 +49093,6 @@
      "title": "Vol de Nuit on the open map",
      "url": "https://www.openstreetmap.org/node/6222318519",
      "publisher": "OpenStreetMap",
-     "retrievedAt": "2026-12-13"
-    },
-    {
-     "title": "Vol de Nuit's own site",
-     "url": "https://voldenuitbar.com/",
-     "publisher": "Its own site",
      "retrievedAt": "2026-12-13"
     }
    ],
@@ -49339,7 +49217,6 @@
    ],
    "priceLevel": 2,
    "verdict": "",
-   "website": "http://wajealrestaurant.com/",
    "phone": "+12123963339",
    "orderThis": [],
    "skipThis": [],
@@ -49796,7 +49673,6 @@
    ],
    "priceLevel": 1,
    "verdict": "",
-   "website": "http://www.wickedwillysny.com/",
    "phone": "+19173373314",
    "orderThis": [],
    "skipThis": [],
@@ -50541,7 +50417,6 @@
    ],
    "priceLevel": 2,
    "verdict": "",
-   "website": "https://www.tottonyc.com/",
    "phone": "+12122454555",
    "orderThis": [],
    "skipThis": [],

@@ -76,9 +76,18 @@ for (const p of JSON.parse(fs.readFileSync('scripts/more/places.json', 'utf8')))
   if (places.some((x) => x.id === p.id)) throw new Error(`more/places.json: ${p.id} is already a card`);
   places.push(p);
 }
+// Web addresses that died, moved or were taken over since (npm run data:links). Nothing that rested on a lost site stays.
+for (const [name, url] of Object.entries(JSON.parse(fs.readFileSync('scripts/links.json', 'utf8')))) {
+  const p = places.find((x) => x.name === name); if (!p) throw new Error(`links.json: no place called ${name}`);
+  const was = p.website; delete p.website;
+  if (url) { p.website = url; for (const s of p.sources) if (s.url === was) s.url = url; continue; }
+  p.sources = p.sources.filter((s) => s.publisher !== 'Its own site'); if (!p.researched) p.orderThis = [];
+  if (p.hoursSource === was) { delete p.openingHours; delete p.hoursSource; }
+  if (p.sources.length < 2) p.confidence = 0.42;
+}
 fs.writeFileSync(CACHE, JSON.stringify(cache, null, 1));
 // Open pages only take data with a later stamp, so it has to move whenever a place changes, and only then.
 const last = fs.existsSync('data/curated.json') ? JSON.parse(fs.readFileSync('data/curated.json', 'utf8')) : null;
 const updatedAt = last && JSON.stringify(last.places) === JSON.stringify(places) ? last.updatedAt : new Date().toISOString();
-fs.writeFileSync('data/curated.json', JSON.stringify({ updatedAt, sample: true, places }, null, 1));
+fs.writeFileSync('data/curated.json', JSON.stringify({ updatedAt, places }, null, 1));
 console.log(`curated: ${places.length} places, ${places.filter((p) => p.openingHours).length} with hours`);

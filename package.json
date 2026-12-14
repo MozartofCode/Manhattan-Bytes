@@ -1,7 +1,18 @@
 {
   "name": "manhattan-bytes",
   "private": true,
-  "version": "0.1.0",
+  "version": "1.0.0",
+  "description": "A glowing 3D map of 1,000 places to eat in Manhattan. Search in plain words, entirely in your browser.",
+  "license": "MIT",
+  "author": "Bertan Berker",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/MozartofCode/Manhattan-Bytes.git"
+  },
+  "bugs": "https://github.com/MozartofCode/Manhattan-Bytes/issues",
+  "engines": {
+    "node": ">=22.18"
+  },
   "type": "module",
   "scripts": {
     "dev": "vite",
@@ -16,7 +27,8 @@
     "agent:collect": "node scripts/agent/collect.mjs",
     "agent:apply": "node scripts/agent/apply.mjs",
     "agent:prove": "node scripts/agent/prove.mjs",
-    "data:validate": "node scripts/validate-data.mjs"
+    "data:validate": "node scripts/validate-data.mjs",
+    "data:links": "node scripts/check-links.mjs"
   },
   "dependencies": {
     "@fontsource-variable/geist": "^5.3.1",
