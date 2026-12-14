@@ -5,7 +5,6 @@ import type { Place, Rating } from '../lib/types.ts';
 import { Drift } from './Drift.tsx';
 
 interface Item { who: string; text: string; foot?: string; stars?: number; url?: string }
-const capital = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
 const plain = (s: string) => s.replace(/ reviews$/, '');
 const short = (by: string) => (by === 'New York Magazine' ? 'NY Magazine' : by);
 const count = (n: number) => (n >= 10000 ? `${Math.round(n / 1000)}k` : n >= 1000 ? `${(n / 1000).toFixed(1).replace('.0', '')}k` : `${n}`);
@@ -53,7 +52,6 @@ export function Reviews({ place: p, mobile, onClose }: { place: Place; mobile: b
       <h3 className={`shrink-0 px-5 font-display text-[21px] leading-[1.2] text-balance ${mobile ? 'pt-0.5' : 'pt-5 pr-14'}`}>{title}</h3>
       <div className="take mx-5 mt-3 shrink-0 rounded-2xl px-4 py-3">
         <p className="text-[15px] leading-[1.45] text-pretty">{p.verdict}</p>
-        <p className="mt-1.5 text-[13px] leading-[1.4] text-pretty text-accent-soft">{capital(p.vibe.join(', '))}. Good for {p.bestFor.join(', ')}.</p>
       </div>
 
       <div className="grid min-h-0 flex-1 grid-cols-[minmax(0,1fr)_118px] gap-x-4 pt-1 pr-5 pl-5">
