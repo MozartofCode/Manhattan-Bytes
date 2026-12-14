@@ -2,7 +2,7 @@ import { type PointerEvent, useId } from 'react';
 import { CLOSED_COLOR, type Slot } from '../lib/crowd.ts';
 
 const hour = (m: number) => { const h = Math.floor(m / 60) % 24; const mm = m % 60; return `${h % 12 || 12}${mm ? `:${mm}` : ''} ${h < 12 ? 'am' : 'pm'}`; };
-const W = 1000; const H = 60; const TOP = 7;
+const W = 1000; const H = 48; const TOP = 7;
 
 /**
  * Today's crowd as one line from opening to closing, running edge to edge like a horizon.
@@ -45,7 +45,7 @@ export function DayCurve({ slots, level, minute, color, peek, onPeek }: { slots:
         </svg>
         {dot && <span className="pointer-events-none absolute size-[11px] -translate-x-1/2 -translate-y-1/2 rounded-full border-[2.5px] bg-ink" style={{ left: `clamp(8px, ${(dot.at / W) * 100}%, calc(100% - 8px))`, top: y(dot.level), borderColor: color, boxShadow: `0 0 14px ${color}` }} />}
       </div>
-      <div className="flex justify-between px-5 pt-1.5 pb-3 text-[12px] leading-none text-dim"><span>Opens {hour(first)}</span><span>Closes {hour(last + 30)}</span></div>
+      <div className="flex justify-between px-5 pt-1.5 pb-2.5 text-[12px] leading-none text-dim"><span>Opens {hour(first)}</span><span>Closes {hour(last + 30)}</span></div>
     </div>
   );
 }

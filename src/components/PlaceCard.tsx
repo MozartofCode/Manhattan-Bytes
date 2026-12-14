@@ -17,7 +17,7 @@ interface Props {
   /** The real time, whatever the time slider says. */
   live: Moment;
   away: boolean; here: Spot | null; place: Place; mobile: boolean; others: Place[];
-  onClose(): void; onOpen(id: string): void;
+  onClose(): void; onOpen(id: string): void; onFit?(height: number): void;
 }
 
 const ROUND = 'grid size-12 shrink-0 place-items-center rounded-full bg-white/[0.08] text-text transition-colors hover:bg-white/[0.16]';
@@ -29,10 +29,17 @@ const dish = (s: string) => { const t = s.replace(/\s*\(.*\)/, '').replace(/^(th
 /**
  * Three questions, each with its own kind of picture: is it busy (the day as a line), what
  * do I get (dishes on plates), is it any good (what people love beside the catch, and your
- * own tap). Crowd is the only color. Something new joins one of the three; it doesn't get a row.
+ * own tap at the top). Crowd is the only color. Something new joins one of the three; it doesn't get a row.
  */
-export function PlaceCard({ now, live, away, here, place: p, mobile, others, onClose, onOpen }: Props) {
-  const ref = useRef<HTMLDivElement>(null);
+export function PlaceCard({ now, live, away, here, place: p, mobile, others, onClose, onOpen, onFit }: Props) {
+  const ref = useRef<HTMLDivElement>(null); const body = useRef<HTMLDivElement>(null); const foot = useRef<HTMLElement>(null);
+  // Tell the panel how tall the card is, so it opens to exactly that and nothing needs scrolling.
+  useEffect(() => {
+    if (!onFit) return;
+    const o = new ResizeObserver(() => { if (body.current && foot.current) onFit(Math.ceil(body.current.getBoundingClientRect().height + foot.current.getBoundingClientRect().height) + 1); });
+    o.observe(body.current!); o.observe(foot.current!);
+    return () => o.disconnect();
+  }, [onFit]);
   const [copied, setCopied] = useState(false);
   const [peek, setPeek] = useState<Slot | null>(null);
   const [mine, setMine] = useState<Mine>(() => load(p.id));
@@ -65,33 +72,35 @@ export function PlaceCard({ now, live, away, here, place: p, mobile, others, onC
   };
 
   return (
-    <article aria-label={p.name} className="flex h-full min-h-0 flex-col">
+    <article aria-label={p.name} className="relative flex h-full min-h-0 flex-col">
+      <button type="button" className={`icon-btn absolute right-2.5 z-10 ${mobile ? '-top-8' : 'top-0.5'}`} onClick={onClose} aria-label="Close"><X size={19} /></button>
       <div ref={ref} tabIndex={-1} className="scroll-quiet min-h-0 flex-1 overflow-y-auto overscroll-contain outline-none">
+        <div ref={body}>
         {/* Is it busy? The place, its crowd and its hours are one picture. */}
         <header className="relative transition-colors duration-500" style={{ background: `linear-gradient(to top, color-mix(in srgb, ${color} ${shown ? 8 : 4}%, transparent), transparent 80%)` }}>
-          <div className={`px-5 ${mobile ? 'pt-0.5' : 'pt-4'}`}>
-            <div className="flex items-start gap-2">
-              <h2 className="min-w-0 flex-1 font-display text-[28px] leading-[1.12] tracking-[-0.015em] text-balance">{p.name}</h2>
-              <button type="button" className="icon-btn -mt-0.5 -mr-2.5 -mb-2 shrink-0" onClick={onClose} aria-label="Close"><X size={19} /></button>
+          <div className={`px-5 ${mobile ? 'pt-0.5' : 'card-top'}`}>
+            {/* The place on the left, your say on the right, where a thumb already is. */}
+            <div className="flex items-start justify-between gap-4">
+              <div className="min-w-0 flex-1">
+                <h2 className="font-display text-[26px] leading-[1.1] tracking-[-0.015em] text-balance">{p.name}</h2>
+                <p className="mt-1.5 text-[14px] leading-[1.3] text-balance text-dim">{cuisineLabel(p)} in {p.neighborhood}, <span role="img" aria-label={`price ${p.priceLevel} of 4`}>{'$'.repeat(p.priceLevel)}</span>{here && `, ${distanceText(p, here)}`}</p>
+                <p className="mt-3 text-[19px] leading-[1.2] font-medium tabular-nums transition-colors" style={{ color }}><span className="inline-block first-letter:uppercase">{shown ? shown.name : 'Closed'}</span> {when}</p>
+                {later && <p className="mt-1 text-[13.5px] leading-tight text-dim tabular-nums">{later}</p>}
+              </div>
+              <BeenHere mine={mine} tally={said} open={openStatus(p.openingHours, live)?.open !== false} saved={saved} onChange={answer} />
             </div>
-            {/* Where it is, and when that's no good, somewhere like it that isn't packed. */}
-            <div className="mt-1.5 flex flex-wrap items-center justify-between gap-x-4 gap-y-2.5 text-[14px] leading-tight">
-              <p className="text-dim">{cuisineLabel(p)} in {p.neighborhood}, <span role="img" aria-label={`price ${p.priceLevel} of 4`}>{'$'.repeat(p.priceLevel)}</span>{here && `, ${distanceText(p, here)}`}</p>
-              {instead && (
-                <button type="button" onClick={() => onOpen(instead.id)} className="flex h-8 max-w-full min-w-0 items-center gap-2 rounded-full bg-white/[0.09] pr-2 pl-3 transition-colors hover:bg-white/[0.17]">
-                  <CrowdMark height={15} crowd={insteadCrowd} /><span className="truncate">Try {instead.name} instead</span><ChevronRight aria-hidden size={15} className="-ml-0.5 shrink-0 text-dim" />
-                </button>
-              )}
-            </div>
-            <div className="mt-3.5 flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 pb-3 leading-tight tabular-nums">
-              <p className="text-[20px] font-medium transition-colors" style={{ color }}><span className="inline-block first-letter:uppercase">{shown ? shown.name : 'Closed'}</span> {when}</p>
-              {later && <p className="text-[14px] text-dim">{later}</p>}
-            </div>
+            {/* When it's no good now, somewhere like it that isn't packed. */}
+            {instead && (
+              <button type="button" onClick={() => onOpen(instead.id)} className="mt-3 flex h-8 max-w-full min-w-0 items-center gap-2 rounded-full bg-white/[0.09] pr-2 pl-3 text-[14px] transition-colors hover:bg-white/[0.17]">
+                <CrowdMark height={15} crowd={insteadCrowd} /><span className="truncate">Try {instead.name} instead</span><ChevronRight aria-hidden size={15} className="-ml-0.5 shrink-0 text-dim" />
+              </button>
+            )}
+            <div className="h-2" />
           </div>
           {today.some((s) => !s.past && s.crowd) && <DayCurve slots={today} level={crowd?.level ?? null} minute={now.minute + (now.minute < 300 ? 1440 : 0)} color={color} peek={peek} onPeek={setPeek} />}
         </header>
 
-        <div className="space-y-[18px] px-5 pt-4 pb-5">
+        <div className="card-body px-5">
           <div>
             <p className="text-[16.5px] leading-[1.4] text-pretty">{p.line ? `${p.line}.` : p.verdict}</p>
             {(p.goodToKnow?.length ?? 0) > 0 && (
@@ -120,11 +129,11 @@ export function PlaceCard({ now, live, away, here, place: p, mobile, others, onC
               <div><dt className="text-[13.5px] text-dim">The catch</dt><dd className="mt-0.5 text-pretty">{p.but}</dd></div>
             </dl>
           )}
-          <BeenHere mine={mine} tally={said} open={openStatus(p.openingHours, live)?.open !== false} saved={saved} onChange={answer} />
+        </div>
         </div>
       </div>
 
-      <footer className="flex shrink-0 gap-2 border-t border-line px-5 py-3">
+      <footer ref={foot} className="card-foot flex shrink-0 gap-2 border-t border-line px-5">
         <a className="flex h-12 flex-1 items-center justify-center gap-2 rounded-full bg-text text-[15px] font-medium text-ink transition-opacity hover:opacity-90" target="_blank" rel="noreferrer"
           href={`https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(`${p.name}, ${p.address}, New York, NY`)}`}><Navigation aria-hidden size={16} />Directions</a>
         {p.website && <a className={ROUND} href={p.website} target="_blank" rel="noreferrer" aria-label={`${p.name} website`} title="Website"><Globe size={19} strokeWidth={1.7} /></a>}

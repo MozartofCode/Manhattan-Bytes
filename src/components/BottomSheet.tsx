@@ -4,26 +4,29 @@ import { animate, motion, useDragControls, useMotionValue, useTransform } from '
 export type Snap = 'peek' | 'half' | 'full';
 export const PEEK = 232;
 /** Just the search box and filters, when there is nothing to list under them. */
-const EMPTY = 250;
+export const EMPTY = 250;
+/** The strip with the handle, above whatever the panel holds. */
+export const HANDLE = 28;
 /** Visible height of each snap point, in px. */
-export const snapHeight = (s: Snap, vh: number, empty = false) => (s === 'peek' ? PEEK : empty ? EMPTY : s === 'half' ? Math.max(Math.round(vh * 0.56), Math.min(500, vh - 220)) : vh - 64);
+export const snapHeight = (s: Snap, vh: number, fit?: number) => (s === 'peek' ? PEEK : fit ? Math.min(fit, vh - 12) : s === 'half' ? Math.max(Math.round(vh * 0.56), Math.min(500, vh - 220)) : vh - 64);
 
-interface Props { snap: Snap; vh: number; /** Nothing matches, so there is no list. */ empty: boolean; reducedMotion: boolean; onSnap(s: Snap): void; children: ReactNode }
+interface Props { snap: Snap; vh: number; /** Exact height wanted, instead of the usual half or full. */ fit?: number; reducedMotion: boolean; onSnap(s: Snap): void; children: ReactNode }
 
 /** Mobile sheet. Drag the top area between three snap points; the map stays live above it. */
-export function BottomSheet({ snap, vh, empty, reducedMotion, onSnap, children }: Props) {
-  const max = snapHeight('full', vh);
-  const y = useMotionValue(max - snapHeight(snap, vh, empty));
+export function BottomSheet({ snap, vh, fit, reducedMotion, onSnap, children }: Props) {
+  const max = vh - 12; // a tall card on a small phone may use nearly all of it
+  const y = useMotionValue(max - snapHeight(snap, vh, fit));
   const hidden = useTransform(y, (v) => `${Math.max(0, v)}px`);
   const controls = useDragControls();
   const moved = useRef(false);
   useEffect(() => {
-    const to = max - snapHeight(snap, vh, empty);
+    const to = max - snapHeight(snap, vh, fit);
     if (reducedMotion) { y.set(to); return; }
     const a = animate(y, to, { type: 'spring', stiffness: 380, damping: 38 });
     return () => a.stop();
-  }, [snap, vh, empty, max, reducedMotion, y]);
+  }, [snap, vh, fit, max, reducedMotion, y]);
 
+  const top = snap === 'full' || (fit !== undefined && snap !== 'peek');
   const order: Snap[] = ['peek', 'half', 'full'];
   return (
     <motion.div
@@ -32,16 +35,16 @@ export function BottomSheet({ snap, vh, empty, reducedMotion, onSnap, children }
       onDragStart={() => { moved.current = true; }}
       onDragEnd={(_, info) => {
         const shown = max - y.get() - info.velocity.y * 0.18;
-        const next = order.reduce((a, b) => (Math.abs(snapHeight(b, vh, empty) - shown) < Math.abs(snapHeight(a, vh, empty) - shown) ? b : a));
-        if (next === snap) animate(y, max - snapHeight(next, vh, empty), { type: 'spring', stiffness: 380, damping: 38 });
+        const next = order.reduce((a, b) => (Math.abs(snapHeight(b, vh, fit) - shown) < Math.abs(snapHeight(a, vh, fit) - shown) ? b : a));
+        if (next === snap) animate(y, max - snapHeight(next, vh, fit), { type: 'spring', stiffness: 380, damping: 38 });
         onSnap(next);
         setTimeout(() => { moved.current = false; }, 0);
       }}
     >
       <button
-        type="button" className="flex h-7 w-full shrink-0 touch-none items-center justify-center" aria-label={snap === 'full' ? 'Collapse panel' : 'Expand panel'}
+        type="button" className="flex h-7 w-full shrink-0 touch-none items-center justify-center" aria-label={top ? 'Collapse panel' : 'Expand panel'}
         onPointerDown={(e: PointerEvent) => controls.start(e)}
-        onClick={() => { if (!moved.current) onSnap(snap === 'full' ? 'peek' : order[order.indexOf(snap) + 1]); }}
+        onClick={() => { if (!moved.current) onSnap(top ? 'peek' : order[order.indexOf(snap) + 1]); }}
       ><span className="h-1 w-10 rounded-full bg-white/25" /></button>
       <div className="flex min-h-0 flex-1 flex-col">{children}<motion.div aria-hidden className="shrink-0" style={{ height: hidden }} /></div>
     </motion.div>

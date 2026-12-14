@@ -19,7 +19,7 @@ import { rank } from './lib/ranking.ts';
 import { occasionAt, trayFor } from './lib/picks.ts';
 import { Picks } from './components/Picks.tsx';
 import { PlaceCard } from './components/PlaceCard.tsx';
-import { BottomSheet, snapHeight, type Snap } from './components/BottomSheet.tsx';
+import { BottomSheet, EMPTY, HANDLE, snapHeight, type Snap } from './components/BottomSheet.tsx';
 
 const bundled = curated as unknown as CuratedFile;
 const linked = () => { const id = idFromPath(location.pathname); return bundled.places.some((p) => p.id === id) ? id : null; };
@@ -162,8 +162,11 @@ export function App() {
   };
 
   const empty = !selectedId && !result.matches.length && !keyboard;
+  const [cardHeight, setCardHeight] = useState(0);
+  const fit = selectedId ? (cardHeight ? cardHeight + HANDLE : undefined) : empty ? EMPTY : undefined;
+  const sheet = snapHeight(snap, vh, fit);
   const insets = mobile
-    ? { top: 104, right: 54, left: 10, bottom: snapHeight(snap === 'full' ? 'half' : snap, vh, empty) + (dial ? 114 : 26) }
+    ? { top: selectedId ? 48 : 104, right: 54, left: 10, bottom: snapHeight(snap === 'full' ? 'half' : snap, vh, fit) + (dial ? 114 : 26) }
     : { top: 126, bottom: 88, left: result.matches.length && listOpen ? 352 : 24, right: selectedId ? 412 : 24 };
 
   const changeGroup = (g: CuisineGroup | null) => { if (g && query && !search(query, g, now).matches.length) apply(''); setGroup(g); setSelectedId(null); if (g) setSnap((s) => (s === 'peek' ? 'half' : s)); };
@@ -185,7 +188,7 @@ export function App() {
   const options = occasionAt(now).options;
   const shortcuts = (className = '') => <Shortcuts options={options} parsed={parsed} onToggle={toggle} className={className} />;
   const tuned = options.some((x) => parsed.facets.some((f) => f.text === x.words));
-  const card = selected && <PlaceCard here={here} others={data.places} onOpen={open} now={now} live={live} away={Boolean(visit)} place={selected} mobile={mobile} onClose={mobile ? () => setSelectedId(null) : close} />;
+  const card = selected && <PlaceCard here={here} others={data.places} onOpen={open} now={now} live={live} away={Boolean(visit)} place={selected} mobile={mobile} onFit={mobile ? setCardHeight : undefined} onClose={mobile ? () => setSelectedId(null) : close} />;
   const nearLabel = here ? 'Stop showing what’s near me' : 'Near me: open and not packed';
   const nearIcon = locating ? <LoaderCircle aria-hidden size={16} className="animate-spin" /> : <LocateFixed aria-hidden size={16} />;
   const enter = reducedMotion ? { initial: false as const, animate: {}, exit: { opacity: 0 } } : {
@@ -204,8 +207,8 @@ export function App() {
             <h1 className="font-display text-[21px]">Manhattan Bytes</h1>
             <CrowdKey className="absolute top-12 left-4 !gap-3 !text-[12px]" />
           </header>
-          {(snap !== 'full' || empty) && (
-            <div className="absolute inset-x-3 z-10 flex gap-2" style={{ bottom: snapHeight(snap, vh, empty) + 12 }}>
+          {vh - sheet > 122 && (
+            <div className="absolute inset-x-3 z-10 flex gap-2" style={{ bottom: sheet + 12 }}>
               {dial ? timepiece('w-full', () => setDial(false)) : (
                 <button type="button" onClick={() => setDial(true)} className="glass flex h-11 items-center gap-2 rounded-full px-4 text-[14px] tabular-nums" aria-label={`${clock(now.minute)} in New York, ${openCount} open. Change the time.`}>
                   <Clock aria-hidden size={16} style={{ color: sky.shore }} />{clock(now.minute)}<span className="text-dim">{openCount} open</span>
@@ -218,7 +221,7 @@ export function App() {
               )}
             </div>
           )}
-          <BottomSheet snap={snap} vh={vh} empty={empty} reducedMotion={reducedMotion} onSnap={setSnap}>
+          <BottomSheet snap={snap} vh={vh} fit={fit} reducedMotion={reducedMotion} onSnap={setSnap}>
             {card ? <div className="min-h-0 flex-1">{card}</div> : (
               <div className="scroll-quiet min-h-0 flex-1 overflow-y-auto overscroll-contain">
                 <div className="flex flex-col gap-4 px-5 pt-1 pb-1">
