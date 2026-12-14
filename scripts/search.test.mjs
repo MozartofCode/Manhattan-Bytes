@@ -7,7 +7,7 @@ import { skyAt, sunTimes } from '../src/lib/sky.ts';
 
 const { places } = JSON.parse(fs.readFileSync('data/curated.json'));
 const search = createSearch(places);
-const top = (q, v, g) => search(q, v, g).matches.slice(0, 5);
+const top = (q, g) => search(q, g).matches.slice(0, 5);
 const labels = (q) => parse(q).facets.map((f) => f.label).sort();
 
 test('parses natural phrases into facets', () => {
@@ -31,9 +31,6 @@ test('relaxes and says so', () => {
   const r = search('ramen in harlem');
   assert.ok(r.matches.length >= 3); assert.match(r.note, /outside Harlem/);
 });
-test('vibe slider reorders', () => {
-  assert.ok(top('date night', 1)[0].priceLevel >= 3); assert.ok(top('', -1)[0].priceLevel === 1);
-});
 test('nonsense gives an empty result', () => assert.equal(search('zzqxv').matches.length, 0));
 test('removing a facet edits the query', () => {
   const p = parse('cheap ramen in harlem');
@@ -46,7 +43,7 @@ test('opening hours', () => {
   assert.equal(openStatus('sunrise', { day: 0, minute: 600 }), null);
 });
 test('open places follow the chosen hour', () => {
-  const at = (day, minute) => search('open now', 0, null, { day, minute }).matches.map((p) => p.name);
+  const at = (day, minute) => search('open now', null, { day, minute }).matches.map((p) => p.name);
   assert.ok(at(6, 120).includes('Attaboy') && !at(6, 120).includes('Levain Bakery'));
   assert.ok(at(1, 540).includes('Levain Bakery') && !at(1, 540).includes('Attaboy'));
 });
@@ -138,7 +135,7 @@ test('backup: open, has room, close by, and the same kind of place', () => {
   assert.ok(packed > 50 && found / packed > 0.6, `${found} of ${packed}`);
 });
 
-const { occasionAt, picksFor } = await import('../src/lib/picks.ts');
+const { occasionAt, picksFor, trayFor } = await import('../src/lib/picks.ts');
 test('picks: there is always a real choice you can walk into, all week', () => {
   for (let day = 0; day < 7; day++) for (let minute = 480; minute < 1440; minute += 30) for (const turn of [0, 1, 5]) {
     const now = { day, minute }; const picks = picksFor(places, now, turn); const where = `day ${day}, minute ${minute}, turn ${turn}`;
@@ -152,6 +149,20 @@ test('picks: asking for others changes them, and the meal follows the clock', ()
   assert.equal(ids(0), ids(0)); assert.notEqual(ids(0), ids(1));
   assert.deepEqual([540, 750, 900, 1140, 1380, 60].map((minute) => occasionAt({ day: 3, minute }).name), ['breakfast', 'lunch', 'an afternoon stop', 'dinner', 'a late night', 'a late night']);
   assert.equal(occasionAt({ day: 6, minute: 720 }).name, 'brunch');
+});
+
+test('tray and shortcuts: enough to look through, five that fit the hour, each finding somewhere open', () => {
+  for (let day = 0; day < 7; day++) for (const minute of [510, 600, 720, 900, 1140, 1320]) {
+    const now = { day, minute }; const tray = trayFor(places, now); const where = `day ${day}, minute ${minute}`;
+    assert.ok(tray.length >= 5, `only ${tray.length} in the tray, ${where}`);
+    assert.equal(new Set(tray.map((x) => x.place.id)).size, tray.length);
+    const { options } = occasionAt(now); assert.equal(options.length, 5);
+    for (const o of options) {
+      const found = search(o.words, null, now); assert.equal(found.parsed.facets.length, 1, o.words); assert.equal(found.parsed.facets[0].text, o.words);
+      assert.ok(found.matches.some((p) => crowdAt(p, now)), `${o.label} finds nothing open, ${where}`);
+    }
+  }
+  assert.ok(!occasionAt({ day: 2, minute: 540 }).options.some((o) => o.label === 'Late night'));
 });
 
 const { tally, asReports, fresh, load, save } = await import('../src/lib/reports.ts');

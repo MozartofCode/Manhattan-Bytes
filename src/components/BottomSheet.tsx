@@ -4,23 +4,25 @@ import { animate, motion, useDragControls, useMotionValue, useTransform } from '
 export type Snap = 'peek' | 'half' | 'full';
 export const PEEK = 232;
 /** Visible height of each snap point, in px. */
-export const snapHeight = (s: Snap, vh: number) => (s === 'peek' ? PEEK : s === 'half' ? Math.max(Math.round(vh * 0.56), Math.min(500, vh - 220)) : vh - 64);
+/** The start screen, search to shortcuts, with nothing empty under it. */
+const HOME = 372;
+export const snapHeight = (s: Snap, vh: number, home = false) => (s === 'peek' ? PEEK : s === 'half' ? home ? HOME : Math.max(Math.round(vh * 0.56), Math.min(500, vh - 220)) : vh - 64);
 
-interface Props { snap: Snap; vh: number; reducedMotion: boolean; onSnap(s: Snap): void; children: ReactNode }
+interface Props { snap: Snap; vh: number; /** Showing the start screen, not a card or results. */ home: boolean; reducedMotion: boolean; onSnap(s: Snap): void; children: ReactNode }
 
 /** Mobile sheet. Drag the top area between three snap points; the map stays live above it. */
-export function BottomSheet({ snap, vh, reducedMotion, onSnap, children }: Props) {
+export function BottomSheet({ snap, vh, home, reducedMotion, onSnap, children }: Props) {
   const max = snapHeight('full', vh);
-  const y = useMotionValue(max - snapHeight(snap, vh));
+  const y = useMotionValue(max - snapHeight(snap, vh, home));
   const hidden = useTransform(y, (v) => `${Math.max(0, v)}px`);
   const controls = useDragControls();
   const moved = useRef(false);
   useEffect(() => {
-    const to = max - snapHeight(snap, vh);
+    const to = max - snapHeight(snap, vh, home);
     if (reducedMotion) { y.set(to); return; }
     const a = animate(y, to, { type: 'spring', stiffness: 380, damping: 38 });
     return () => a.stop();
-  }, [snap, vh, max, reducedMotion, y]);
+  }, [snap, vh, home, max, reducedMotion, y]);
 
   const order: Snap[] = ['peek', 'half', 'full'];
   return (
@@ -30,8 +32,8 @@ export function BottomSheet({ snap, vh, reducedMotion, onSnap, children }: Props
       onDragStart={() => { moved.current = true; }}
       onDragEnd={(_, info) => {
         const shown = max - y.get() - info.velocity.y * 0.18;
-        const next = order.reduce((a, b) => (Math.abs(snapHeight(b, vh) - shown) < Math.abs(snapHeight(a, vh) - shown) ? b : a));
-        if (next === snap) animate(y, max - snapHeight(next, vh), { type: 'spring', stiffness: 380, damping: 38 });
+        const next = order.reduce((a, b) => (Math.abs(snapHeight(b, vh, home) - shown) < Math.abs(snapHeight(a, vh, home) - shown) ? b : a));
+        if (next === snap) animate(y, max - snapHeight(next, vh, home), { type: 'spring', stiffness: 380, damping: 38 });
         onSnap(next);
         setTimeout(() => { moved.current = false; }, 0);
       }}

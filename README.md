@@ -23,7 +23,7 @@ Both `data/curated.json` and the sample run log in `data/runs` carry `"sample": 
 ## Where things are
 
 - `src/lib/search.ts`, `synonyms.ts`, `neighborhoods.ts`: how a query is understood
-- `src/lib/ranking.ts`: the ranking formula and the vibe slider
+- `src/lib/ranking.ts`: the ranking formula
 - `src/lib/mapStyle.ts`: the map's look
 - `src/lib/sky.ts`: colors for each time of day, from New York's real sunrise and sunset
 - `src/lib/hours.ts`: what's open at a given moment

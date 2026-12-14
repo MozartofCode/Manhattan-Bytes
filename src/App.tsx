@@ -3,11 +3,10 @@ import { AnimatePresence, motion } from 'motion/react';
 import { Clock, List, LoaderCircle, LocateFixed, Maximize, Minus, PanelLeftClose, Plus, SlidersHorizontal } from 'lucide-react';
 import curated from '../data/curated.json';
 import { createSearch, parse, without, type Facet } from './lib/search.ts';
-import type { CuisineGroup, CuratedFile } from './lib/types.ts';
+import type { CuisineGroup, CuratedFile, Place } from './lib/types.ts';
 import { useReducedMotion, useViewport } from './lib/useViewport.ts';
 import { MapView, type MapHandle } from './components/MapView.tsx';
-import { CuisineLamps, MoodChips, SearchInput, Tokens } from './components/Controls.tsx';
-import { VibeSlider } from './components/VibeSlider.tsx';
+import { CuisineLamps, SearchInput, Shortcuts, Tokens } from './components/Controls.tsx';
 import { PAGE, ResultsRail, countText } from './components/ResultsRail.tsx';
 import { CityClock } from './components/CityClock.tsx';
 import { clock, nycNow, openStatus, type Moment } from './lib/hours.ts';
@@ -16,20 +15,13 @@ import { CrowdKey } from './components/CrowdKey.tsx';
 import { HOME_TITLE, idFromPath, pathFor } from './lib/links.ts';
 import { nearby, whereAmI, type Spot } from './lib/near.ts';
 import { useFresh } from './lib/fresh.ts';
-import { picksFor } from './lib/picks.ts';
+import { occasionAt, trayFor } from './lib/picks.ts';
 import { Picks } from './components/Picks.tsx';
 import { PlaceCard } from './components/PlaceCard.tsx';
 import { BottomSheet, snapHeight, type Snap } from './components/BottomSheet.tsx';
 
 const bundled = curated as unknown as CuratedFile;
 const linked = () => { const id = idFromPath(location.pathname); return bundled.places.some((p) => p.id === id) ? id : null; };
-
-const CREDITS: [string, string][] = [['OpenStreetMap', 'https://www.openstreetmap.org/copyright'], ['OpenMapTiles', 'https://openmaptiles.org/'], ['OpenFreeMap', 'https://openfreemap.org/']];
-const Credits = ({ className = '' }) => (
-  <p className={`text-[12px] leading-relaxed text-dim ${className}`}>
-    {bundled.sample ? 'Preview: crowd levels are simulated.' : 'Refreshed nightly by an AI research agent. Always check sources.'} Map data © {CREDITS.map(([n, u], i) => <span key={n}>{i > 0 && ', '}<a className="underline decoration-white/20 underline-offset-2 hover:text-text" href={u} target="_blank" rel="noreferrer">{n}</a></span>)}
-  </p>
-);
 
 export function App() {
   const data = useFresh(bundled);
@@ -39,7 +31,6 @@ export function App() {
   const mobile = vw < 1000; // two side panels need about this much room
   const [query, setQuery] = useState('');
   const [settled, setSettled] = useState('');
-  const [vibe, setVibe] = useState(0);
   const [group, setGroup] = useState<CuisineGroup | null>(null);
   const [selectedId, setSelectedId] = useState<string | null>(linked);
   const [hoveredId, setHoveredId] = useState<string | null>(null);
@@ -49,7 +40,6 @@ export function App() {
   const [snap, setSnap] = useState<Snap>(selectedId ? 'half' : 'peek');
   const [live, setLive] = useState(nycNow);
   const [visit, setVisit] = useState<Moment | null>(null);
-  const [turn, setTurn] = useState(0); // how many times they asked for other picks
   const [dial, setDial] = useState(false);
   const [here, setHere] = useState<Spot | null>(null); // in memory only, gone when the page closes
   const [locating, setLocating] = useState(false);
@@ -75,14 +65,19 @@ export function App() {
   const openCount = useMemo(() => data.places.filter((p) => openStatus(p.openingHours, now)?.open).length, [data, now]);
 
   const result = useMemo(() => {
-    const found = search(settled, vibe, group, now);
+    const found = search(settled, group, now);
+    // Browsing by filters puts what's open first; typed words keep the closest match on top.
+    if (!found.parsed.rest.length) {
+      const isOpen = (p: Place) => (openStatus(p.openingHours, now)?.open ? 1 : 0);
+      found.matches = [...found.matches].sort((a, b) => isOpen(b) - isOpen(a));
+    }
     if (!here) return found;
     const near = nearby(found.active ? found.matches : data.places.filter((p) => p.status !== 'closed'), here, now, !found.active); // a search may be for exactly that place
     return { ...found, active: true, matches: near.matches, note: near.note ?? found.note };
-  }, [search, data, settled, vibe, group, now, here]);
-  const picks = useMemo(() => (result.active ? [] : picksFor(data.places, now, turn)), [data, now, turn, result.active]);
+  }, [search, data, settled, group, now, here]);
+  const picks = useMemo(() => (result.active ? [] : trayFor(data.places, now)), [data, now, result.active]);
   const parsed = useMemo(() => parse(query), [query]);
-  useEffect(() => { setShown(PAGE); setHoveredId(null); railBox.current?.scrollTo({ top: 0 }); }, [settled, group, vibe, here]);
+  useEffect(() => { setShown(PAGE); setHoveredId(null); railBox.current?.scrollTo({ top: 0 }); }, [settled, group, here]);
   const selected = useMemo(() => data.places.find((p) => p.id === selectedId) ?? null, [data, selectedId]);
 
   // The address bar follows the open card, and Back and Forward walk through the cards seen.
@@ -115,7 +110,7 @@ export function App() {
     if (id) { setTray(false); setSnap('half'); }
   }, []);
   const close = useCallback(() => { setSelectedId(null); if (!mobile) input.current?.focus({ preventScroll: true }); }, [mobile]);
-  const clear = () => { apply(''); setVibe(0); setGroup(null); setHere(null); setSnap('peek'); if (!mobile) input.current?.focus(); };
+  const clear = () => { apply(''); setGroup(null); setHere(null); setSnap('peek'); if (!mobile) input.current?.focus(); };
   const toggle = (s: string) => {
     const f = parse(query).facets.find((x) => x.text === s.toLowerCase());
     apply(f ? without(query, f) : `${query.trim()} ${s.toLowerCase()}`.trim());
@@ -150,15 +145,15 @@ export function App() {
     }
   };
 
+  const home = !selectedId && !result.active;
   const insets = mobile
-    ? { top: 104, right: 54, left: 10, bottom: snapHeight(snap === 'full' ? 'half' : snap, vh) + (dial ? 132 : 44) }
+    ? { top: 104, right: 54, left: 10, bottom: snapHeight(snap === 'full' ? 'half' : snap, vh, home) + (dial ? 114 : 26) }
     : { top: 126, bottom: 88, left: (result.active || picks.length) && listOpen ? 352 : 24, right: selectedId ? 412 : 24 };
 
-  const changeVibe = (v: number) => { setVibe(v); setSelectedId(null); };
   const changeGroup = (g: CuisineGroup | null) => { setGroup(g); setSelectedId(null); if (g) setSnap((s) => (s === 'peek' ? 'half' : s)); };
   const field = (className: string) => (
     <SearchInput
-      className={className} query={query} clearable={Boolean(query) || vibe !== 0 || group !== null || here !== null} inputRef={input}
+      className={className} query={query} clearable={Boolean(query) || group !== null || here !== null} inputRef={input}
       hasResults={result.matches.length > 0} activeOption={hoveredId && result.active ? `opt-${hoveredId}` : undefined}
       onQuery={(q) => { setQuery(q); setSelectedId(null); setTray(false); }} onClear={clear} onKeyDown={onInputKey}
       onFocus={() => { if (mobile) setSnap('full'); }}
@@ -170,9 +165,11 @@ export function App() {
   const rail = result.active && (
     <ResultsRail here={here} now={now} action={hide} result={result} shown={shown} hoveredId={hoveredId} selectedId={selectedId} onHover={setHoveredId} onSelect={open} onMore={() => setShown((n) => n + PAGE)} onTry={apply} />
   );
-  const ideas = picks.length > 0 && <Picks picks={picks} now={now} away={Boolean(visit)} mobile={mobile} hoveredId={hoveredId} selectedId={selectedId} action={hide} onHover={setHoveredId} onSelect={open} onOthers={() => setTurn((n) => n + 1)} />;
+  const ideas = picks.length > 0 && <Picks picks={picks} now={now} away={Boolean(visit)} mobile={mobile} hoveredId={hoveredId} selectedId={selectedId} still={reducedMotion} action={hide} onHover={setHoveredId} onSelect={open} />;
   const side = rail || ideas;
-  const tuned = vibe !== 0 || parsed.facets.some((f) => f.kind === 'mood');
+  const options = occasionAt(now).options;
+  const shortcuts = (className = '') => <Shortcuts options={options} parsed={parsed} onToggle={toggle} className={className} />;
+  const tuned = options.some((x) => parsed.facets.some((f) => f.text === x.words));
   const card = selected && <PlaceCard here={here} others={data.places} onOpen={open} now={now} live={live} away={Boolean(visit)} place={selected} mobile={mobile} onClose={mobile ? () => setSelectedId(null) : close} />;
   const nearLabel = here ? 'Stop showing what’s near me' : 'Near me: open and not packed';
   const nearIcon = locating ? <LoaderCircle aria-hidden size={16} className="animate-spin" /> : <LocateFixed aria-hidden size={16} />;
@@ -183,7 +180,7 @@ export function App() {
 
   return (
     <main className="relative h-dvh w-full overflow-hidden">
-      <MapView ref={map} places={data.places} matches={result.active ? result.matches : null} picks={picks} here={here} searchKey={`${settled}|${vibe}|${group}|${here ? `${here.lat},${here.lng}` : ''}`} now={now} sky={sky} selected={selected} hoveredId={hoveredId} insets={insets} frameKey={mobile ? `${dial}` : `${listOpen}`} reducedMotion={reducedMotion} onSelect={(id) => { setTray(false); if (id || selectedId) open(id); }} onHover={setHoveredId} />
+      <MapView ref={map} places={data.places} matches={result.active ? result.matches : null} picks={picks} here={here} searchKey={`${settled}|${group}|${here ? `${here.lat},${here.lng}` : ''}`} now={now} sky={sky} selected={selected} hoveredId={hoveredId} insets={insets} frameKey={mobile ? `${dial}` : `${listOpen}`} reducedMotion={reducedMotion} onSelect={(id) => { setTray(false); if (id || selectedId) open(id); }} onHover={setHoveredId} />
 
       {mobile ? (
         <>
@@ -192,7 +189,7 @@ export function App() {
             <CrowdKey className="absolute top-12 left-4 !gap-3 !text-[12px]" />
           </header>
           {snap !== 'full' && (
-            <div className="absolute inset-x-3 z-10 flex gap-2" style={{ bottom: snapHeight(snap, vh) + 30 }}>
+            <div className="absolute inset-x-3 z-10 flex gap-2" style={{ bottom: snapHeight(snap, vh, home) + 12 }}>
               {dial ? timepiece('w-full', () => setDial(false)) : (
                 <button type="button" onClick={() => setDial(true)} className="glass flex h-11 items-center gap-2 rounded-full px-4 text-[14px] tabular-nums" aria-label={`${clock(now.minute)} in New York, ${openCount} open. Change the time.`}>
                   <Clock aria-hidden size={16} style={{ color: sky.shore }} />{clock(now.minute)}<span className="text-dim">{openCount} open</span>
@@ -205,10 +202,7 @@ export function App() {
               )}
             </div>
           )}
-          {snap !== 'full' && (
-            <p className="absolute left-4 z-10 text-[11px] text-dim" style={{ bottom: snapHeight(snap, vh) + 8 }}>© <a href={CREDITS[0][1]} target="_blank" rel="noreferrer">OpenStreetMap</a>, <a href={CREDITS[1][1]} target="_blank" rel="noreferrer">OpenMapTiles</a></p>
-          )}
-          <BottomSheet snap={snap} vh={vh} reducedMotion={reducedMotion} onSnap={setSnap}>
+          <BottomSheet snap={snap} vh={vh} home={home} reducedMotion={reducedMotion} onSnap={setSnap}>
             {card ? <div className="min-h-0 flex-1">{card}</div> : (
               <div className="scroll-quiet min-h-0 flex-1 overflow-y-auto overscroll-contain">
                 <div className="flex flex-col gap-4 px-5 pt-1 pb-1">
@@ -216,11 +210,9 @@ export function App() {
                   {tokens('-mt-1')}
                   {ideas}
                   <CuisineLamps group={group} onGroup={changeGroup} />
-                  <div className="scroll-none -mx-5 flex gap-2 overflow-x-auto px-5"><MoodChips away={Boolean(visit)} parsed={parsed} onToggle={toggle} /></div>
-                  <VibeSlider value={vibe} onChange={changeVibe} />
+                  {shortcuts()}
                 </div>
                 {rail}
-                <Credits className="px-5 py-4" />
               </div>
             )}
           </BottomSheet>
@@ -245,8 +237,7 @@ export function App() {
                 {tray && (
                   <motion.div id="tray" className="overflow-hidden" initial={reducedMotion ? false : { height: 0, opacity: 0 }} animate={{ height: 'auto', opacity: 1 }} exit={{ height: 0, opacity: 0 }} transition={reducedMotion ? { duration: 0 } : { type: 'spring', stiffness: 420, damping: 40 }}>
                     <div className="flex items-center gap-6 border-t border-line px-5 py-3.5">
-                      <div className="flex flex-1 flex-wrap gap-1.5 [&>.chip]:px-[11px] [&>.chip]:text-[13px]"><MoodChips away={Boolean(visit)} parsed={parsed} onToggle={toggle} /></div>
-                      <div className="w-52 shrink-0"><VibeSlider value={vibe} onChange={changeVibe} /></div>
+                      {shortcuts('mx-auto w-full max-w-[560px]')}
                     </div>
                   </motion.div>
                 )}
@@ -282,8 +273,7 @@ export function App() {
               <button type="button" className="icon-btn" aria-label="Show the whole island" title="Show the whole island" onClick={() => { setSelectedId(null); map.current?.home(); }}><Maximize size={16} /></button>
             </div>
           </div>
-          {timepiece('absolute bottom-[34px] left-5 z-10 w-[min(600px,calc(100vw-560px))]')}
-          <Credits className="absolute bottom-2 left-6 z-[5]" />
+          {timepiece('absolute bottom-5 left-5 z-10 w-[min(600px,calc(100vw-560px))]')}
         </>
       )}
       {trouble && <p role="alert" className="glass absolute top-28 left-1/2 z-20 w-max max-w-[calc(100vw-32px)] -translate-x-1/2 rounded-2xl px-5 py-3 text-[14.5px] text-text">{trouble}</p>}

@@ -3,7 +3,7 @@ import type { CuisineGroup, Place } from './types.ts';
 import { HOOD_ALIASES, HOOD_LABELS } from './neighborhoods.ts';
 import { CHEAP, CUISINES, MOODS, OPEN_NOW, PRICEY, STOPWORDS, type Term } from './synonyms.ts';
 import { nycNow, openStatus, type Moment } from './hours.ts';
-import { occasion, rank } from './ranking.ts';
+import { rank } from './ranking.ts';
 
 export type FacetKind = 'cuisine' | 'mood' | 'hood' | 'price' | 'open';
 export interface Facet { kind: FacetKind; label: string; text: string; any?: string[]; hoods?: string[]; min?: number; max?: number }
@@ -83,14 +83,12 @@ export function createSearch(all: Place[]) {
     return facets.every((f) => f.kind === 'cuisine' || f.kind === 'hood' || passes(p, f));
   });
 
-  return function search(query: string, vibe = 0, group: CuisineGroup | null = null, now: Moment = nycNow()): SearchResult {
+  return function search(query: string, group: CuisineGroup | null = null, now: Moment = nycNow()): SearchResult {
     at = now;
     const parsed = parse(query);
-    const active = Boolean(query.trim()) || vibe !== 0 || group !== null;
+    const active = Boolean(query.trim()) || group !== null;
     if (!active) return { active, matches: [], parsed };
-    let pool = group ? places.filter((p) => p.group === group) : places;
-    // With only the slider moved, show that half of the city rather than everything reordered.
-    if (vibe && !query.trim()) pool = pool.filter((p) => (vibe > 0 ? occasion(p) >= 0.6 : occasion(p) <= 0.4));
+    const pool = group ? places.filter((p) => p.group === group) : places;
 
     // Free words: every place gets the mean of its best fuzzy hit per word.
     const fuzzy = new Map<string, number>();
@@ -110,7 +108,7 @@ export function createSearch(all: Place[]) {
       }
       return r;
     };
-    const order = (list: Place[]) => [...list].sort((a, b) => rank(b, relevance(b), vibe) - rank(a, relevance(a), vibe));
+    const order = (list: Place[]) => [...list].sort((a, b) => rank(b, relevance(b)) - rank(a, relevance(a)));
     const merge = (a: Place[], b: Place[]) => [...a, ...b.filter((p) => !a.includes(p))];
 
     let note: string | undefined;

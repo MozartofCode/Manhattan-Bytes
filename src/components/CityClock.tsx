@@ -31,7 +31,7 @@ export function CityClock({ now, live, away, sun, openCount, onChange, onClose, 
         <p className="text-[12.5px] whitespace-nowrap text-dim tabular-nums">{openCount} open</p>
       </div>
       <input
-        type="range" min={START} max={START + 1425} step={15} value={Math.floor(dial.value / 15) * 15} className={`vibe daylight min-w-0 ${onClose ? 'order-last !h-11 basis-full !w-auto mr-2' : 'flex-1'}`} style={{ ['--track' as string]: track }}
+        type="range" min={START} max={START + 1425} step={15} value={Math.floor(dial.value / 15) * 15} className={`slide daylight min-w-0 ${onClose ? 'order-last !h-11 basis-full !w-auto mr-2' : 'flex-1'}`} style={{ ['--track' as string]: track }}
         aria-label="Time of day" aria-valuetext={`${spokenTime(now)}, ${openCount} places open`}
         onChange={(e) => onChange(fromDial(dial.day, +e.target.value))}
       />

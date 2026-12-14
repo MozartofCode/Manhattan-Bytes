@@ -2,10 +2,10 @@ import { useEffect, useState, type KeyboardEvent, type RefObject } from 'react';
 import { Search, X } from 'lucide-react';
 import type { Facet, Parsed } from '../lib/search.ts';
 import type { CuisineGroup } from '../lib/types.ts';
+import type { Option } from '../lib/picks.ts';
 import { GROUPS } from '../lib/groups.ts';
 
 const EXAMPLES = ['cheap late-night ramen', 'date night West Village', 'best slice under $5', 'brunch on the Upper West Side', 'somewhere fancy with a view'];
-const SUGGESTIONS = ['Cheap eats', 'Date night', 'Late night', 'Brunch', 'Solo-friendly', 'Hidden gems', 'Vegetarian', 'Group dinner', 'Open now'];
 
 function useExample(paused: boolean) {
   const [text, setText] = useState(EXAMPLES[0]);
@@ -60,10 +60,13 @@ export function CuisineLamps({ group, onGroup, className = '' }: { group: Cuisin
   );
 }
 
-export function MoodChips({ parsed, away, onToggle }: { parsed: Parsed; away: boolean; onToggle(s: string): void }) {
-  return SUGGESTIONS.map((s) => (
-    <button key={s} type="button" className="chip" aria-pressed={parsed.facets.some((f) => f.text === s.toLowerCase())} onClick={() => onToggle(s)}>{away && s === 'Open now' ? 'Open then' : s}</button>
-  ));
+/** Five shortcuts that suit the time of day, sharing one row. */
+export function Shortcuts({ options, parsed, onToggle, className = '' }: { options: Option[]; parsed: Parsed; onToggle(words: string): void; className?: string }) {
+  return (
+    <div role="group" aria-label="Popular right now" className={`flex gap-1 min-[400px]:gap-1.5 ${className}`}>
+      {options.map((x) => <button key={x.label} type="button" className="chip !h-10 flex-auto justify-center !px-1 max-[389px]:!text-[12.5px]" aria-pressed={parsed.facets.some((f) => f.text === x.words)} onClick={() => onToggle(x.words)}>{x.label}</button>)}
+    </div>
+  );
 }
 
 /** What the search understood, as removable tokens. */
