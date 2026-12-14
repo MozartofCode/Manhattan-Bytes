@@ -14,6 +14,7 @@
     "data:seed": "node scripts/build-seed.mjs",
     "data:buildings": "node scripts/fetch-buildings.mjs",
     "agent:collect": "node scripts/agent/collect.mjs",
+    "agent:apply": "node scripts/agent/apply.mjs",
     "agent:prove": "node scripts/agent/prove.mjs",
     "data:validate": "node scripts/validate-data.mjs"
   },

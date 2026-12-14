@@ -50,6 +50,9 @@ for (const l of fs.readFileSync('scripts/seed-comments.txt', 'utf8').split('\n')
 for (const [name, list] of comments) for (const c of list) if (!summaries[name]?.sources[c.source]) throw new Error(`seed-comments.txt: ${name} has no source ${c.source}`);
 const contacts = JSON.parse(fs.readFileSync('scripts/seed-contacts.json', 'utf8'));
 
+// Facts the research agent has checked since. They win over everything above.
+const checked = JSON.parse(fs.readFileSync('data/agent/checked.json', 'utf8'));
+
 const places = [];
 for (const [i, r] of rows.entries()) {
   const [name, address, neighborhood, group, cuisine, price, score, tags, vibe, bestFor, order, skip, verdict] = r;
@@ -100,6 +103,12 @@ for (const p of places) {
     ratings: ratings[p.name] ?? [],
     firstResearchedAt: s.readAt, lastResearchedAt: s.readAt,
   });
+}
+for (const [id, c] of Object.entries(checked)) {
+  const p = places.find((x) => x.id === id); if (!p) throw new Error(`checked.json: no place called ${id}`);
+  for (const k of ['openingHours', 'phone', 'website']) if (c[k]) { if (c[k].value === null) delete p[k]; else p[k] = c[k].value; }
+  if (c.openingHours) p.hoursSource = c.openingHours.from;
+  if (c.tips) p.goodToKnow = [...new Set([...p.goodToKnow, ...c.tips])];
 }
 fs.writeFileSync(CACHE, JSON.stringify(cache, null, 1));
 // Open pages only take data with a later stamp, so it has to move whenever a place changes, and only then.

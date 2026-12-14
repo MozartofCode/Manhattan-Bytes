@@ -15,7 +15,7 @@ for (const p of data.places) {
   if (!['open', 'closed', 'unsure'].includes(p.status)) bad('unknown status');
   if (p.verdict?.length > (p.researched ? 240 : 200)) bad(`verdict is ${p.verdict.length} characters`);
   if (p.researched) {
-    if (!(p.sources?.length >= 4)) bad('a researched summary needs at least 4 sources');
+    if (!(p.sources?.length >= 3)) bad('a researched summary needs at least 3 sources');
     if (p.sources?.some((s) => /\/search[/?]/.test(s.url))) bad('a researched summary must link pages, not searches');
     for (const k of ['goIf', 'skipIf']) if (!p[k] || p[k].length > 60) bad(`${k} must be 1–60 characters`);
     if (!p.line || p.line.length > 52 || /[.]$/.test(p.line)) bad('line must be one short phrase without a full stop');

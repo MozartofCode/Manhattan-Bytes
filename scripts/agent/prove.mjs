@@ -5,7 +5,7 @@
 import fs from 'node:fs';
 import { parseHours } from '../../src/lib/hours.ts';
 
-const FACTS = ['openingHours', 'phone', 'website', 'goodToKnow'];
+export const FACTS = ['openingHours', 'phone', 'website', 'goodToKnow'];
 const flat = (s) => s.replace(/\s+/g, ' ').toLowerCase();
 
 /** What is wrong with a finding, if anything. `pages` are the copies saved that day. */
@@ -43,7 +43,7 @@ const NAME = { openingHours: 'Hours', phone: 'Phone', website: 'Website', goodTo
 const say = (f, v) => (v === undefined ? 'nothing' : f.field === 'openingHours' ? hours(v) : v);
 
 if (import.meta.main) {
-  const day = process.argv[2]; const run = JSON.parse(fs.readFileSync(`data/agent/${day}.json`, 'utf8'));
+  const name = process.argv[2]; const day = name.slice(0, 10); const run = JSON.parse(fs.readFileSync(`data/agent/${name}.json`, 'utf8'));
   const cards = JSON.parse(fs.readFileSync('data/curated.json', 'utf8')).places; const saved = {}; let wrong = 0;
   for (const f of run.findings) {
     const file = `.cache/agent/${f.place}/${day}.json`;
@@ -52,7 +52,7 @@ if (import.meta.main) {
   }
   if (wrong) { console.error(`${wrong} not proven. Nothing written.`); process.exit(1); }
   const n = (k) => run.findings.filter((f) => k.includes(f.kind)).length; const all = Object.values(saved).flat();
-  const out = [`# What the agent found, ${day}`, '', `${Object.keys(saved).length} restaurants, ${all.filter((p) => !p.skipped).length} pages read, ${all.filter((p) => p.skipped).length} left alone because the site asks automated readers to stay out or the page didn't open. ${n(['fix', 'add'])} changes ready, ${n(['ask'])} questions, ${n(['same'])} confirmed. The live cards have not been touched.`];
+  const out = [`# What the agent found, ${day}`, '', `${Object.keys(saved).length} restaurants, ${all.filter((p) => !p.skipped).length} pages read, ${all.filter((p) => p.skipped).length} left alone because the site asks automated readers to stay out or the page didn't open. ${n(['fix', 'add'])} changes ready, ${n(['ask'])} questions, ${n(['same'])} confirmed..`];
   for (const [title, kinds] of [['Ready to change', ['fix', 'add']], ['Your call', ['ask']], ['Checked and right', ['same']]]) {
     out.push('', `## ${title}`);
     for (const id of Object.keys(saved)) {
@@ -65,6 +65,6 @@ if (import.meta.main) {
       }
     }
   }
-  fs.writeFileSync(`data/agent/${day}.md`, `${out.join('\n')}\n`);
+  fs.writeFileSync(`data/agent/${name}.md`, `${out.join('\n')}\n`);
   console.log(`All ${run.findings.length} proven: ${n(['fix', 'add'])} ready, ${n(['ask'])} questions, ${n(['same'])} confirmed`);
 }

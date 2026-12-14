@@ -1,0 +1,787 @@
+{
+ "day": "2026-12-13",
+ "findings": [
+  {
+   "place": "russ-daughters-cafe-lower-east-side",
+   "field": "openingHours",
+   "kind": "fix",
+   "before": "08:30-15:00; Tu,We off",
+   "after": "Mo-Th 08:30-15:30; Fr-Su 08:30-16:30",
+   "why": "Open every day. Our card wrongly shows Tuesday and Wednesday closed.",
+   "proof": [
+    {
+     "url": "https://www.russanddaughterscafe.com/",
+     "seen": "MONDAY-THURSDAY 8:30 AM - 3:30 PM"
+    }
+   ]
+  },
+  {
+   "place": "scarrs-pizza-lower-east-side",
+   "field": "openingHours",
+   "kind": "fix",
+   "before": "Mo-Th 12:00-23:00, Fr-Sa 12:00-01:00, Su 12:00-23:00",
+   "after": "Mo-We 11:30-23:00; Th 11:30-24:00; Fr-Sa 11:30-02:00; Su 11:30-23:00",
+   "why": "Opens half an hour earlier and runs later at the end of the week.",
+   "proof": [
+    {
+     "url": "https://www.scarrspizza.com/location/scarrs-pizza/",
+     "seen": "Sunday - Wednesday 11:30am - 11pm Thursday 11:30am - 12am Friday - Saturday 11:30am - 2am"
+    }
+   ]
+  },
+  {
+   "place": "dirt-candy-lower-east-side",
+   "field": "openingHours",
+   "kind": "fix",
+   "before": "Tu-Sa 17:30-20:30",
+   "after": "Tu-Sa 17:30-22:30",
+   "why": "Open two hours later than our card says.",
+   "proof": [
+    {
+     "url": "https://www.dirtcandynyc.com/hours-location",
+     "seen": "Tuesday - Saturday 5:30pm - 10:30pm"
+    }
+   ]
+  },
+  {
+   "place": "double-chicken-please-lower-east-side",
+   "field": "openingHours",
+   "kind": "fix",
+   "before": "We-Th 17:00-23:00; Fr 17:00-00:00; Sa 12:00-00:00; Su 12:00-23:00",
+   "after": "Tu-Th 17:00-01:00; Fr-Sa 17:00-01:30; Su 17:00-24:00",
+   "why": "Open Tuesdays, and later every night.",
+   "proof": [
+    {
+     "url": "https://doublechickenplease.com/pages/visitus",
+     "seen": "Tues - Thurs // 5pm - 1am Fri & Sat // 5pm - 1:30am Sun // 5pm - midnight"
+    }
+   ]
+  },
+  {
+   "place": "attaboy-lower-east-side",
+   "field": "openingHours",
+   "kind": "fix",
+   "before": "Mo-Su 18:00-04:00",
+   "after": "Mo-Su 17:00-03:00",
+   "why": "Opens and closes an hour earlier.",
+   "proof": [
+    {
+     "url": "https://attaboy.us/nyc",
+     "seen": "Open 7 days a week, 5 PM - 3 AM"
+    }
+   ]
+  },
+  {
+   "place": "nom-wah-tea-parlor-chinatown",
+   "field": "openingHours",
+   "kind": "fix",
+   "before": "Th-Tu 11:00-21:00",
+   "after": "Mo-Su 11:00-21:00",
+   "why": "Open Wednesdays too.",
+   "proof": [
+    {
+     "url": "https://www.nomwah.com/locations",
+     "seen": "We are open everyday from 11 AM to 9 PM"
+    }
+   ]
+  },
+  {
+   "place": "super-taste-chinatown",
+   "field": "openingHours",
+   "kind": "fix",
+   "before": "Mo-Su 11:00-21:00",
+   "after": "Mo-Su 11:00-21:20",
+   "why": "Closes 20 minutes later.",
+   "proof": [
+    {
+     "url": "https://noodle5888.com/",
+     "seen": "Mon - Sun: 11 AM - 9:20 PM"
+    }
+   ]
+  },
+  {
+   "place": "rubirosa-nolita",
+   "field": "openingHours",
+   "kind": "fix",
+   "before": "Mo-Sa 11:00-23:00",
+   "after": "Mo-Su 11:00-23:00",
+   "why": "Open Sundays, which our card missed.",
+   "proof": [
+    {
+     "url": "https://www.rubirosanyc.com/location/rubirosa-ristorante/",
+     "seen": "Monday-Sunday 11AM - 11PM"
+    }
+   ]
+  },
+  {
+   "place": "thai-diner-nolita",
+   "field": "openingHours",
+   "kind": "fix",
+   "before": "Mo-We 08:30-22:30, Th-Fr 08:30-23:30, Sa 10:00-23:30, Su 10:00-22:00",
+   "after": "Mo-We 08:30-22:30; Th-Fr 08:30-23:30; Sa 10:00-23:30; Su 10:00-22:30",
+   "why": "Sunday runs half an hour later.",
+   "proof": [
+    {
+     "url": "https://www.thaidiner.com",
+     "seen": "Sunday 10am - 10:30pm"
+    }
+   ]
+  },
+  {
+   "place": "fish-cheeks-noho",
+   "field": "openingHours",
+   "kind": "fix",
+   "before": "Mo-Th 12:00-22:15, Fr-Sa 12:00-23:15, Mo 12:00-22:15",
+   "after": "Mo-Th 12:00-22:15; Fr-Sa 12:00-23:15; Su 12:00-22:15",
+   "why": "Open Sundays, which our card missed.",
+   "proof": [
+    {
+     "url": "https://www.fishcheeksnyc.com/location/fish-cheeks/",
+     "seen": "SUNDAY - THURSDAY 12:00 PM - 10:15 PM FRIDAY & SATURDAY 12:00 PM - 11:15 PM"
+    }
+   ]
+  },
+  {
+   "place": "balthazar-soho",
+   "field": "openingHours",
+   "kind": "fix",
+   "before": "Mo-Fr 07:30-24:00; Sa 08:00-24:00; Su 08:00-23:00",
+   "after": "Mo-Fr 08:00-24:00; Sa-Su 09:00-24:00",
+   "why": "Opens later than our card says.",
+   "proof": [
+    {
+     "url": "https://balthazarny.com/contact-us/",
+     "seen": "BREAKFAST Monday to Friday: 8:00am - 11:00am BRUNCH Saturday & Sunday: Brunch: 9:00am - 4:00pm"
+    }
+   ]
+  },
+  {
+   "place": "dominique-ansel-bakery-soho",
+   "field": "openingHours",
+   "kind": "fix",
+   "before": "Su 09:00-19:00; Mo-Sa 08:00-19:00",
+   "after": "Mo-Su 08:00-19:00",
+   "why": "Opens at 8 on Sundays too.",
+   "proof": [
+    {
+     "url": "https://www.dominiqueanselny.com",
+     "seen": "Mon-Sun 8AM-7PM"
+    }
+   ]
+  },
+  {
+   "place": "estela-nolita",
+   "field": "openingHours",
+   "kind": "fix",
+   "before": "Mo-Th 17:00-20:30; Fr-Su 11:30-14:30,17:00-20:30",
+   "after": "Mo-Th 17:00-22:30; Fr-Su 12:00-22:30",
+   "why": "Open two hours later, and all afternoon from Friday to Sunday.",
+   "proof": [
+    {
+     "url": "https://estelanyc.com",
+     "seen": "DINNER Monday - Sunday 5:00pm - 10:30 pm LUNCH Friday, Saturday & Sunday 12:00pm - 2:30pm MIDDAY"
+    }
+   ]
+  },
+  {
+   "place": "torrisi-nolita",
+   "field": "openingHours",
+   "kind": "fix",
+   "before": "Mo 17:00-23:30; Tu-Sa 11:30-14:00,17:00-23:30",
+   "after": "Mo-Tu 17:00-23:00; We-Sa 11:30-14:00,17:00-23:00",
+   "why": "No lunch on Tuesdays, and it closes earlier.",
+   "proof": [
+    {
+     "url": "https://www.torrisinyc.com",
+     "seen": "Lunch Wednesday - Saturday 11:30am - 2:00pm Dinner Monday - Saturday 5:00pm - 11:00pm"
+    }
+   ]
+  },
+  {
+   "place": "una-pizza-napoletana-lower-east-side",
+   "field": "openingHours",
+   "kind": "fix",
+   "before": "Mo-We,Su off; Th-Sa 17:00-21:15",
+   "after": "Mo-We off; Th-Sa 17:00-21:45; Su off",
+   "why": "Last seating is half an hour later.",
+   "proof": [
+    {
+     "url": "https://unapizza.com/faq/",
+     "seen": "We are open Thursday, Friday, and Saturday at 5 pm, with our last reservation at 9:45 pm"
+    }
+   ]
+  },
+  {
+   "place": "raku-east-village",
+   "field": "openingHours",
+   "kind": "fix",
+   "before": "Tu-Th 12:00-21:30, Fr-Sa 12:00-22:00, Su 12:00-21:30",
+   "after": "Mo 17:00-21:00; Tu-Th 12:00-21:00; Fr-Sa 12:00-21:30; Su 12:00-21:00",
+   "why": "Open Monday evenings, which our card missed.",
+   "proof": [
+    {
+     "url": "https://rakunyc.com/",
+     "seen": "RESERVATIONS Mon 5 - 9pm Tue 12 - 9pm Wed 12 - 9pm Thu 12 - 9pm Fri 12 - 9:30pm Sat 12 - 9:30pm Sun 12 - 9pm SOHO"
+    }
+   ]
+  },
+  {
+   "place": "death-co-east-village",
+   "field": "openingHours",
+   "kind": "fix",
+   "before": "Mo-Th, Su 18:00-02:00; Fr, Sa 18:00-03:00",
+   "after": "Mo-We 18:00-01:00; Th-Sa 18:00-02:00; Su 18:00-01:00",
+   "why": "Closes an hour earlier than our card says.",
+   "proof": [
+    {
+     "url": "https://www.deathandcompany.com/location/death-co-new-york/",
+     "seen": "Sunday - Wednesday: 6pm - 1am Thursday - Saturday: 6pm - 2am"
+    }
+   ]
+  },
+  {
+   "place": "mcsorleys-old-ale-house-east-village",
+   "field": "openingHours",
+   "kind": "fix",
+   "before": "Mo-Sa 11:00-01:00; Su 13:00-01:00",
+   "after": "Mo-Sa 11:00-01:00; Su 12:00-01:00",
+   "why": "Opens at noon on Sundays.",
+   "proof": [
+    {
+     "url": "https://mcsorleysoldalehouse.nyc/",
+     "seen": "Sun — 12 PM – 1 AM"
+    }
+   ]
+  },
+  {
+   "place": "i-sodi-west-village",
+   "field": "openingHours",
+   "kind": "fix",
+   "before": "Mo-Th 16:30-22:30; Fr 11:30-15:00,16:30-22:30; Sa-Su 11:30-15:00,16:30-23:00",
+   "after": "Mo-Th 16:30-22:30; Fr-Su 11:30-14:30,17:00-23:00",
+   "why": "Lunch ends and dinner starts half an hour differently from Friday to Sunday.",
+   "proof": [
+    {
+     "url": "https://www.isodinyc.com",
+     "seen": "Tutti i giorni 4:30pm - 10:30pm Venerdì - Domenica: 11:30am - 2:30pm 5:00pm - 11:00pm"
+    }
+   ]
+  },
+  {
+   "place": "lartusi-west-village",
+   "field": "openingHours",
+   "kind": "fix",
+   "before": "Mo-Th 17:30-23:00; Fr-Sa 17:30-24:00; Su 11:00-15:00,17:30-23:00",
+   "after": "Mo-Th 12:00-14:30,17:00-23:00; Fr 12:00-14:30,17:00-24:00; Sa 11:00-14:30,17:00-24:00; Su 11:00-14:30,17:00-23:00",
+   "why": "Serves weekday lunch, which our card missed.",
+   "proof": [
+    {
+     "url": "https://www.lartusi.com",
+     "seen": "LUNCH Monday–Friday 12:00 PM–2:30 PM DINNER Sunday–Thursday 5:00 PM – 11 PM Friday–Saturday 5:00 PM – Midnight"
+    }
+   ]
+  },
+  {
+   "place": "minetta-tavern-greenwich-village",
+   "field": "openingHours",
+   "kind": "fix",
+   "before": "Mo-Tu 17:00-23:00; We-Fr 12:00-15:30,17:00-23:00; Sa-Su 11:00-15:30,17:00-23:00",
+   "after": "Mo-Tu 17:00-24:00; We-Fr 12:00-15:30,17:00-24:00; Sa-Su 11:00-15:30,17:00-24:00",
+   "why": "Serves supper until midnight.",
+   "proof": [
+    {
+     "url": "https://minettatavernny.com/hours-and-location",
+     "seen": "supper Daily 11:00pm - 12:00am"
+    }
+   ]
+  },
+  {
+   "place": "semma-west-village",
+   "field": "openingHours",
+   "kind": "fix",
+   "before": "Tu-Su 17:00-22:00",
+   "after": "Mo-Sa 17:00-22:00",
+   "why": "Open Mondays and closed Sundays. Our card had it the other way round.",
+   "proof": [
+    {
+     "url": "https://www.semma.nyc",
+     "seen": "Monday – Saturday 5pm – 10pm"
+    }
+   ]
+  },
+  {
+   "place": "jeju-noodle-bar-west-village",
+   "field": "openingHours",
+   "kind": "fix",
+   "before": "We-Th 17:00-22:00; Fr-Su 15:00-22:00",
+   "after": "Mo-Th 17:00-22:00; Fr-Su 15:00-22:00",
+   "why": "Open Mondays and Tuesdays, which our card missed.",
+   "proof": [
+    {
+     "url": "https://jejunoodlebar.com",
+     "seen": "Mon–Thu 5–10pm Fri–Sun 3–10pm"
+    }
+   ]
+  },
+  {
+   "place": "carbone-greenwich-village",
+   "field": "openingHours",
+   "kind": "fix",
+   "before": "Mo-Fr 11:30-14:00,17:30-24:00; Sa-Su 17:00-24:00",
+   "after": "Mo 17:00-23:30; Tu-Su 11:30-14:00,17:00-23:30",
+   "why": "Lunch runs Tuesday to Sunday, and dinner ends at 11:30.",
+   "proof": [
+    {
+     "url": "https://carbonenewyork.com/",
+     "seen": "Lunch Tuesday - Sunday 11:30am - 2:00pm Dinner Monday - Sunday 5:00pm - 11:30pm"
+    }
+   ]
+  },
+  {
+   "place": "gramercy-tavern-flatiron",
+   "field": "openingHours",
+   "kind": "fix",
+   "before": "Su-Th 11:30-23:00; Fr, Sa 11:30-24:00",
+   "after": "Mo-Su 11:30-23:00",
+   "why": "Closes at 11 every night.",
+   "proof": [
+    {
+     "url": "https://www.gramercytavern.com/location/gramercy-tavern-the-tavern/",
+     "seen": "The Tavern Hours Everyday 11:30 AM - 11:00 PM"
+    }
+   ]
+  },
+  {
+   "place": "cosme-flatiron",
+   "field": "openingHours",
+   "kind": "fix",
+   "before": "Mo-Th 17:30-21:30; Fr 17:30-22:30; Sa 12:00-14:30,17:30-22:30; Su 12:00-14:30,17:30-21:30",
+   "after": "Mo-We 17:00-21:30; Th-Sa 17:00-22:00; Su 17:00-21:30",
+   "why": "No weekend lunch any more, and dinner starts at 5.",
+   "proof": [
+    {
+     "url": "https://cosmenyc.com/contact/",
+     "seen": "SUNDAY TO WEDNESDAY 5:00 PM TO 9:30PM THURSDAY TO SATURDAY 5:00 PM TO 10:00PM"
+    }
+   ]
+  },
+  {
+   "place": "sp-lunch-flatiron",
+   "field": "openingHours",
+   "kind": "fix",
+   "before": "Mo-Su 08:00-20:00",
+   "after": "Mo-Fr 08:00-20:00; Sa-Su 09:00-20:00",
+   "why": "Opens at 9 on weekends.",
+   "proof": [
+    {
+     "url": "https://sandwich.place",
+     "seen": "Monday to Friday 8am-8pm Saturday & Sunday 9am-8pm"
+    }
+   ]
+  },
+  {
+   "place": "her-name-is-han-koreatown",
+   "field": "openingHours",
+   "kind": "fix",
+   "before": "Mo-Fr 12:00-14:30,17:30-23:00; Sa-Su 12:00-14:30,17:30-24:00",
+   "after": "Mo-Th 12:00-15:00,17:00-23:00; Fr-Sa 12:00-15:00,17:00-24:00; Su 12:00-15:00,17:00-23:00",
+   "why": "The late nights are Friday and Saturday, not Saturday and Sunday.",
+   "proof": [
+    {
+     "url": "https://www.hernameishan.com/han-menu",
+     "seen": "Sun - Thu 5pm - 11pm (Last order 9:45pm) Fri & Sat 5pm - 12am"
+    }
+   ]
+  },
+  {
+   "place": "gallaghers-steakhouse-midtown",
+   "field": "openingHours",
+   "kind": "fix",
+   "before": "Mo-Sa 11:45-23:30; Su 11:45-22:30",
+   "after": "Mo-Th 11:45-22:00; Fr-Sa 11:45-23:00; Su 11:45-22:00",
+   "why": "Closes up to an hour and a half earlier.",
+   "proof": [
+    {
+     "url": "https://www.gallaghersnysteakhouse.com/location/gallaghers-nyc/",
+     "seen": "Sunday - Thursday 11:45am - 10pm Friday - Saturday 11:45am - 11pm"
+    }
+   ]
+  },
+  {
+   "place": "szechuan-mountain-house-east-village",
+   "field": "openingHours",
+   "kind": "fix",
+   "before": "Mo-Su 11:30-23:00",
+   "after": "Mo-Th 11:30-22:00; Fr-Sa 11:30-23:00; Su 11:30-22:00",
+   "why": "Closes an hour earlier from Sunday to Thursday.",
+   "proof": [
+    {
+     "url": "https://www.szechuanmountainhouse.com/reservation",
+     "seen": "23 St Marks Pl, New York, NY 10003 Sun - Thu 11:30 AM - 10:00 PM Fri & Sat 11:30 AM - 11:00 PM"
+    }
+   ]
+  },
+  {
+   "place": "levain-bakery-upper-west-side",
+   "field": "openingHours",
+   "kind": "fix",
+   "before": "Mo-Sa 08:00-19:00; Su 09:00-19:00",
+   "after": "Mo-Su 07:00-21:00",
+   "why": "Open earlier and two hours later.",
+   "proof": [
+    {
+     "url": "https://levainbakery.com/pages/our-locations",
+     "seen": "167 West 74th St, NYC 10023 917.464.3769 7:00AM - 9:00PM"
+    }
+   ]
+  },
+  {
+   "place": "barney-greengrass-upper-west-side",
+   "field": "openingHours",
+   "kind": "fix",
+   "before": "Tu-Su 08:00-17:00",
+   "after": "Tu-Fr 08:30-16:00; Sa-Su 08:30-17:00",
+   "why": "Our card had the shop counter's hours, not the restaurant's.",
+   "proof": [
+    {
+     "url": "https://www.barneygreengrass.com/",
+     "seen": "Tuesday through Friday 8:30 am - 4:00 pm Saturday & Sunday 8:30 am - 5:00 pm"
+    }
+   ]
+  },
+  {
+   "place": "zabars-upper-west-side",
+   "field": "openingHours",
+   "kind": "fix",
+   "before": "Mo-Sa 08:00-17:00; Su 09:00-17:00",
+   "after": "Mo-Sa 08:00-19:30; Su 09:00-18:00",
+   "why": "Open two and a half hours later.",
+   "proof": [
+    {
+     "url": "https://www.zabars.com/our-store-on-broadway.html",
+     "seen": "Monday - Saturday: 8 am - 7:30 pm Sunday: 9 am - 6 pm"
+    }
+   ]
+  },
+  {
+   "place": "tatiana-upper-west-side",
+   "field": "openingHours",
+   "kind": "fix",
+   "before": "Tu-Sa 17:00-20:00",
+   "after": "Tu-Sa 17:00-22:00",
+   "why": "Open two hours later than our card says.",
+   "proof": [
+    {
+     "url": "https://www.tatiananyc.com/location/tatiana-by-kwame-onwuachi/",
+     "seen": "Tuesday - Saturday 5:00 PM - 10:00 PM"
+    }
+   ]
+  },
+  {
+   "place": "lexington-candy-shop-upper-east-side",
+   "field": "openingHours",
+   "kind": "fix",
+   "before": "Mo-Fr 07:00-19:00; Sa 08:00-19:00; Su 08:00-18:00",
+   "after": "Mo-Fr 07:00-18:00; Sa 08:00-18:00; Su 08:00-16:00",
+   "why": "Closes an hour or two earlier.",
+   "proof": [
+    {
+     "url": "https://www.lexingtoncandyshop.com/",
+     "seen": "M-F 7am –6pm Sat 8am -6pm Sun 8am -4pm"
+    }
+   ]
+  },
+  {
+   "place": "bemelmans-bar-upper-east-side",
+   "field": "openingHours",
+   "kind": "fix",
+   "before": "Mo, Su 12:00-00:30; Tu-Th 12:00-01:00; Fr, Sa 12:00-01:30",
+   "after": "Mo 12:00-24:00; Tu-Th 12:00-00:30; Fr 12:00-01:00; Sa 15:00-01:00; Su 15:00-24:00",
+   "why": "Opens at 3 on weekends, not noon.",
+   "proof": [
+    {
+     "url": "https://m.rosewoodhotels.com/en/the-carlyle-new-york/dining/bemelmans-bar",
+     "seen": "Saturday: 3:00 p.m.–1:00 a.m. Sunday: 3:00 p.m.–midnight"
+    }
+   ]
+  },
+  {
+   "place": "le-veau-dor-upper-east-side",
+   "field": "openingHours",
+   "kind": "fix",
+   "before": "Tu-Fr 11:30-13:30,17:00-21:30; Sa 17:00-21:30",
+   "after": "Mo 17:00-21:30; Tu-Fr 11:30-14:00,17:00-21:30; Sa 17:00-21:30",
+   "why": "Open Monday evenings, which our card missed.",
+   "proof": [
+    {
+     "url": "https://www.lvdnyc.com",
+     "seen": "Lunch Tuesday - Friday 11:30 am - 2:00 pm Dinner Monday - Saturday 5 pm - 9:30 pm"
+    }
+   ]
+  },
+  {
+   "place": "locanda-verde-tribeca",
+   "field": "openingHours",
+   "kind": "fix",
+   "before": "Mo-Th 07:00-15:00,17:00-22:00; Fr 07:00-15:00,17:00-23:00; Sa 07:00-15:00,17:00-23:00; Su 07:00-15:00,17:00-22:00",
+   "after": "Mo-We 07:00-15:00,17:00-22:00; Th-Fr 07:00-15:00,17:00-23:00; Sa 07:00-15:00,17:00-23:00; Su 07:00-15:00,17:00-22:00",
+   "why": "Thursday runs an hour later.",
+   "proof": [
+    {
+     "url": "https://www.locandaverdenyc.com/location/-tribeca/",
+     "seen": "Sunday - Wednesday 5:00 pm - 10:00 pm Thursday - Saturday 5:00 pm - 11:00 pm"
+    }
+   ]
+  },
+  {
+   "place": "adriennes-pizzabar-financial-district",
+   "field": "openingHours",
+   "kind": "fix",
+   "before": "Mo-Sa 11:00-24:00; Su 11:00-22:00",
+   "after": "Mo 11:30-22:00; Tu-We 11:30-23:00; Th-Sa 11:30-24:00; Su 11:30-22:00",
+   "why": "Opens later and closes earlier at the start of the week.",
+   "proof": [
+    {
+     "url": "https://www.adriennespizzabar.com",
+     "seen": "Sun & Mon 11:30am–10pm Tue & Wed 11:30am–11pm Thu–Sat 11:30am–12am"
+    }
+   ]
+  },
+  {
+   "place": "dead-rabbit-financial-district",
+   "field": "openingHours",
+   "kind": "fix",
+   "before": "Mo-Su 11:00-04:00",
+   "after": "Mo-Th 11:00-02:00; Fr-Sa 11:00-03:00; Su 11:00-02:00",
+   "why": "Closes up to two hours earlier.",
+   "proof": [
+    {
+     "url": "https://www.thedeadrabbit.com",
+     "seen": "SUN - THURS | 11AM - 2AM FRI - SAT | 11AM - 3AM"
+    }
+   ]
+  },
+  {
+   "place": "manhatta-financial-district",
+   "field": "openingHours",
+   "kind": "fix",
+   "before": "Su-We 11:30-14:00,17:00-21:30; Th-Sa 11:30-14:00,17:00-22:00",
+   "after": "Mo-We 11:30-14:00,17:00-21:30; Th-Sa 11:30-14:00,17:00-22:30; Su 11:30-14:00,17:00-21:30",
+   "why": "Dinner runs half an hour later from Thursday to Saturday.",
+   "proof": [
+    {
+     "url": "https://www.manhattarestaurant.com/location/manhatta/",
+     "seen": "5:00PM-9:30PM Sunday-Wednesday 5:00PM-10:30PM Thursday-Saturday"
+    }
+   ]
+  },
+  {
+   "place": "kikis-lower-east-side",
+   "field": "openingHours",
+   "kind": "same",
+   "before": "Su-Mo 12:00-23:00; Tu-Sa 12:00-24:00",
+   "why": "The card matches the restaurant's own page.",
+   "proof": [
+    {
+     "url": "https://kikisnyc.com/reservation.html",
+     "seen": "Tue – Sat 12 PM – 12 AM"
+    }
+   ]
+  },
+  {
+   "place": "lombardis-nolita",
+   "field": "openingHours",
+   "kind": "same",
+   "before": "Su-Th 11:30-22:00; Fr,Sa 11:30-24:00",
+   "why": "The card matches the restaurant's own page.",
+   "proof": [
+    {
+     "url": "https://firstpizza.com",
+     "seen": "Sunday to Thursday 11:30 AM to 10:00 PM"
+    }
+   ]
+  },
+  {
+   "place": "veselka-east-village",
+   "field": "openingHours",
+   "kind": "same",
+   "before": "Mo-Fr 09:00-00:00; Sa 00:00-24:00; Su 00:00-23:00",
+   "why": "The card matches the restaurant's own page.",
+   "proof": [
+    {
+     "url": "https://veselka.com/pages/locations",
+     "seen": "Monday - Thursday: 9am - 12am"
+    }
+   ]
+  },
+  {
+   "place": "mamouns-falafel-east-village",
+   "field": "openingHours",
+   "kind": "same",
+   "before": "Mo-Su 11:00-23:00",
+   "why": "The card matches the restaurant's own page.",
+   "proof": [
+    {
+     "url": "https://www.mamouns.com/location/mamouns-east-village/",
+     "seen": "Monday - Sunday: 11 am - 11 pm"
+    }
+   ]
+  },
+  {
+   "place": "venieros-east-village",
+   "field": "openingHours",
+   "kind": "same",
+   "before": "Mo-Th,Su 08:00-22:00; Fr-Sa 08:00-23:00",
+   "why": "The card matches the restaurant's own page.",
+   "proof": [
+    {
+     "url": "https://venieros.com/",
+     "seen": "Sunday - Thursday 8 AM - 10 PM"
+    }
+   ]
+  },
+  {
+   "place": "johns-of-bleecker-street-west-village",
+   "field": "openingHours",
+   "kind": "same",
+   "before": "Su-Th 11:30-22:00; Fr-Sa 11:30-23:00",
+   "why": "The card matches the restaurant's own page.",
+   "proof": [
+    {
+     "url": "https://johnsofbleecker.com",
+     "seen": "Fri, Sat 11:30 AM - 11:00 PM"
+    }
+   ]
+  },
+  {
+   "place": "4-charles-prime-rib-west-village",
+   "field": "openingHours",
+   "kind": "same",
+   "before": "Mo-Th 16:00-23:30; Fr 12:00-23:30; Sa 11:00-23:30; Su 11:00-22:00",
+   "why": "The card matches the restaurant's own page.",
+   "proof": [
+    {
+     "url": "https://www.nycprimerib.com/about",
+     "seen": "Mon-Thurs: 4pm – 11:30pm"
+    }
+   ]
+  },
+  {
+   "place": "buvette-west-village",
+   "field": "openingHours",
+   "kind": "same",
+   "before": "Mo-Su 08:00-24:00",
+   "why": "The card matches the restaurant's own page.",
+   "proof": [
+    {
+     "url": "https://ilovebuvette.com/contact-us-buvette-all-locations",
+     "seen": "Open Daily 8am to 12am"
+    }
+   ]
+  },
+  {
+   "place": "cote-flatiron",
+   "field": "openingHours",
+   "kind": "same",
+   "before": "Su-We 17:00-23:00; Th-Sa 17:00-24:00",
+   "why": "The card matches the restaurant's own page.",
+   "proof": [
+    {
+     "url": "https://www.cotekoreansteakhouse.com",
+     "seen": "Sunday - Wednesday: 5PM – 11PM"
+    }
+   ]
+  },
+  {
+   "place": "bcd-tofu-house-koreatown",
+   "field": "openingHours",
+   "kind": "same",
+   "before": "Su-Th 10:30-01:00; Fr-Sa 10:30-05:00",
+   "why": "The card matches the restaurant's own page.",
+   "proof": [
+    {
+     "url": "https://www.bcdtofuhouse.com/locations",
+     "seen": "10:30AM to 1AM"
+    }
+   ]
+  },
+  {
+   "place": "margon-midtown",
+   "field": "openingHours",
+   "kind": "same",
+   "before": "Mo-Fr 07:00-17:00; Sa 08:00-17:00",
+   "why": "The card matches the restaurant's own page.",
+   "proof": [
+    {
+     "url": "https://www.margonrestaurant.com",
+     "seen": "Monday–Friday: 7am–5pm"
+    }
+   ]
+  },
+  {
+   "place": "daniel-upper-east-side",
+   "field": "openingHours",
+   "kind": "same",
+   "before": "Tu-Su 17:00-21:30",
+   "why": "The card matches the restaurant's own page.",
+   "proof": [
+    {
+     "url": "https://www.danielnyc.com/",
+     "seen": "Tuesday - Sunday 5:00PM – 9:30PM"
+    }
+   ]
+  },
+  {
+   "place": "sylvias-harlem",
+   "field": "openingHours",
+   "kind": "same",
+   "before": "Su-Tu 11:00-20:00; We-Sa 11:00-22:00",
+   "why": "The card matches the restaurant's own page.",
+   "proof": [
+    {
+     "url": "https://sylviasrestaurant.com/",
+     "seen": "Wed, Thur, Fri, Sat 11:00 AM - 10:00 PM"
+    }
+   ]
+  },
+  {
+   "place": "xian-famous-foods-chinatown",
+   "field": "openingHours",
+   "kind": "same",
+   "before": "11:00-21:00",
+   "why": "The card matches the restaurant's own page.",
+   "proof": [
+    {
+     "url": "https://www.xianfoods.com/locations",
+     "seen": "45 Bayard St., New York, NY 10013 Every day 11:00-9:00"
+    }
+   ]
+  },
+  {
+   "place": "superiority-burger-east-village",
+   "field": "openingHours",
+   "kind": "same",
+   "before": "Mo 12:00-22:00; Tu-We 17:00-23:00; Th 12:00-23:00; Fr 12:00-24:00; Sa 11:00-24:00; Su 11:00-22:00",
+   "why": "The card matches the restaurant's own page.",
+   "proof": [
+    {
+     "url": "https://www.superiorityburger.com/contact",
+     "seen": "Tuesday 5:00PM-11:00pm"
+    }
+   ]
+  },
+  {
+   "place": "tompkins-square-bagels-east-village",
+   "field": "openingHours",
+   "kind": "same",
+   "before": "Mo-Fr 07:00-17:00; Sa,Su 07:00-17:00",
+   "why": "The card matches the restaurant's own page.",
+   "proof": [
+    {
+     "url": "https://www.tompkinssquarebagels.com/location/east-village-bagel-shop-avenue-a/",
+     "seen": "Monday–Friday: 7:00 AM – 5:00 PM"
+    }
+   ]
+  }
+ ]
+}
