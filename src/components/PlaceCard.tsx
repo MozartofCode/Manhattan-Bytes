@@ -1,5 +1,6 @@
-import { useEffect, useRef, useState } from 'react';
-import { Check, ChevronRight, Globe, Navigation, Phone, Share, X } from 'lucide-react';
+import { useCallback, useEffect, useRef, useState } from 'react';
+import { Check, ChevronRight, Globe, MessagesSquare, Navigation, Phone, Share, X } from 'lucide-react';
+import { AnimatePresence } from 'motion/react';
 import type { Place } from '../lib/types.ts';
 import { CLOSED_COLOR, crowdAt, crowdDay, packedSpell, spellText, type Slot } from '../lib/crowd.ts';
 import { cuisineLabel } from '../lib/format.ts';
@@ -9,6 +10,7 @@ import { EXAMPLE, asReports, exampleAnswers, load, save, tally, type Mine } from
 import { CrowdMark } from './CrowdKey.tsx';
 import { BeenHere } from './BeenHere.tsx';
 import { DayCurve } from './DayCurve.tsx';
+import { Reviews } from './Reviews.tsx';
 import { dishIcon, noteIcon } from '../lib/pictures.tsx';
 import { pathFor } from '../lib/links.ts';
 
@@ -20,7 +22,9 @@ interface Props {
   onClose(): void; onOpen(id: string): void; onFit?(height: number): void;
 }
 
-const ROUND = 'grid size-12 shrink-0 place-items-center rounded-full bg-white/[0.08] text-text transition-colors hover:bg-white/[0.16]';
+const ROUND = 'grid size-12 @max-[360px]:size-11 shrink-0 place-items-center rounded-full bg-white/[0.08] text-text transition-colors hover:bg-white/[0.16]';
+/** Two equal main buttons; their icons only show where there's room beside the round ones. */
+const MAIN = 'flex h-12 @max-[360px]:h-11 min-w-0 flex-1 items-center justify-center gap-2 rounded-full text-[14.5px] font-medium transition-colors';
 /** "9:30 pm" stays on one line. */
 const keep = (s: string) => s.replace(/ (?=[ap]m\b)/g, '\u00a0');
 /** "the Filetti pie (cherry tomatoes, buffalo mozzarella)" is too long to order out loud. */
@@ -44,9 +48,11 @@ export function PlaceCard({ now, live, away, here, place: p, mobile, others, onC
   const [peek, setPeek] = useState<Slot | null>(null);
   const [mine, setMine] = useState<Mine>(() => load(p.id));
   const [saved, setSaved] = useState(true);
+  const [reading, setReading] = useState(false);
+  const stop = useCallback(() => setReading(false), []);
   useEffect(() => {
     ref.current?.focus({ preventScroll: true }); ref.current?.scrollTo({ top: 0 });
-    setCopied(false); setPeek(null); setMine(load(p.id));
+    setCopied(false); setPeek(null); setReading(false); setMine(load(p.id));
   }, [p.id]);
 
   const crowd = crowdAt(p, now); const today = crowdDay(p, now);
@@ -73,8 +79,8 @@ export function PlaceCard({ now, live, away, here, place: p, mobile, others, onC
 
   return (
     <article aria-label={p.name} className="relative flex h-full min-h-0 flex-col">
-      <button type="button" className={`icon-btn absolute right-2.5 z-10 ${mobile ? '-top-8' : 'top-0.5'}`} onClick={onClose} aria-label="Close"><X size={19} /></button>
-      <div ref={ref} tabIndex={-1} className="scroll-quiet min-h-0 flex-1 overflow-y-auto overscroll-contain outline-none">
+      <button type="button" className={`icon-btn absolute right-2.5 z-30 ${mobile ? '-top-8' : 'top-0.5'}`} onClick={reading ? stop : onClose} aria-label={reading ? 'Back to the card' : 'Close'}><X size={19} /></button>
+      <div ref={ref} inert={reading} tabIndex={-1} className="scroll-quiet min-h-0 flex-1 overflow-y-auto overscroll-contain outline-none">
         <div ref={body}>
         {/* Is it busy? The place, its crowd and its hours are one picture. */}
         <header className="relative transition-colors duration-500" style={{ background: `linear-gradient(to top, color-mix(in srgb, ${color} ${shown ? 8 : 4}%, transparent), transparent 80%)` }}>
@@ -133,13 +139,15 @@ export function PlaceCard({ now, live, away, here, place: p, mobile, others, onC
         </div>
       </div>
 
-      <footer ref={foot} className="card-foot flex shrink-0 gap-2 border-t border-line px-5">
-        <a className="flex h-12 flex-1 items-center justify-center gap-2 rounded-full bg-text text-[15px] font-medium text-ink transition-opacity hover:opacity-90" target="_blank" rel="noreferrer"
-          href={`https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(`${p.name}, ${p.address}, New York, NY`)}`}><Navigation aria-hidden size={16} />Directions</a>
+      <footer ref={foot} inert={reading} className="card-foot @container shrink-0 border-t border-line px-5"><div className="flex gap-2 @max-[360px]:gap-1.5">
+        <a className={`${MAIN} bg-text text-ink hover:bg-white`} target="_blank" rel="noreferrer"
+          href={`https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(`${p.name}, ${p.address}, New York, NY`)}`}><Navigation aria-hidden size={16} className="hidden @min-[430px]:block" />Directions</a>
+        <button type="button" className={`${MAIN} bg-white/[0.08] text-text hover:bg-white/[0.16]`} onClick={() => setReading(true)} aria-haspopup="dialog" aria-expanded={reading}><MessagesSquare aria-hidden size={16} strokeWidth={1.8} className="hidden @min-[430px]:block" />Reviews</button>
         {p.website && <a className={ROUND} href={p.website} target="_blank" rel="noreferrer" aria-label={`${p.name} website`} title="Website"><Globe size={19} strokeWidth={1.7} /></a>}
         {p.phone && <a className={ROUND} href={`tel:${p.phone}`} aria-label={`Call ${p.name}`} title={p.phone.replace(/^\+1(...)(...)/, '($1) $2-')}><Phone size={18} strokeWidth={1.7} /></a>}
         <button type="button" className={ROUND} onClick={share} aria-label={copied ? 'Link copied' : `Share ${p.name}`} title={copied ? 'Link copied' : 'Share'}>{copied ? <Check size={19} /> : <Share size={18} strokeWidth={1.7} />}</button>
-      </footer>
+      </div></footer>
+      <AnimatePresence>{reading && <Reviews key={p.id} place={p} mobile={mobile} onClose={stop} />}</AnimatePresence>
     </article>
   );
 }

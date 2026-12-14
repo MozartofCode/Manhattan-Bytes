@@ -38,6 +38,16 @@ const lines = new Map(fs.readFileSync('scripts/seed-lines.txt', 'utf8').split('\
 for (const name of lines.keys()) if (!rows.some((r) => r[0] === name)) throw new Error(`seed-lines.txt: no place called ${name}`);
 const said = new Map(fs.readFileSync('scripts/seed-said.txt', 'utf8').split('\n').filter((l) => l && l[0] !== '#').map((l) => l.split('|').map((s) => s.trim())).map(([name, love, but]) => [name, { love, but }]));
 for (const name of said.keys()) if (!rows.some((r) => r[0] === name)) throw new Error(`seed-said.txt: no place called ${name}`);
+// What each source says, in our words, and the score printed on its page.
+const scores = JSON.parse(fs.readFileSync('scripts/seed-scores.json', 'utf8'));
+const comments = new Map();
+for (const l of fs.readFileSync('scripts/seed-comments.txt', 'utf8').split('\n').filter((l) => l && l[0] !== '#')) {
+  if (l.startsWith('== ')) { comments.set(l.slice(3).trim(), []); continue; }
+  const m = l.match(/^(\d) (?:([1-5])\* (\w{3} \d{4}): )?(.+)$/);
+  if (!m) throw new Error(`seed-comments.txt: can't read "${l}"`);
+  [...comments.values()].at(-1).push({ source: +m[1], text: m[4].trim(), ...(m[2] && { stars: +m[2], when: m[3] }) });
+}
+for (const [name, list] of comments) for (const c of list) if (!summaries[name]?.sources[c.source]) throw new Error(`seed-comments.txt: ${name} has no source ${c.source}`);
 const contacts = JSON.parse(fs.readFileSync('scripts/seed-contacts.json', 'utf8'));
 
 const places = [];
@@ -83,7 +93,10 @@ for (const p of places) {
   if (!guide.has(p.name)) console.warn('NO GUIDE', p.name);
   Object.assign(p, {
     researched: true, verdict: s.verdict, line: lines.get(p.name), ...said.get(p.name), ...guide.get(p.name), ...contacts[p.name], orderThis: s.order, skipThis: [],
-    sources: s.sources.map(([publisher, url, title]) => ({ title, url, publisher, retrievedAt: s.readAt })),
+    sources: s.sources.map(([publisher, url, title], i) => {
+      const notes = (comments.get(p.name) ?? []).filter((c) => c.source === i).map(({ source, ...c }) => c);
+      return { title, url, publisher, retrievedAt: s.readAt, ...(scores[url] && { score: scores[url] }), ...(notes.length && { notes }) };
+    }),
     firstResearchedAt: s.readAt, lastResearchedAt: s.readAt,
   });
 }

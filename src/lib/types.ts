@@ -2,7 +2,9 @@ export type CuisineGroup =
   | 'italian-pizza' | 'asian' | 'american-deli' | 'latin-mexican'
   | 'mideast-med' | 'cafe-dessert' | 'bar-drinks' | 'french';
 
-export interface Source { title: string; url: string; publisher: string; retrievedAt: string }
+/** One thing a source says, in our own words. A single diner's review also has its stars and month. */
+export interface Note { text: string; stars?: number; when?: string }
+export interface Source { title: string; url: string; publisher: string; retrievedAt: string; /** As printed by the source: "8.8/10", "4/5". */ score?: string; notes?: Note[] }
 
 export interface Place {
   id: string; osmId?: string; name: string; lat: number; lng: number;

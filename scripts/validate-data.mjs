@@ -22,6 +22,12 @@ for (const p of data.places) {
     for (const k of ['love', 'but']) if (!p[k] || p[k].length > 46 || /[.]$/.test(p[k])) bad(`${k} must be one short phrase without a full stop`);
     if (!Array.isArray(p.goodToKnow) || p.goodToKnow.length > 3 || p.goodToKnow.some((t) => t.length > 42)) bad('goodToKnow takes up to 3 short facts');
     if (p.split && !(p.split.critics && p.split.diners)) bad('split needs both sides');
+    if (p.sources.filter((s) => s.notes?.length).length < 3) bad('at least 3 sources need a note on what they say');
+    for (const n of p.sources.flatMap((s) => s.notes ?? [])) {
+      if (!n.text || n.text.length > 96) bad(`note must be 1–96 characters: ${n.text}`);
+      if (/["“”]/.test(n.text)) bad(`notes are in our own words, never quotes: ${n.text}`);
+      if (n.stars !== undefined && !(n.stars >= 1 && n.stars <= 5 && n.when)) bad('a diner\'s note needs 1–5 stars and a month');
+    }
     if (new Set(p.sources?.map((s) => s.url)).size !== p.sources?.length) bad('duplicate source');
   }
   if (p.website && !/^https?:\/\//.test(p.website)) bad('website must be a link');

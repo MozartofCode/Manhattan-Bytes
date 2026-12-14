@@ -34,6 +34,7 @@ Both `data/curated.json` and the sample run log in `data/runs` carry `"sample": 
 - `src/lib/reports.ts`: one-tap answers ("how busy is it", "would you go again"), saved only in the visitor's browser for now. On the dev server, add `?example` to the address to see made-up answers
 - `src/lib/pictures.tsx`: the little drawings for dishes and notes, matched by word
 - `scripts/seed-lines.txt`, `scripts/seed-said.txt`: each card's one-line reason to go, what people love and the catch
+- `scripts/seed-comments.txt`, `scripts/seed-scores.json`: what each source says, one line each in our own words, and the score printed on its page. Shown by the Reviews button
 - `src/lib/picks.ts`: the three suggestions on the first screen, by time of day
 - `src/lib/near.ts`: "Near me". The browser asks permission; the location stays in the page's memory and is never saved or received by us
 - `src/lib/fresh.ts`: open pages re-read `places.json` every 30 minutes and update themselves. Something still has to publish newer data
