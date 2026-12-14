@@ -152,7 +152,7 @@ export function App() {
 
   const insets = mobile
     ? { top: 104, right: 54, left: 10, bottom: snapHeight(snap === 'full' ? 'half' : snap, vh) + (dial ? 132 : 44) }
-    : { top: 126, bottom: 88, left: (result.active || picks.length) && listOpen ? 352 : 24, right: selectedId ? 404 : 24 };
+    : { top: 126, bottom: 88, left: (result.active || picks.length) && listOpen ? 352 : 24, right: selectedId ? 412 : 24 };
 
   const changeVibe = (v: number) => { setVibe(v); setSelectedId(null); };
   const changeGroup = (g: CuisineGroup | null) => { setGroup(g); setSelectedId(null); if (g) setSnap((s) => (s === 'peek' ? 'half' : s)); };
@@ -173,7 +173,7 @@ export function App() {
   const ideas = picks.length > 0 && <Picks picks={picks} now={now} away={Boolean(visit)} mobile={mobile} hoveredId={hoveredId} selectedId={selectedId} action={hide} onHover={setHoveredId} onSelect={open} onOthers={() => setTurn((n) => n + 1)} />;
   const side = rail || ideas;
   const tuned = vibe !== 0 || parsed.facets.some((f) => f.kind === 'mood');
-  const card = selected && <PlaceCard here={here} others={data.places} onOpen={open} onMore={() => setSnap('full')} now={now} live={live} away={Boolean(visit)} place={selected} mobile={mobile} onClose={mobile ? () => setSelectedId(null) : close} />;
+  const card = selected && <PlaceCard here={here} others={data.places} onOpen={open} now={now} live={live} away={Boolean(visit)} place={selected} mobile={mobile} onClose={mobile ? () => setSelectedId(null) : close} />;
   const nearLabel = here ? 'Stop showing what’s near me' : 'Near me: open and not packed';
   const nearIcon = locating ? <LoaderCircle aria-hidden size={16} className="animate-spin" /> : <LocateFixed aria-hidden size={16} />;
   const enter = reducedMotion ? { initial: false as const, animate: {}, exit: { opacity: 0 } } : {
@@ -227,7 +227,7 @@ export function App() {
         </>
       ) : (
         <>
-          <div className="pointer-events-none absolute inset-x-5 top-5 bottom-[104px] z-10 flex flex-col gap-3">
+          <div className="pointer-events-none absolute inset-x-5 top-5 bottom-5 z-10 flex flex-col gap-3">
             <header className="glass pointer-events-auto mx-auto w-full max-w-[1180px] shrink-0 rounded-[22px]">
               <div className="flex items-center gap-4 py-2 pr-3 pl-5 xl:gap-6">
                 <h1 className="shrink-0 font-display text-[21px] leading-none tracking-[-0.01em] xl:text-[24px]">Manhattan Bytes</h1>
@@ -256,7 +256,7 @@ export function App() {
             <div className="flex min-h-0 flex-1 items-start justify-between">
               <AnimatePresence mode="popLayout" initial={false}>
                 {side && listOpen && (
-                  <motion.div key="rail" ref={railBox} {...enter} transition={spring} className="glass scroll-quiet pointer-events-auto max-h-full w-[328px] overflow-y-auto overscroll-contain rounded-[20px]">
+                  <motion.div key="rail" ref={railBox} {...enter} transition={spring} className="glass scroll-quiet pointer-events-auto max-h-[calc(100%-84px)] w-[328px] overflow-y-auto overscroll-contain rounded-[20px]">
                     {tokens('px-5 pt-4')}{side}
                   </motion.div>
                 )}
@@ -266,7 +266,7 @@ export function App() {
                   </motion.button>
                 )}
               </AnimatePresence>
-              <div className="ml-auto flex h-full w-[372px] flex-col">
+              <div className="ml-auto flex h-full w-[380px] flex-col">
                 <AnimatePresence mode="popLayout">
                   {selected && <motion.div key={selected.id} {...enter} transition={spring} className="glass pointer-events-auto flex max-h-full min-h-0 flex-col overflow-hidden rounded-[20px] [&>article]:h-auto [&>article]:min-h-0">{card}</motion.div>}
                 </AnimatePresence>
@@ -274,8 +274,8 @@ export function App() {
             </div>
           </div>
 
-          <div className="absolute right-5 bottom-5 z-10 flex items-center gap-3">
-            <CrowdKey className="glass h-11 rounded-full px-4" />
+          <div className={`absolute bottom-5 z-10 flex items-center gap-3 ${selected ? 'right-[416px]' : 'right-5'}`}>
+            {!selected && <CrowdKey className="glass h-11 rounded-full px-4" />}
             <div className="glass flex h-11 items-center rounded-full px-1">
               <button type="button" className="icon-btn" aria-label="Zoom out" onClick={() => map.current?.zoom(-0.8)}><Minus size={17} /></button>
               <button type="button" className="icon-btn" aria-label="Zoom in" onClick={() => map.current?.zoom(0.8)}><Plus size={17} /></button>

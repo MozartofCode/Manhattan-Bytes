@@ -45,7 +45,7 @@ export function DayCurve({ slots, level, minute, color, peek, onPeek }: { slots:
         </svg>
         {dot && <span className="pointer-events-none absolute size-[11px] -translate-x-1/2 -translate-y-1/2 rounded-full border-[2.5px] bg-ink" style={{ left: `clamp(8px, ${(dot.at / W) * 100}%, calc(100% - 8px))`, top: y(dot.level), borderColor: color, boxShadow: `0 0 14px ${color}` }} />}
       </div>
-      <div className="flex justify-between px-6 pt-1.5 text-[12px] leading-none text-dim"><span>{hour(first)}</span><span>{hour(last + 30)}</span></div>
+      <div className="flex justify-between px-5 pt-1.5 pb-3 text-[12px] leading-none text-dim"><span>Opens {hour(first)}</span><span>Closes {hour(last + 30)}</span></div>
     </div>
   );
 }

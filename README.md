@@ -32,6 +32,8 @@ Both `data/curated.json` and the sample run log in `data/runs` carry `"sample": 
 - `scripts/seed-contacts.json`: each place's website and phone, from `npm run data:contacts`
 - `src/lib/links.ts`: each restaurant's own address, like `/r/raos-east-harlem`. The build writes a real page for each one, with its own title and preview text
 - `src/lib/reports.ts`: one-tap answers ("how busy is it", "would you go back"), saved only in the visitor's browser for now. On the dev server, add `?example` to the address to see made-up answers
+- `src/lib/pictures.tsx`: the little drawings for dishes and notes, matched by word
+- `scripts/seed-lines.txt`, `scripts/seed-said.txt`: each card's one-line reason to go, what people love and the catch
 - `src/lib/picks.ts`: the three suggestions on the first screen, by time of day
 - `src/lib/near.ts`: "Near me". The browser asks permission; the location stays in the page's memory and is never saved or received by us
 - `src/lib/fresh.ts`: open pages re-read `places.json` every 30 minutes and update themselves. Something still has to publish newer data

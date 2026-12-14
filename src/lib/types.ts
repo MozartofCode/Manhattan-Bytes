@@ -12,6 +12,8 @@ export interface Place {
   researched?: boolean;
   /** Why you'd go, in one short phrase. */
   line?: string;
+  /** What people love, and the catch, each in a few words. */
+  love?: string; but?: string;
   /** Both finish the sentence: "Go if …", "Skip if …". */
   goIf?: string; skipIf?: string;
   /** Short facts that can spoil a visit, like "Cash only". */
