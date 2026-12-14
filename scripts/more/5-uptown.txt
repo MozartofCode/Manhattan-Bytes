@@ -1,0 +1,488 @@
+## Hell's Kitchen 10019 10036 10018
+Danji Kitchen|a|3|korean|Korean|
+Totto Ramen 52|a|1|ramen|Ramen|
+Ippudo West|a|2|ramen|Ramen|
+Sullivan Street Bakery|c|1|bakery,italian|No-knead bread and Roman pizza|pizza bianca, bombolini
+Amy's Bread|c|1|bakery|Semolina raisin loaves and layer cakes|semolina, cake
+Poseidon Bakery|c|1|greek,bakery|Handmade phyllo pastries since 1923|baklava, spanakopita
+Schmackary's|c|1|cookies,bakery|Cookies loved by Broadway casts|maple bacon cookie
+Huascar & Co.|c|1|bakery|Cupcakes|cupcakes
+Cupcake Cafe|c|1|bakery|Cakes|
+Kashkaval Garden|m|2|mediterranean,fondue|Cheese fondue and mezze|fondue
+Taboon|m|3|middle eastern,mediterranean|Breads from a wood oven|focaccia
+Gazala's|m|2|druze,middle eastern|Druze home cooking|hummus, pita
+Hummus Kitchen|m|1|israeli|Hummus plates|hummus
+Turkish Cuisine|m|2|turkish|Turkish|
+Dafni Greek Taverna|m|2|greek|Greek plates near the bus terminal|
+Uncle Nick's|m|2|greek|Saganaki and grilled octopus|octopus
+Nizza Ninth|i|2|italian|Italian|
+Becco|i|3|italian|All-you-can-eat pasta before the theater|pasta
+Barbetta|i|4|italian,piedmontese|Piedmontese cooking in a townhouse since 1906|agnolotti, risotto
+Lattanzi|i|3|italian|Roman-Jewish dishes on Restaurant Row|artichokes
+Orso|i|3|italian,pizza|A Broadway crowd's trattoria|pizza
+Don Antonio|i|2|pizza|Fried-then-baked Neapolitan pizza|montanara
+John's of Times Square|i|2|pizza|Coal-fired pizza in a former church|pizza
+Capizzi|i|2|pizza|Thin-crust family pies|pizza
+Corner Slice|i|1|pizza|Square slices with long-fermented dough|pizza
+B Side Pizza|i|2|pizza|Pizza and wine|pizza
+99 Cent Fresh Pizza|i|1|pizza|Cheap slices|pizza
+Marseille|f|2|french,bistro|A theater-district brasserie|steak frites
+Chez Josephine|f|3|french|A showbiz French bistro with piano|
+Chez Napoléon|f|2|french,bistro|A family French bistro|onion soup, boeuf bourguignon
+Le Rivage|f|3|french|Prix-fixe French on Restaurant Row|onion soup
+Tout Va Bien|f|2|french|Old French standby|coq au vin
+La Bonne Soupe|f|2|french|Onion soup and fondue|onion soup, fondue
+Pam Real Thai Food|a|1|thai|Spicy, no-frills Thai|oxtail soup, duck
+Wondee Siam II|a|1|thai|Thai|
+Chalong Southern Thai|a|2|thai|Southern Thai heat|
+LumLum|a|2|thai,seafood|Thai river prawns in a bright room|river prawn
+Noodies|a|1|thai|Thai noodles|
+Real Kung Fu Little Steamed Buns Ramen|a|1|chinese,noodles|Hand-pulled noodles and soup dumplings|soup dumplings
+Kung Fu Ramen|a|1|chinese|Noodles|
+Legend of Taste|a|2|chinese,sichuan|Sichuan|
+Mercato|i|2|italian|Puglian cooking|orecchiette
+44 & X|u|3|american|American in Hell's Kitchen|mac and cheese, buttermilk fried chicken
+Hell's Kitchen Westville|u|2|american|Market plates|
+The Marshal|u|3|american|Farm-sourced cooking from a wood oven|meatloaf
+Print|u|3|american|Farm cooking|
+Arno|i|3|italian|Italian|
+Galaxy Diner|u|1|diner|Diner|
+Westway Diner|u|1|diner|A dependable diner|burger
+Skylight Diner|u|1|diner|A retro diner|pancakes
+Jasper's Taphouse|b|2|bar|Beer and burgers|burger
+Rudy's Bar & Grill|b|1|bar|A dive that gives out hot dogs|beer
+The Pony Bar|b|2|beer bar|American craft beer|beer
+Dutch Fred's|b|2|bar|Cocktails and bar food|burger
+As Is|b|2|beer bar|Craft beer and good snacks|beer
+Beer Culture|b|2|beer bar|Bottle shop and bar|beer
+Ardesia Wine Bar|b|2|wine bar|Wine and small plates|wine, pretzels
+Bar Nine|b|2|bar|Bar|
+Vynl|u|2|american|Pop-themed diner|
+Intermezzo|i|2|italian|Italian|
+Tacuba|l|2|mexican|Mexican cantina|tacos, guacamole
+Tehuitzingo|l|1|mexican,tacos|Tacos at the back of a deli|taco
+Otto's Tacos|l|1|mexican|Tacos|
+El Centro|l|2|mexican|A loud Mexican spot|tacos, margarita
+Gossip Bar|b|2|bar|Irish pub|
+Ariana Afghan Kebab|m|1|afghan|Afghan kebabs|kebab
+Afghan Kebab House|m|1|afghan|Afghan|kebab
+Azuri Cafe|m|1|israeli|Falafel|falafel
+Sake Bar Hagi|a|2|japanese,izakaya|A basement izakaya|yakitori
+Inakaya|a|3|japanese|Japanese|
+Blue Ribbon Sushi Bar & Grill|a|3|japanese,sushi|Late sushi and fried chicken|fried chicken, sushi
+Sushi by Bou|a|3|japanese,sushi|Short timed omakase|omakase
+Sushi Seki Times Square|a|4|japanese|Sushi|
+Masa|a|4|japanese,sushi|A cathedral of sushi|omakase
+Per Se|f|4|french,american|Thomas Keller's tasting menu above Columbus Circle|oysters and pearls
+Bad Roman|i|3|italian|Over-the-top Italian on Columbus Circle|pepperoni cups
+Momofuku Noodle Bar Uptown|a|2|japanese,noodles|Noodles with a park view|pork buns
+Porter House|u|4|steakhouse|Steaks overlooking Central Park|porterhouse
+Bouchon Bakery|c|2|bakery,french|French bakery|
+Landmarc|f|3|french|French|
+Robert|u|3|american|Views from the Museum of Arts and Design|
+A Voce|i|4|italian|Italian|
+The Press Lounge|b|3|rooftop bar|Hudson views from a hotel roof|cocktail
+Print Kitchen|u|3|american|American|
+The Spotted Dog|b|1|bar|Bar|
+Friedmans Hell's Kitchen|u|2|american|Comfort food|
+Yum Yum Bangkok|a|1|thai|Thai|
+Morningstar|u|1|diner|Diner|
+Empanada Mama Ninth|l|1|latin|Empanadas|
+Alfie's|b|2|bar|Bar|
+Ramen Danbo HK|a|1|ramen|Ramen|
+Sushi of Gari 46|a|4|japanese,sushi|Creative sushi|omakase
+## Upper West Side 10023 10024 10025 10069
+Jean-Georges|f|4|french|A flagship of French-Asian fine dining|egg caviar
+Nougatine|f|3|french,american|The relaxed side of Jean-Georges|
+Café Luxembourg|f|3|french,bistro|A neighborhood bistro near Lincoln Center|steak frites, burger
+Cafe Fiorello|i|3|italian,pizza|Pizza and antipasti before the opera|antipasto, pizza
+Lincoln Ristorante|i|4|italian|Italian|
+Bar Boulud|f|3|french|Charcuterie and wine|charcuterie, burger
+Boulud Sud|m|4|mediterranean,french|Mediterranean cooking by Lincoln Center|octopus, lamb
+Épicerie Boulud|c|2|french,bakery|Pastries and sandwiches across from Lincoln Center|croissant
+Tavern on the Green|u|3|american|A storied restaurant in Central Park|
+Gennaro|i|2|italian|Neighborhood Italian, long loved|gnocchi
+Celeste|i|2|italian,pizza|Neapolitan pizza and fried artichokes|pizza, artichokes
+Pizzeria Sirenetta|i|2|pizza,italian|Wood-fired pizza|pizza
+Mermaid Inn UWS|u|3|seafood|Seafood|lobster roll
+Crave Fishbar|u|3|seafood|Sustainable seafood and oyster happy hour|oysters, lobster curry
+Jacob's Pickles|u|2|southern,american|Biscuits, pickles and beer|fried chicken biscuit, pickles
+Maison Pickle|u|3|american|French dips and big cakes|french dip
+Good Enough to Eat|u|2|american,brunch|Homey breakfasts|pancakes, meatloaf
+Cafe Lalo|c|2|cafe,dessert|Cafe|
+Café Luluc|f|2|french|French|
+Old John's Diner|u|2|diner,american|A restored 1951 luncheonette|burger, pie
+City Diner|u|1|diner|A neighborhood diner|burger
+Viand|u|1|diner|Diner|turkey
+Utopia Diner|u|1|diner|Diner|
+Absolute Bagels|u|1|bagels|Bagels|bagel
+Broad Nosh Bagels|u|1|bagels|Big bagels near Columbia|bagel
+Bagel Talk|u|1|bagels|Bagels|bagel
+Murray's Sturgeon Shop|u|2|jewish,smoked fish|Smoked fish sliced by hand since 1946|sturgeon, lox
+Orwashers|c|1|bakery,bread|Jelly doughnuts filled to order|jelly doughnut, baguette
+Silver Moon Bakery|c|1|bakery|Breads and holiday pastries|brioche, challah
+Jacques Torres Chocolate|c|2|chocolate|Hot chocolate and cookies|hot chocolate, cookie
+Emack & Bolio's|c|1|ice cream|Ice cream in coated cones|ice cream
+Mochidoki|c|1|mochi,ice cream|Mochi ice cream|mochi
+Salt & Straw|c|1|ice cream|Ice cream with changing flavors|ice cream
+Anita Gelato|c|1|gelato|Israeli gelato parlor|gelato
+Daily Provisions UWS|u|1|cafe|Crullers|cruller
+Irving Farm UWS|c|1|coffee|Coffee|
+Joe Coffee UWS|c|1|coffee|Coffee|
+Buunni Coffee|c|1|ethiopian,coffee|Ethiopian coffee|coffee
+Plowshares Coffee|c|1|coffee|Coffee roasted with care|coffee
+Hungarian Pastry Shop|c|1|bakery,cafe|Coffee|
+Kefi|m|2|greek|Greek|
+Elea|m|3|greek|Greek seafood and spreads|
+Barbounia|m|3|mediterranean|Mediterranean|
+Bodrum|m|2|turkish,mediterranean|Turkish mezze and pizza|lahmacun
+Nanoosh|m|1|mediterranean|Hummus|hummus
+Bustan|m|3|mediterranean,israeli|Breads from a taboon oven|lafa
+Ayat|m|2|palestinian|Palestinian cooking|mansaf, shawarma
+Safta's Table|m|2|israeli|Israeli|
+The Ribbon|u|3|american|Rotisserie and raw bar from Blue Ribbon|fried chicken, prime rib
+Dinosaur Bar-B-Que|u|2|barbecue|Barbecue|ribs
+Dagon|m|3|israeli,mediterranean|Israeli plates on Broadway|chicken liver, merguez
+Awadh|a|3|indian|Slow-cooked Lucknow cuisine|
+Saravanaa Bhavan UWS|a|1|indian,vegetarian|South Indian vegetarian|dosa
+Alachi Masala|a|2|indian|Indian|
+Swagat|a|2|indian|A small Indian spot|
+Malai Marke UWS|a|2|indian|Indian|
+Thai Market|a|2|thai|Thai street-style dishes|
+Land Thai Kitchen|a|2|thai|Compact Thai kitchen|wok basil
+Han Dynasty UWS|a|2|chinese,sichuan|Sichuan heat uptown|dan dan noodles
+Shun Lee West|a|3|chinese|Dressed-up Chinese by Lincoln Center|peking duck
+RedFarm UWS|a|3|chinese|Inventive dim sum|dumplings, pastrami egg roll
+Jing Fong UWS|a|2|chinese,dim sum|Dim sum uptown|dim sum
+Pinch Chinese|a|2|chinese|Chinese|
+Atlas Kitchen|a|2|chinese,hunan|Hunan and beyond|
+Hunan Slurp|a|2|chinese|Noodles|
+Moon Kee|a|2|chinese,cantonese|Cantonese claypots and roast meats|
+Szechuan Garden|a|2|chinese,sichuan|Sichuan near Columbia|
+Sushi Yasaka|a|3|japanese,sushi|Good-value omakase|omakase
+Gari Columbus|a|4|japanese,sushi|Creative sushi|omakase
+Sushi Kaito|a|4|japanese,sushi|A tiny omakase counter|omakase
+Momoya UWS|a|3|japanese|Sushi|sushi
+Mizu UWS|a|2|japanese|Sushi|
+Jin Ramen|a|1|japanese,ramen|Ramen|ramen
+Ramen Takumi|a|1|ramen|Ramen|ramen
+Flor de Mayo|l|1|peruvian,chinese|Peruvian-Chinese comfort food|rotisserie chicken
+La Caridad 78|l|1|cuban,chinese|Cuban-Chinese|
+Calle Ocho|l|3|latin,cuban|Sangria and nuevo Latino plates|ropa vieja, sangria
+Tacombi UWS|l|1|mexican|Tacos|
+Playa Betty's|l|2|californian,tacos|California beach food|tacos
+Miriam|m|2|israeli,brunch|Israeli brunch|shakshuka
+Sal & Carmine Pizza|i|1|pizza|A salty, thin, old-school slice|pizza
+Motorino UWS|i|2|pizza|Neapolitan pizza|pizza
+Made In New York Pizza|i|1|pizza|Pepperoni cups and square slices|spicy pepperoni
+Mama's Pizza|i|1|pizza|Pizza|
+Patsy's Pizzeria UWS|i|2|pizza|Pizza|
+Cafe Frida|l|2|mexican|Mexican|
+The Dead Poet|b|1|bar|A literary-themed pub|beer
+Prohibition|b|2|bar|Bar with live music|
+George Keeley's|b|2|pub,irish|Irish pub with a good tap list|beer
+The Gin Mill|b|1|bar|Sports bar|beer
+Dublin House|b|1|irish,bar|A neon harp and cheap pints|beer
+Amelie UWS|f|2|french,wine bar|Wine bar|wine
+Vin Sur Vingt UWS|f|2|french,wine bar|French wine bar|cheese
+Nice Matin|f|3|french|Riviera cooking and a big wine list|moules, burger
+French Roast|f|2|french|Bistro|
+Le Monde|f|2|french,bistro|A Loire-style brasserie near Columbia|steak frites
+Osteria Cotta|i|2|italian|Neighborhood Italian|pizza
+Spice|a|1|thai|Thai|
+Zucker's UWS|u|1|bagels|Bagels|
+Tal Bagels|u|1|bagels|Old-school bagels|bagel
+The Milling Room|u|3|american|American under a glass atrium|
+Essential by Christophe|f|4|french|Modern French|
+Tatiana Cafe|u|4|american|American|
+The Consulate|f|3|french,american|A globe-trotting bistro|burger
+The Mermaid|u|3|seafood|Seafood|
+Parm UWS|i|2|italian|Italian-American sandwiches|chicken parm
+Pastrami Queen|u|2|jewish,deli,kosher|Kosher-style pastrami|pastrami
+Fine & Schapiro|u|2|deli|Deli|
+Artie's|u|2|deli|Deli|
+Fred's|u|2|american,burgers|A dog-themed neighborhood hangout|burger
+Harriet's Kitchen|u|1|american|Chicken|
+By the Way Bakery|c|1|bakery,gluten-free|Gluten-free, dairy-free cakes|cake
+Magnolia Bakery UWS|c|1|bakery|Banana pudding and cupcakes|banana pudding
+Levain Amsterdam|c|1|bakery|Cookies|cookie
+Zaro's|c|1|bakery|Bakery|
+Wafels & Dinges Columbus|c|1|dessert|Waffles|
+Barney's|u|1|deli|Deli|
+Book Culture|c|1|cafe|Books|
+## Morningside Heights 10025 10027
+Tom's Restaurant|u|1|diner|The diner from Seinfeld's opening shot|burger, milkshake
+The Hungarian Pastry Shop|c|1|bakery,cafe|Strudel and refills among students|strudel, hamantaschen
+Koronet Pizza|i|1|pizza|Slices as big as your head|jumbo slice
+Community Food & Juice|u|2|american,brunch|Seasonal comfort food|blueberry pancakes
+Pisticci|i|2|italian|Cozy Italian with jazz on Sundays|pasta
+Max Caffe|i|2|italian|Italian|
+Symposium|m|2|greek|A Greek basement from 1969|moussaka
+Amir's Grill|m|1|middle eastern|Falafel|falafel
+Massawa|m|2|eritrean,ethiopian|Eritrean and Ethiopian stews on injera|injera
+Junzi Kitchen|a|1|chinese|Chinese bowls|
+Dig Columbia|u|1|american|Vegetables|
+Arts & Crafts Beer Parlor|b|2|beer bar|Craft beer|beer
+Mel's Burger|u|2|burgers|Burgers and shakes|burger
+1020 Bar|b|1|bar|A student dive|beer
+The Heights Bar & Grill|b|2|bar|A student rooftop|
+Subsconscious|u|1|deli|Deli|
+V&T Pizzeria|i|2|pizza,italian|Cheesy old-school pies|pizza
+Kuro Kuma|c|1|coffee|Tiny espresso bar|espresso
+Panino Mucho Giusto|i|1|italian|Panini|panini
+Friedman's Morningside|u|2|american|Comfort|
+Bettolona|i|2|italian,pizza|Wood-fired pizza and pasta|pizza
+Toast Uptown|u|2|american|American|burger
+Oren's|c|1|coffee|Coffee|
+Dear Mama Coffee|c|1|coffee|Neighborhood coffee|espresso
+## Upper East Side 10021 10028 10065 10075 10128 10022 10029
+Cafe Sabarsky|c|3|austrian,cafe,cakes|Viennese cakes in a museum mansion|sachertorte, apfelstrudel
+Café Boulud|f|4|french|Daniel Boulud's French cooking uptown|
+The Mark Restaurant|f|4|french,american|A glossy hotel dining room|burger, pizza
+Cafe Carlyle|b|4|cabaret,french|Cabaret|
+Sant Ambroeus Madison|i|3|italian,cafe|Milanese pastries and lunch|princess cake, cappuccino
+Sette Mezzo|i|4|italian|A clubby Italian|
+Elio's|i|4|italian|An Upper East Side institution|veal, chicken
+Campagnola|i|4|italian|Old-school Italian with a piano|
+Uva|i|2|italian,wine bar|Romantic, reasonable Italian|ricotta, gnocchi
+Caravaggio|i|4|italian|Formal Italian|
+Felice|i|2|italian,wine bar|Tuscan wine bar|pappa al pomodoro
+Sistina|i|4|italian|Elegant Italian in a townhouse|
+Nica Trattoria|i|2|italian,sicilian|Small Sicilian trattoria|
+Fig & Olive|m|3|mediterranean|Mediterranean|
+Up Thai|a|2|thai|Lush Thai room with bold flavors|pad thai
+Thep|a|2|thai|Modern Thai|
+Sala Thai|a|2|thai|Thai|
+Wa Jeal|a|2|chinese,sichuan|Sichuan on Second Avenue|
+Szechuan Chalet UES|a|2|chinese,sichuan|Sichuan cooking|
+The Great Dumplings|a|1|chinese|Dumplings|
+Shun Lee Palace|a|4|chinese|A formal Chinese dining room|
+Tanoshi Sushi|a|3|japanese,sushi|A modest omakase counter|omakase
+Sushi Ishikawa|a|4|japanese,sushi|Luxurious omakase|omakase
+Sushi of Gari|a|4|japanese,sushi|Sushi topped with inventive sauces|omakase
+Sushi Seki|a|4|japanese,sushi|Late-night omakase|omakase
+Kappo Masa Madison|a|4|japanese|Masa's à la carte restaurant|
+Sasabune|a|4|japanese,sushi|Trust-the-chef sushi|omakase
+Mission Ceviche|l|3|peruvian|Peruvian seafood|ceviche, lomo saltado
+Chapati House|a|1|indian|Indian|
+Moti Mahal Delux|a|2|indian|Butter chicken from a Delhi name|butter chicken
+Drunken Munkey|a|2|indian,cocktails|Anglo-Indian cooking and gin|
+Heidelberg|u|2|german|German sausages since 1936|schnitzel, sausage
+Schaller & Weber|u|1|german,deli|A German butcher with a sausage bar|bratwurst
+Schaller's Stube|u|1|german,sausages|Sausages by the window|bratwurst
+Bohemian Spirit|u|2|czech|Czech food in a landmark hall|schnitzel
+Donohue's Steak House|u|3|steakhouse|A vintage tavern with black-and-white floors|chopped steak, chicken pot pie
+Pastrami Queen UES|u|2|jewish,deli,kosher|Kosher pastrami|pastrami
+PJ Bernstein|u|2|jewish,deli|Neighborhood deli|matzo ball soup
+Sable's Smoked Fish|u|2|jewish,smoked fish|Lobster salad and smoked salmon|lobster salad, smoked salmon
+EJ's Luncheonette|u|2|diner,brunch|A retro luncheonette|pancakes, burger
+Viand Coffee Shop|u|1|diner|Fresh-roasted turkey sandwiches|turkey
+Nectar|u|1|diner|A museum-mile coffee shop|burger
+3 Guys|u|2|diner|A polished diner|
+Sarabeth's East|u|2|brunch|Brunch|pancakes
+Alice's Tea Cup|c|2|tea,brunch|Whimsical afternoon tea|scones
+Lady Mendl's|c|3|tea|Tea|
+Ladurée Madison|c|3|french,macarons|Macarons|macarons
+Two Little Red Hens|c|1|bakery|Bakery|
+William Greenberg Desserts|c|1|bakery,jewish|Black-and-white cookies|black and white cookie, schnecken
+Orwashers UES|c|1|bakery,bread|A bakery founded in 1916|rye, jelly doughnut
+Glaser's|c|1|bakery|Bakery|
+Dominique Ansel UES|c|2|bakery|Bakery|
+Bien Cuit|c|1|bakery,french|Dark-crusted bread|croissant
+Ralph's Coffee|c|2|coffee|Coffee in a Ralph Lauren store|coffee
+Via Quadronno|i|2|italian,cafe|Milanese paninis and espresso|panini, cappuccino
+Eli's Essentials|u|2|cafe,deli|A neighborhood grab-and-go|
+E.A.T.|u|3|american,deli|Eli Zabar's pricey, beloved deli|egg salad, bread
+Butterfield Market|u|2|deli,ice cream|Gourmet grocer with frozen yogurt|frozen yogurt
+Serendipity 3|c|3|dessert,american|Frozen hot chocolate under Tiffany lamps|frrrozen hot chocolate
+Sprinkles|c|1|cupcakes|Cupcakes|cupcake
+Dylan's Candy Bar|c|2|candy|Candy|
+Papaya King|u|1|hot dogs|Hot dogs|hot dog
+Gray's Papaya UES|u|1|hot dogs|Hot dogs|
+Burger Heaven|u|1|burgers|Burgers|
+Jackson Hole|u|2|burgers|Oversized steamed burgers|burger
+Melt Shop|u|1|sandwiches|Grilled cheese|
+Petaluma|i|3|italian|Italian|
+The Meatball Shop UES|i|2|italian|Meatballs|meatballs
+San Matteo|i|2|pizza,italian|Salerno-style pizza and panuozzo|panuozzo, pizza
+Farinella|i|1|italian,pizza|Long Roman-style pizza|pizza
+Pizzeria San Marco|i|2|pizza|Pizza|
+Pizza Park|i|1|pizza|Neighborhood slices|pizza
+Little Frog|f|3|french,bistro|A French bistro|steak frites
+Le Bilboquet|f|4|french,bistro|A see-and-be-seen bistro|cajun chicken
+Match 65|f|3|french|Brasserie classics|
+Orsay|f|4|french,brasserie|An art nouveau brasserie|steak tartare
+La Goulue|f|4|french,bistro|A revived French bistro|cheese soufflé
+Pascalou|f|3|french|French|
+Jacques Brasserie|f|2|french,belgian|Moules frites uptown|moules
+Amali|m|3|mediterranean,greek|Sustainable Mediterranean|
+Elio's Ristorante|i|4|italian|Italian|
+Beyoglu|m|2|turkish,mediterranean|Turkish mezze|mezze, doner
+Agora Turkish|m|2|turkish|Turkish|
+A La Turka|m|2|turkish|Turkish|lamb
+Persepolis UES|m|2|persian|Persian kebabs and sour cherry rice|kebab, sour cherry rice
+Maz Mezcal|l|2|mexican|Long-running Mexican|
+Cascabel Taqueria|l|2|mexican|Tacos|taco
+Cantina 1838|l|2|mexican|Mexican|
+El Aguila|l|1|mexican|Tacos|taco
+Flex Mussels|u|2|seafood|Mussels in many sauces|mussels, donuts
+Penrose|b|2|bar,gastropub|A lively gastropub|burger
+The Jeffrey|b|2|beer bar|Craft beer and coffee|beer
+The Gilroy|b|2|cocktails|Negronis and late snacks|cocktail
+Pony Bar UES|b|2|beer bar|Craft beer|beer
+Dorrian's Red Hand|b|2|bar|A preppy Second Avenue bar|burger
+Ethyl's|b|2|bar|1970s-style bar and burgers|burger
+Caledonia|b|2|whisky,bar|Scottish bar|whisky
+Auction House|b|2|bar|Velvet sofas|
+Seamstress|b|3|cocktails|Cocktails|
+Bar Italia|i|3|italian|Italian|
+JoJo|f|4|french,american|Jean-Georges in a townhouse|
+Vaucluse|f|4|french|French|
+Majorelle|f|4|french|Formal French with flowers|
+Chez Fifi|f|4|french|Intimate French in a townhouse|steak frites
+The East Pole|u|3|american,british|Seasonal cooking|burger
+Quatorze|f|3|french|French|
+Hutch & Waldo|c|1|australian,coffee|Australian cafe|avocado toast
+Bluestone Lane UES|c|1|coffee,australian|Coffee beside a church|flat white
+Birch Coffee|c|1|coffee|Coffee|
+Oslo Coffee|c|1|coffee|Coffee|
+Matto Espresso|c|1|coffee|Cheap espresso|
+Tal Bagels UES|u|1|bagels|Bagels|bagel
+H&H Bagels|u|1|bagels|A famous name in New York bagels|bagel
+Bagels & Co.|u|1|bagels|Kosher bagels|bagel
+Pick a Bagel UES|u|1|bagels|Bagels|bagel
+Blake Lane|u|2|american,cafe|Healthy-ish all-day cafe|
+Ottomanelli|u|2|italian,burgers|Burgers|
+Kaia Wine Bar|b|2|wine bar,south african|South African wine and bites|wine
+Mariposa|l|2|mexican|Mexican|
+## East Harlem 10029 10035 10128
+Cascalote Latin Bistro|l|2|mexican,latin|Latin bistro|
+Cuchifritos|l|1|puerto rican|Fried Puerto Rican snacks|alcapurria, mofongo
+La Fonda|l|2|puerto rican|Puerto Rican home cooking|mofongo
+Ricardo Steak House|u|3|steakhouse|Steaks|steak
+Contento|l|3|peruvian|Accessible fine dining|
+Taco Mix|l|1|mexican,tacos|Tacos al pastor from the spit|al pastor
+El Paso|l|2|mexican|Tacos and Mexican plates|tacos
+Santiago's Beer Garden|b|2|beer garden|Beer|
+Hot Bread Almanac|c|1|bakery|Bakery|
+The Duck|b|1|bar|Bar|
+East Harlem Bottling Co.|b|2|beer bar|Craft beer and food|beer, burger
+Sottocasa|i|2|pizza|Neapolitan pizza|pizza
+Mojitos|l|2|latin|Latin|
+Camaradas El Barrio|l|2|puerto rican,bar|Puerto Rican pub|
+Amor Cubano|l|2|cuban|Cuban with live music|ropa vieja
+Evelyn's Kitchen|c|1|bakery,southern|Southern bakery|
+Pabade Bakery|c|1|bakery|Bakery|
+Lloyd's Carrot Cake|c|1|bakery,cakes|Carrot cake, above all|carrot cake
+Prime One 16|u|3|steakhouse|Steak|steak
+Hor Poh|a|1|malaysian|Asian|
+Chaiwali|a|2|indian|Indian in a brownstone|
+Kahlua's Cafe|l|1|mexican|Mexican|
+## Harlem 10026 10027 10030 10037 10039 10031
+Red Rooster|u|3|southern,american|Comfort food with music, from Marcus Samuelsson|fried yardbird, cornbread
+Settepani|i|2|italian|Italian on a Harlem corner|
+Lolo's Seafood Shack|u|1|seafood,caribbean|Caribbean-style seafood boils|crab legs, steampots
+Clay|u|3|american|Seasonal cooking and wine|
+Renaissance Harlem|u|3|american|American|
+BLVD Bistro|u|2|southern,brunch|Southern brunch|shrimp and grits, biscuits
+Amy Ruth's|u|2|southern,soul food|Chicken and waffles|chicken and waffles
+Jacob Restaurant|u|1|soul food,caribbean|Soul food by the pound|
+Manna's|u|1|soul food|Soul food buffet|
+Londel's|u|2|southern|Supper club soul food|
+Harlem Shake|u|1|burgers|A retro burger joint|burger, milkshake
+Harlem Public|b|2|bar,burgers|Burgers and local beer|burger
+Harlem Tavern|b|2|beer garden,american|A big beer garden|burger
+Bier International|b|2|beer garden,german|Harlem's German-style beer garden|bratwurst, beer
+67 Orange Street|b|3|cocktails|A dim cocktail den|cocktail
+Shrine|b|1|bar,music|World music every night|
+Silvana|m|1|middle eastern,cafe|Israeli cafe with music below|falafel
+Minton's Playhouse|u|3|southern,jazz|Jazz|
+Vinateria|i|3|italian,spanish|Italian-Spanish plates and wine|black spaghetti, octopus
+Lido|i|2|italian|Northern Italian uptown|
+Babbalucci|i|2|italian,pizza|Wood-fired pizza|pizza
+Barawine|f|3|french,wine bar|Wine and French-American plates|
+Chez Lucienne|f|2|french|French|
+Maison Harlem|f|2|french,bistro|An easygoing French bistro|steak frites
+Safari|m|2|somali|Somali cooking|
+Africa Kine|m|1|senegalese|Senegalese lamb and fish|thiebou djeun, lamb
+Pikine|m|1|senegalese|Senegalese plates|
+Teranga|m|1|west african|West African bowls|jollof
+Tsion Cafe|m|2|ethiopian,israeli|Ethiopian-Israeli cafe|shakshuka
+Abyssinia|m|2|ethiopian|Ethiopian stews on injera|injera
+Zoma|m|2|ethiopian|Ethiopian|doro wat, injera
+Accra|m|1|west african|West African|
+Make My Cake|c|1|bakery,cakes,southern|Red velvet and sweet potato pies|red velvet, sweet potato
+Levain Harlem|c|1|bakery,cookies|Giant gooey cookies|cookie
+Sugar Hill Creamery|c|1|ice cream|Family ice cream in seasonal flavors|ice cream
+Lee Lee's Baked Goods|c|1|bakery|Rugelach by a brother|rugelach
+Patisserie des Ambassades|c|2|french,senegalese,bakery|French-Senegalese pastries|croissant
+Bo's Bagels|u|1|bagels|Harlem-made bagels|bagel
+Double Dutch Espresso|c|1|coffee|Neighborhood coffee|espresso
+Harlem Hops|b|2|beer bar|Craft beer bar|beer, brats
+Streetbird|u|2|chicken|Chicken|
+Mountain Bird|f|3|french|French|
+Ponty Bistro Harlem|f|2|french,senegalese|French-Senegalese bistro|
+Sushi Inoue|a|4|japanese,sushi|Harlem sushi counter|omakase
+Jin Ramen Harlem|a|1|japanese,ramen|Ramen beneath the train tracks|ramen, buns
+Ganbei|a|2|japanese|Japanese|
+ROKC|a|2|japanese,cocktails,ramen|Ramen, oysters and theatrical cocktails|ramen, oysters
+Fumo|i|2|italian,pizza|Italian on Amsterdam|pizza
+The Grange|b|2|american,bar|Farm-to-table bar food|burger
+Sugar Hill Cafe|u|1|cafe|Cafe|
+The Handpulled Noodle|a|1|chinese,noodles|Northwestern Chinese noodles|hand-pulled noodles
+Tsushima|a|2|japanese|Sushi|
+Pastitalia|i|2|italian|Italian|
+Harlem Pizza Co|i|1|pizza|Pizza|pizza
+Row House|u|2|american|Corner American with brunch|
+Melba's Upstairs|u|2|southern|Southern|
+Corner Social|u|2|american,bar|Sports and comfort food|burger
+Field Trip|u|1|rice,american|Rice bowls by JJ Johnson|rice
+The Edge Harlem|u|2|caribbean,british|British-Jamaican cafe|codfish fritters
+Archer & Goat|a|2|south asian,latin|South Asian and Latin cooking|
+Il Caffe Latte|c|1|coffee,latin|Homely cafe|
+Dinosaur Bar-B-Que Harlem|u|2|barbecue|Big barbecue joint under the viaduct|ribs, brisket
+Covo|i|2|italian,pizza|Pizza in a brick warehouse|pizza
+Solomon & Kuff|b|2|caribbean|Rum hall|
+Oso|l|2|mexican|Mexican street food and mezcal|tacos
+Pisticci Harlem|i|2|italian|Italian|
+Hamilton's Bakery|c|1|bakery|Bakery|
+Chopped Parsley|u|1|cafe|Cafe|
+Tropical Grill|l|1|dominican|Dominican|
+El Porton|l|2|mexican|Mexican|
+Uptown Garrison|u|2|american|Bar|
+## Washington Heights 10032 10033 10040 10034
+Elsa La Reina del Chicharrón|l|1|dominican|Crackling fried pork|chicharron
+La Casa del Mofongo|l|2|dominican|Mofongo at all hours|mofongo
+Coogan's|b|2|pub|Pub|
+Le Chéile|b|2|irish,pub|Three floors of Irish pub food|fish and chips, burger
+Buunni|c|1|ethiopian,coffee|Ethiopian coffee|coffee
+Saggio|i|2|italian|Cozy Italian by the park|
+Fresco's Pizza|i|1|pizza|Pizza|pizza
+Kismat|a|2|indian|Neighborhood Indian|
+Gideon's Bakery|c|1|bakery,kosher|Kosher bakery|challah
+Bodega Pizza|i|2|pizza,latin|Dominican-leaning pizza|pizza
+Manolo Tapas|m|2|spanish|Spanish tapas|paella, tapas
+Marcha Cocina|l|2|spanish,latin|Coca flatbreads and tapas|
+El Malecon|l|1|dominican|Roast chicken|
+Antika|i|2|pizza,italian|Wood-fired pizza|pizza
+Dyckman Express|l|1|dominican|Dominican|
+Mamajuana Cafe|l|2|dominican,latin|Upscale Dominican and nightlife|mofongo
+Guadalupe Bar & Grill|l|2|mexican|Mexican|tacos
+Inwood Bar and Grill|b|2|bar|Bar and grill|burger
+The Hudson|u|2|american|Riverside dining|
+Indian Road Cafe|u|2|american,cafe|Cafe at the edge of Inwood Hill Park|burger
+Patacon Pisao|l|1|venezuelan|Sandwiches on fried plantains|patacon, arepa
+Cachapas y Mas|l|1|venezuelan|Corn pancakes folded over cheese|cachapa
+Empanadas Monumental|l|1|dominican|Late-night empanadas|empanada
+Carrot Top Pastries|c|1|bakery,southern|Carrot cake and breakfast|carrot cake
+G's Coffee Shop|u|1|diner|An old luncheonette counter|
+Darling Coffee|c|1|coffee|Coffee|
+Grandpa's Brick Oven Pizza|i|2|pizza|Brick-oven pizza|pizza
+Locksmith Wine Bar|b|2|wine bar|Wine|wine
+Uptown Garrison Bar|u|2|american|Comfort food and cocktails|burger
+Hilltop Park Alehouse|b|2|bar|Pub|burger
+La Cabaña Salvadoreña|l|1|salvadoran|Pupusas and tamales|pupusa
+Refried Beans|l|2|mexican|Mexican|
+Word Up|c|1|books|Books|
+Margot|l|2|dominican|Dominican|
+Margot Restaurant|l|1|dominican|Dominican stews|

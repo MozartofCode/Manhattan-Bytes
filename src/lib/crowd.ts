@@ -40,9 +40,9 @@ function simulate(p: Place, { day, minute }: Moment) {
   return Math.min(1, Math.max(0.07, v * week * (0.62 + 0.5 * hash(`${p.name}!`))));
 }
 
-/** How busy a place is at a moment, or null when it's closed. */
+/** How busy a place is at a moment, or null when it's closed or we don't know its hours. */
 export function crowdAt(p: Place, now: Moment): Crowd | null {
-  if (openStatus(p.openingHours, now)?.open === false) return null;
+  if (openStatus(p.openingHours, now)?.open !== true) return null;
   const level = simulate(p, now);
   const { name, color } = nameOf(level);
   return { level, name, color };

@@ -8,7 +8,7 @@ import type { Place } from './types.ts';
  * would be smaller than a pixel, so it is enlarged around its pin; zooming in brings
  * it back to its true footprint. Heights stay a little generous so the level is readable.
  */
-export interface Tower { fill: number; lit: number; lift: number; color: [number, number, number] }
+export interface Tower { /** How big it looks from far away: 1 is full size. */ size: number; fill: number; lit: number; lift: number; color: [number, number, number] }
 type Shape = { c: number[]; h: number; ring: number[][] };
 const SHAPES = shapes as unknown as Record<string, Shape>;
 
@@ -22,9 +22,9 @@ const least = (zoom: number) => {
   return { width: 7 + 15 * t, height: 34 + 30 * t };
 };
 /** How far a tower's top sits above its base on screen. */
-export const screenHeight = (map: GLMap, id: string) => {
+export const screenHeight = (map: GLMap, id: string, size = 1) => {
   const z = map.getZoom();
-  return Math.max(least(z).height, Math.min(45, Math.max(12, SHAPES[id]?.h ?? 14)) / metresPerPixel(z)) * Math.sin((map.getPitch() * Math.PI) / 180);
+  return Math.max(least(z).height * size, Math.min(45, Math.max(12, SHAPES[id]?.h ?? 14)) / metresPerPixel(z)) * Math.sin((map.getPitch() * Math.PI) / 180);
 };
 
 const VERTEX = `#version 300 es
@@ -35,8 +35,8 @@ out vec3 v_color; out float v_up; out float v_light; out float v_cap; flat out v
 void main() {
   vec4 s = texelFetch(u_state, ivec2(int(a_id), 0), 0);
   v_color = texelFetch(u_state, ivec2(int(a_id), 1), 0).rgb;
-  float grow = max(1.0, u_least.x * u_mpp / a_size.x);
-  float tall = max(a_size.y, u_least.y * u_mpp) * (1.0 + 0.22 * s.z);
+  float grow = max(1.0, u_least.x * s.w * u_mpp / a_size.x);
+  float tall = max(a_size.y, u_least.y * s.w * u_mpp) * (1.0 + 0.22 * s.z);
   vec2 at = a_off * grow * (u_solid ? 0.94 : 1.0) * (1.0 + 0.3 * s.z * step(1.001, grow)) + a_center / grow;
   v_up = a_face.w; v_cap = a_face.z; v_state = s.xyz;
   v_light = 0.78 + 0.22 * dot(normalize(a_face.xy + vec2(1e-5)), vec2(-0.6, -0.8)) * (1.0 - a_face.z);
@@ -109,7 +109,7 @@ export function towerLayer(places: Place[], read: (id: string) => Tower | undefi
       const zoom = map.getZoom(); const n = places.length; const size = least(zoom);
       places.forEach((p, i) => {
         const t = read(p.id); if (!t) return;
-        state.set([t.fill, t.lit, t.lift, 0], i * 4); state.set(t.color, (n + i) * 4);
+        state.set([t.fill, t.lit, t.lift, t.size], i * 4); state.set(t.color, (n + i) * 4);
       });
       gl.useProgram(program); gl.bindVertexArray(vao);
       gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, texture);

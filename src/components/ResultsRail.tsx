@@ -19,7 +19,7 @@ interface Props {
   onHover(id: string | null): void; onSelect(id: string): void; onMore(): void;
 }
 
-export const countText = (n: number) => (n === 1 ? '1 place' : `${n} places`);
+export const countText = (n: number) => (n === 1 ? '1 place' : `${n.toLocaleString('en-US')} places`);
 
 export function ResultsRail({ now, here, action, result, shown, hoveredId, selectedId, onHover, onSelect, onMore }: Props) {
   const { matches, note } = result;
@@ -51,7 +51,7 @@ export function ResultsRail({ now, here, action, result, shown, hoveredId, selec
                   <span className="block truncate font-display text-[16.5px] leading-snug">{p.name}</span>
                   <span className="block truncate text-[13.5px] text-dim">{here ? `${distanceText(p, here)}, ${cuisineLabel(p).toLowerCase()}` : `${cuisineLabel(p)} in ${p.neighborhood}`}</span>
                 </span>
-                <span className="shrink-0 text-right text-[13px] leading-snug text-dim"><span className="block font-medium first-letter:uppercase" style={{ color: crowd?.color }}>{crowd?.name ?? 'Closed'}</span><Price level={p.priceLevel} /></span>
+                <span className="shrink-0 text-right text-[13px] leading-snug text-dim"><span className="block font-medium first-letter:uppercase" style={{ color: crowd?.color }}>{crowd?.name ?? (p.openingHours ? 'Closed' : 'No hours')}</span><Price level={p.priceLevel} /></span>
               </button>
             </motion.li>
           );

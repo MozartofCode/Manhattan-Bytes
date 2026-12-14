@@ -2,7 +2,7 @@
 
 Type what you're craving and the map lights up with where to eat in Manhattan.
 
-This is the UI-first preview: 100 real restaurants, a custom night map and instant in-browser search. No keys, accounts or server.
+This is the UI-first preview: 1,000 real places to eat and drink, a custom night map and instant in-browser search. No keys, accounts or server.
 
 ```bash
 npm install
@@ -14,9 +14,12 @@ npm run dev
 | Real | Placeholder |
 |---|---|
 | Restaurant names, addresses and map positions | How busy each place is (simulated) |
-| Opening hours for all 100 (OpenStreetMap, plus 39 read from public listings) | Ranking scores and confidence |
+| Opening hours for 729 of them, each with the page it came from. The rest say "No hours yet" | Ranking scores, confidence and the new places' price levels |
 | 7,426 background dots from OpenStreetMap | The run log in `data/runs` |
-| All 100 summaries, what to order, and the 4 to 7 pages each was written from | |
+| 100 full cards: summary, what to order, and the 4 to 7 pages each was written from | |
+| 900 shorter cards, made only of open records and the places' own sites. No reviews or ratings | |
+
+**How the 1,000 were chosen.** They are our own pick of well-regarded places, not a ranking from anyone's ratings. A place got in only if New York City's current restaurant records, the open map or its own site confirm it exists at that address.
 
 Both `data/curated.json` and the sample run log in `data/runs` carry `"sample": true`. Remove the flag and the preview notices disappear.
 
@@ -41,7 +44,9 @@ Both `data/curated.json` and the sample run log in `data/runs` carry `"sample": 
 - `src/lib/towers.ts`: the 3D buildings that fill with light
 - `scripts/fetch-buildings.mjs`: real building outlines and heights (NYC Open Data), saved to `data/buildings.json`
 - `src/styles/tokens.css`: colors, type and surfaces
-- `scripts/seed-places.txt`: the 100 picks, one per line. Edit, then run `npm run data:seed`
+- `scripts/more/`: the 900 shorter cards. `*.txt` holds our picks, `match.py` and `trim.py` match them to the city's records and the open map, `sites.mjs` reads their own sites, and `build.mjs` writes `places.json`. A dish, a phrase or opening hours we can't back up are left out
+- `scripts/agent/`: checks the cards against the restaurants' own sites, with proof for every change
+- `scripts/seed-places.txt`: the first 100 picks, one per line. Edit, then run `npm run data:seed`
 - `scripts/seed-summaries.json`: the 100 summaries with the pages they came from
 - `scripts/seed-hours.txt`: hours that OpenStreetMap lacks or has wrong, with the page each came from
 

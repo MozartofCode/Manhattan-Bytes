@@ -7,7 +7,7 @@ const REQUIRED = ['id', 'name', 'lat', 'lng', 'neighborhood', 'address', 'group'
 const ids = new Set();
 for (const p of data.places) {
   const bad = (m) => errors.push(`${p.id ?? p.name ?? '?'}: ${m}`);
-  for (const k of REQUIRED) if (p[k] === undefined || p[k] === null || p[k] === '') bad(`missing ${k}`);
+  for (const k of REQUIRED) if (p[k] === undefined || p[k] === null || (p[k] === '' && !(k === 'verdict' && !p.researched))) bad(`missing ${k}`);
   if (ids.has(p.id)) bad('duplicate id'); ids.add(p.id);
   if (!(p.lat >= 40.68 && p.lat <= 40.88 && p.lng >= -74.03 && p.lng <= -73.9)) bad('outside Manhattan');
   for (const k of ['score', 'confidence']) if (!(p[k] >= 0 && p[k] <= 1)) bad(`${k} outside 0–1`);
@@ -31,6 +31,12 @@ for (const p of data.places) {
       if (n.stars !== undefined && !(n.stars >= 1 && n.stars <= 5 && n.when)) bad('a diner\'s note needs 1–5 stars and a month');
     }
     if (new Set(p.sources?.map((s) => s.url)).size !== p.sources?.length) bad('duplicate source');
+  }
+  if (!p.researched) { // a shorter card may leave things out, but never claim more than it can show
+    if (p.ratings || p.love || p.but || p.goodToKnow || p.sources.some((s) => s.notes)) bad('only a researched card has reviews, ratings or tips');
+    if (p.openingHours && !p.hoursSource) bad('hours need a source');
+    if (p.line && (p.line.length > 62 || /[.]$/.test(p.line))) bad('line must be one short phrase without a full stop');
+    if (p.orderThis.length && !p.website) bad('dishes come from the place\'s own site');
   }
   if (p.website && !/^https?:\/\//.test(p.website)) bad('website must be a link');
   if (p.phone && !/^\+1\d{10}$/.test(p.phone)) bad('phone must look like +12125551234');

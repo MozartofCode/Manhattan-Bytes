@@ -17,6 +17,8 @@ setWorkerUrl(workerUrl);
 const PITCH = 42;
 const HOME_PITCH = 42; // enough to see the buildings stand up
 const LABELLED = 8;
+/** From far away most places are a small light, so the island stays readable. Up close they are all full size. */
+const SMALL = 0.4;
 
 export interface Insets { top: number; right: number; bottom: number; left: number }
 export interface MapHandle { home(): void; zoom(by: number): void }
@@ -42,13 +44,13 @@ interface Props {
   onHover(id: string | null): void;
 }
 
-interface Light { match: boolean; fill: number; full: number; color: [number, number, number]; tint: [number, number, number]; lit: number; target: number; wait: number; pulse: number; lift: number; phase: number }
+interface Light { match: boolean; fill: number; full: number; color: [number, number, number]; tint: [number, number, number]; lit: number; target: number; wait: number; pulse: number; lift: number; phase: number; main: boolean; grown: number; size: number; told: number }
 type Expr = ExpressionSpecification;
 const state = (key: string, fallback = 0): Expr => ['coalesce', ['feature-state', key], fallback] as unknown as Expr;
 /** Pin radius: grows with zoom and score; `k` scales a layer relative to the core. */
 const radius = (k: number, extra?: Expr): Expr => {
   const size = (base: number) => {
-    const r = ['*', base * k, ['get', 'size'], ['+', 1, ['*', 0.3, state('lift')]]];
+    const r = ['*', base * k, state('size', 1), ['+', 1, ['*', 0.3, state('lift')]]];
     return extra ? ['*', r, extra] : r;
   };
   return ['interpolate', ['linear'], ['zoom'], 10, size(3.1), 12, size(4.4), 15, size(8.5), 17, size(11)] as unknown as Expr;
@@ -147,7 +149,7 @@ export const MapView = forwardRef<MapHandle, Props>(function MapView(props, ref)
     map.on('moveend', () => { if (!map.isMoving()) flying.current = false; });
     const { places } = live.current;
 
-    for (const p of places) lights.current.set(p.id, { match: true, fill: 0, full: 0, color: rgb(CLOSED_COLOR), tint: rgb(CLOSED_COLOR), lit: 0, target: 1, wait: 0, pulse: 0, lift: 0, phase: (p.lat * 9000 + p.lng * 5000) % 6.28 });
+    for (const p of places) lights.current.set(p.id, { match: true, fill: 0, full: 0, color: rgb(CLOSED_COLOR), tint: rgb(CLOSED_COLOR), lit: 0, target: 1, wait: 0, pulse: 0, lift: 0, phase: (p.lat * 9000 + p.lng * 5000) % 6.28, main: Boolean(p.researched), grown: 0, size: 1, told: NaN });
 
     map.once('style.load', () => {
       map.addSource('baseline', { type: 'geojson', data: { type: 'FeatureCollection', features: [] } });
@@ -157,7 +159,7 @@ export const MapView = forwardRef<MapHandle, Props>(function MapView(props, ref)
           type: 'FeatureCollection',
           features: places.map((p) => ({
             type: 'Feature', geometry: { type: 'Point', coordinates: [p.lng, p.lat] },
-            properties: { id: p.id, name: p.name, score: p.score, size: 1 },
+            properties: { id: p.id, name: p.name, score: p.score },
           })),
         },
       });
@@ -195,7 +197,7 @@ export const MapView = forwardRef<MapHandle, Props>(function MapView(props, ref)
         if (lights.current.get(p.id)?.match === false) continue;
         if (p.id === named) return p.id;
         const s = map.project([p.lng, p.lat]);
-        const up = Math.max(0, Math.min(screenHeight(map, p.id), s.y - e.point.y));
+        const up = Math.max(0, Math.min(screenHeight(map, p.id, lights.current.get(p.id)?.size), s.y - e.point.y));
         const d = Math.hypot(s.x - e.point.x, s.y - up - e.point.y);
         if (d <= reach && (!best || d - s.y * 0.02 < best.d)) best = { id: p.id, d: d - s.y * 0.02 };
       }
@@ -210,7 +212,7 @@ export const MapView = forwardRef<MapHandle, Props>(function MapView(props, ref)
       if (id !== live.current.hoveredId) live.current.onHover(id);
       const dot = !id && map.getLayer('baseline') ? map.queryRenderedFeatures([[e.point.x - 4, e.point.y - 4], [e.point.x + 4, e.point.y + 4]], { layers: ['baseline'] })[0] : null;
       const pin = id ? live.current.places.find((p) => p.id === id)! : null;
-      const text = pin ? `${pin.name}, ${crowdAt(pin, live.current.now)?.name ?? openStatus(pin.openingHours, live.current.now)!.text.toLowerCase()}` : (dot?.properties.name as string | undefined);
+      const text = pin ? `${pin.name}, ${crowdAt(pin, live.current.now)?.name ?? openStatus(pin.openingHours, live.current.now)?.text.toLowerCase() ?? 'no hours yet'}` : (dot?.properties.name as string | undefined);
       setTip(text ? { x: e.point.x, y: e.point.y, text } : null);
     });
     map.on('mouseout', () => { setTip(null); if (live.current.hoveredId) live.current.onHover(null); });
@@ -226,6 +228,7 @@ export const MapView = forwardRef<MapHandle, Props>(function MapView(props, ref)
       if (!map.getSource('places') || document.hidden) return;
       if (!began) began = now;
       const dt = Math.min(64, now - last || 16); last = now;
+      const near = Math.min(1, Math.max(0, (map.getZoom() - 12.4) / 2.2)); const searching = live.current.matches !== null && live.current.matches.length <= 150;
       for (const [id, l] of lights.current) {
         l.wait = Math.max(0, l.wait - dt);
         if (!l.wait) {
@@ -237,7 +240,15 @@ export const MapView = forwardRef<MapHandle, Props>(function MapView(props, ref)
         for (let k = 0; k < 3; k++) l.color[k] += (l.tint[k] - l.color[k]) * ease;
         const lift = hoveredId === id || selected?.id === id ? 1 : 0;
         l.lift += (lift - l.lift) * (reducedMotion ? 1 : 1 - Math.exp(-dt / 70));
-        map.setFeatureState({ source: 'places', id }, { lit: l.lit, fill: l.full, lift: l.lift, pulse: l.wait || reducedMotion ? 0 : l.pulse, breath: reducedMotion ? 0.5 : 0.5 + 0.5 * Math.sin(now / 1100 + l.phase) });
+        const big = l.main || lift || (searching && l.match) ? 1 : 0;
+        l.grown += (big - l.grown) * (reducedMotion ? 1 : 1 - Math.exp(-dt / 160));
+        l.size = SMALL + (1 - SMALL) * Math.max(l.grown, near);
+        const pulse = l.wait || reducedMotion ? 0 : l.pulse;
+        // A thousand lights: only the main ones breathe, and the rest are redrawn when something about them changes.
+        const told = l.lit + l.lift * 3 + l.size * 7 + l.full * 11 + pulse * 17;
+        if (!l.main && Math.abs(told - l.told) < 0.004) continue;
+        l.told = told;
+        map.setFeatureState({ source: 'places', id }, { lit: l.lit, fill: l.full, lift: l.lift, size: l.size, pulse, breath: reducedMotion || !l.main ? 0.5 : 0.5 + 0.5 * Math.sin(now / 1100 + l.phase) });
       }
       if (reducedMotion) return; // state is final after one pass
       if (idle.current && !map.isMoving()) map.setBearing(BEARING + 3 * Math.sin((now - began) / 14000));
@@ -272,7 +283,7 @@ export const MapView = forwardRef<MapHandle, Props>(function MapView(props, ref)
     if (!ready) return;
     aim();
     const south = [...props.places].sort((a, b) => a.lat - b.lat);
-    south.forEach((p, i) => { const l = lights.current.get(p.id)!; l.lit = 0; l.fill = 0; l.wait = reducedMotion ? 0 : 150 + i * 11; });
+    south.forEach((p, i) => { const l = lights.current.get(p.id)!; l.lit = 0; l.fill = 0; l.wait = reducedMotion ? 0 : 150 + (i / south.length) * 1100; });
     wake.current();
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [ready]);

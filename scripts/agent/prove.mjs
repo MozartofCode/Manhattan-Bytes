@@ -52,7 +52,7 @@ if (import.meta.main) {
   }
   if (wrong) { console.error(`${wrong} not proven. Nothing written.`); process.exit(1); }
   const n = (k) => run.findings.filter((f) => k.includes(f.kind)).length; const all = Object.values(saved).flat();
-  const out = [`# What the agent found, ${day}`, '', `${Object.keys(saved).length} restaurants, ${all.filter((p) => !p.skipped).length} pages read, ${all.filter((p) => p.skipped).length} left alone because the site asks automated readers to stay out or the page didn't open. ${n(['fix', 'add'])} changes ready, ${n(['ask'])} questions, ${n(['same'])} confirmed..`];
+  const out = [`# What the agent found, ${day}`, '', `${Object.keys(saved).length} restaurants, ${all.filter((p) => !p.skipped).length} pages read, ${all.filter((p) => p.skipped).length} left alone because the site asks automated readers to stay out or the page didn't open. ${n(['fix', 'add'])} changes ready, ${n(['ask'])} questions, ${n(['same'])} confirmed.`];
   for (const [title, kinds] of [['Ready to change', ['fix', 'add']], ['Your call', ['ask']], ['Checked and right', ['same']]]) {
     out.push('', `## ${title}`);
     for (const id of Object.keys(saved)) {

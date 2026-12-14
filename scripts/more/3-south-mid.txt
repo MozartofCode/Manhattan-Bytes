@@ -1,0 +1,301 @@
+## Chinatown 10013 10002 10038
+Joe's Shanghai|a|2|chinese,shanghainese,dumplings|Soup dumplings at shared round tables|soup dumplings
+Deluxe Green Bo|a|1|chinese,shanghainese,dumplings|Shanghainese dumplings without the fuss|soup dumplings, scallion pancake
+Jing Fong|a|2|chinese,dim sum|Dim sum from a Chinatown institution|shrimp dumplings, dim sum
+Golden Unicorn|a|2|chinese,dim sum|Multi-floor dim sum with carts|dim sum, har gow
+Dim Sum Go Go|a|2|chinese,dim sum|Made-to-order dim sum with many vegetarian picks|dim sum, dumplings
+Ping's Seafood|a|2|chinese,cantonese,dim sum|Cantonese seafood and dim sum on Mott Street|dim sum, lobster
+Hop Kee|a|2|chinese,cantonese|Old-school Cantonese below street level|crabs, snails
+Wo Hop|a|1|chinese,american chinese|Chop suey classics since 1938|chow mein, wonton
+Big Wong|a|1|chinese,cantonese|Roast meats and congee at fast-moving tables|roast duck, congee
+Hop Lee|a|2|chinese,cantonese|Family-style Cantonese plates|
+Great Wall|a|1|chinese|Chinese|
+Shanghai 21|a|2|chinese,shanghainese|Soup dumplings on Mott Street|soup dumplings
+456 New Shanghai|a|2|chinese,shanghainese|Soup dumplings and Shanghai plates|soup dumplings
+Shanghai Asian Manor|a|2|chinese,shanghainese|Shanghainese standards|soup dumplings
+House of Joy|a|2|chinese,dim sum|A busy dim sum hall|dim sum
+Royal Seafood|a|2|chinese,dim sum|Banquet-hall dim sum|dim sum
+Tasty Hand-Pulled Noodles|a|1|chinese,noodles|Noodles pulled to order on Doyers Street|hand-pulled noodles
+Taiwan Pork Chop House|a|1|taiwanese|Fried pork chops over rice|pork chop
+Peking Duck House|a|3|chinese,peking duck|Whole duck carved at the table|peking duck
+Buddha Bodai|a|2|chinese,vegetarian,kosher|Kosher vegetarian dim sum|dim sum
+Vegetarian Dim Sum House Pell|a|1|chinese,vegetarian|Meat-free dim sum|dim sum
+Hwa Yuan|a|3|chinese,sichuan|Cold sesame noodles from the family that made them famous|cold sesame noodles, peking duck
+Chinese Tuxedo|a|3|chinese|Modern Chinese in an old opera house|eggplant, dumplings
+Pho Viet Huong|a|1|vietnamese|Big menu, quick pho|pho
+New Pasteur|a|1|vietnamese|Vietnamese|pho
+Nha Trang One|a|1|vietnamese|Pho near the courthouses|pho
+Cong Ly|a|1|vietnamese|Pho|pho
+West New Malaysia|a|1|malaysian|Malaysian noodles and roti in a Bowery arcade|roti canai, curry
+Wok Wok|a|1|southeast asian|Southeast Asian street food|roti
+Sanur|a|1|indonesian,malaysian|Cheap Malaysian and Indonesian plates|
+Bo Ky|a|1|chinese,vietnamese,noodles|Teochew noodle soups and country-style duck|noodle soup, duck
+Noodle Village|a|1|chinese,noodles|Congee and wonton noodles|congee, wonton
+Shanghai Dumpling|a|1|chinese,dumplings|Dumplings|dumplings
+Tasty Dumpling|a|1|chinese,dumplings|Fried pork dumplings near Columbus Park|dumplings
+Fried Dumpling|a|1|chinese,dumplings|Dumplings|dumplings
+Dumpling Man|a|1|chinese,dumplings|Dumplings|dumplings
+Yi Ji Shi Mo|a|1|chinese,cantonese|Rice noodle rolls made to order|rice noodle roll
+Tonii's Fresh Rice Noodle|a|1|chinese|Soft rice noodle rolls|rice roll
+Maxi's Noodle|a|1|chinese,noodles,hong kong|Hong Kong wonton noodles|wonton noodle
+Cha Kee|a|1|chinese,hong kong|Hong Kong cafe food|milk tea
+August Gatherings|a|3|chinese,cantonese|Polished Cantonese|
+Alley 41|a|2|chinese,sichuan|Sichuan|
+Spicy Moon|a|2|chinese,sichuan,vegan|Vegan Sichuan|dan dan noodles
+Wah Fung No. 1 Fast Food|a|1|chinese,cantonese|Roast pork over rice, with a line|roast pork, rice
+Golden Fung Wong Bakery|c|1|chinese,bakery|Old-fashioned Chinese pastries|egg tart, mooncake
+Fay Da Bakery|c|1|chinese,bakery|Buns and pastries to grab on the go|egg tart, buns
+Tai Pan Bakery|c|1|chinese,bakery|Egg tarts and buns all day|egg tart
+Manna House Bakery|c|1|chinese,bakery|Buns and coffee|buns
+Hon Cafe|c|1|chinese,cafe|Cafe food|
+Taiyaki NYC|c|1|japanese,ice cream|Soft serve in a fish-shaped cone|taiyaki
+10Below Ice Cream|c|1|ice cream,thai|Thai rolled ice cream|rolled ice cream
+Keki Modern Cakes|c|1|japanese,bakery|Bouncy Japanese cheesecake|cheesecake
+Alimama Tea|c|1|bubble tea,bakery|Tea and mochi doughnuts|mochi donut
+Teado|c|1|bubble tea|Bubble tea|bubble tea
+Tea and Tea|c|1|bubble tea|Bubble tea|bubble tea
+Silk Road Cafe|c|1|cafe|Cafe|
+Apotheke|b|3|cocktails|An apothecary-style bar on a crooked street|cocktail
+Pulqueria|l|2|mexican|Mexican|
+Le Phin|c|1|vietnamese,coffee|Vietnamese coffee|coffee
+Cellar 36|b|2|wine bar|A cellar for natural wine|wine
+Basement|b|2|bar|A bar|
+Forsythia|i|3|italian,roman|Roman pasta made by hand|pasta, supplì
+The Little Shop|b|2|speakeasy|Bar|
+Nickel City|b|2|bar|Bar|
+Mott Street Eatery|a|1|food hall,asian|A small Asian food hall|
+Yin Ji Chang Fen|a|1|chinese,cantonese|Silky rice noodle rolls from Guangzhou|rice noodle roll
+Hay Hay Roasted|a|1|chinese,cantonese|Cantonese roast meats|roast duck, crispy pork
+Shorty Tang Noodles|a|1|chinese,noodles|Cold sesame noodles|cold sesame noodles
+Canal Street Market|a|1|food hall|Asian snacks and a design market|
+Kong Sihk Tong|a|1|chinese,hong kong|Hong Kong cafe classics|french toast, milk tea
+Uncle Ted's|a|2|chinese|Chinese|
+Aqua Best|a|2|seafood|Seafood|lobster
+## Tribeca 10013 10007
+Bubby's|u|2|american,brunch,pie|Pancakes, pie and comfort food|pancakes, pie
+Jungsik|a|4|korean|Refined modern Korean tasting menus|
+The Greek|m|3|greek|Greek home cooking|
+Tamarind Tribeca|a|3|indian|Elegant Indian cooking in a grand room|
+Pepolino|i|3|italian,tuscan|Tuscan cooking from two friends|ricotta gnocchi, tomato pate
+Sole di Capri|i|3|italian|Italian|
+Petrarca Cucina e Vino|i|3|italian|Wine-led Italian|
+Gigino Trattoria|i|2|italian|Country-style Italian|pizza
+Terra|i|2|italian,wine bar|Wine and Italian small plates|
+Marc Forgione|u|4|american|Bold American cooking by candlelight|chicken under a brick, chili lobster
+Tiny's & the Bar Upstairs|u|3|american|A pink townhouse with a fireplace|burger, kale salad
+Walker's|b|2|pub,american|A neighborhood tavern with burgers|burger
+Mudville 9|b|2|sports bar,wings|Wings and beer|wings
+Puffy's Tavern|b|1|bar|An old corner bar|beer
+Smith & Mills|b|3|cocktails,bar|Cocktails in a former carriage house|burger
+Brandy Library|b|3|whiskey,bar|Shelves of whiskey like a library|whisky
+Weather Up Tribeca|b|3|cocktails|Cocktails under white tile|cocktail
+Terroir Tribeca|b|2|wine bar|A wine bar with a riesling obsession|meatballs, riesling
+Primo's|b|3|cocktails|Cocktails|
+Maxwell Social|b|3|club|Club|
+Nobu Downtown|a|4|japanese,sushi|Nobu's Japanese-Peruvian cooking|black cod, yellowtail jalapeno
+Sushi of Gari Tribeca|a|4|japanese,sushi|Creative sushi|omakase
+Sushi Azabu|a|4|japanese,sushi|Edo-style sushi in a basement|omakase
+Takahachi Tribeca|a|2|japanese,sushi|Neighborhood sushi|sushi
+Takahachi Bakery|c|1|japanese,bakery|Japanese buns and cakes|azuki, melon pan
+Zutto|a|2|japanese,ramen|Ramen and sushi|ramen
+Mr. Chow Tribeca|a|4|chinese|Glossy Chinese dining|
+Khe-Yo|a|3|laotian|Laotian cooking with heat|sticky rice, ribs
+Little Park|u|3|american|Vegetable-led seasonal cooking|
+L'Abeille|f|4|french,japanese|French cooking with Japanese precision|
+Bouley at Home|f|4|french|French|
+Le Pain Quotidien|c|1|bakery,belgian|Communal tables and organic bread|bread
+Maman|c|1|french,cafe,bakery|French-style cafe with a famous nutty cookie|chocolate chip cookie, quiche
+Duane Park Patisserie|c|1|bakery|European-style cakes and cookies|cake
+Arcade Bakery|c|1|bakery|Bakery|
+Frenchette Bakery|c|1|bakery,french|Croissants and sandwiches by the museum|croissant
+Grandaisy Bakery|c|1|bakery,italian|Roman-style pizza and bread|pizza bianca
+La Colombe|c|1|coffee|Coffee from a national roaster|draft latte
+Laughing Man Coffee|c|1|coffee|A small shop for flat whites|flat white
+Kaffe 1668|c|1|coffee,cafe|A wood-lined coffee shop with sheep|coffee
+Gotan|c|1|coffee,cafe|Coffee and healthy plates|avocado toast
+Zucker's Bagels|u|1|bagels|Hand-rolled, kettle-boiled bagels|bagel, smoked fish
+Benvenuto Cafe|u|1|deli|Deli|
+Yves|f|3|french,american|A corner bistro|
+American Cut|u|4|steakhouse|A modern steakhouse|tomahawk
+Wolfgang's Steakhouse Tribeca|u|4|steakhouse|Porterhouse|porterhouse
+Estancia 460|l|3|argentine,italian|Argentine and Italian plates|
+Distilled|u|2|american|American|
+Macao Trading Co.|b|3|cocktails,portuguese,chinese|Portuguese-Chinese plates and late cocktails|
+Westville Tribeca|u|2|american|Market plates|
+Warren 77|b|2|bar|Bar|
+Holy Ground|u|3|barbecue|An underground smokehouse|brisket
+Serafina Tribeca|i|2|italian|Pizza|
+Saluggi's|i|1|pizza|Neighborhood pies|pizza
+Roc|i|3|italian|A family-run Italian corner|
+One White Street|u|4|american|Cooking from its own farm in a townhouse|
+Muku|a|4|japanese,kaiseki|Japanese counter dining|
+Filé Gumbo Bar|u|2|cajun,southern|Gumbo made to order|gumbo
+Houseman|u|3|american|A market-driven neighborhood dining room|burger
+Wu-Liang-Ye|a|2|chinese,sichuan|Sichuan|
+Farm to People|u|2|american|Farm|
+Brushstroke|a|4|japanese|Japanese|
+Nish Nush|m|1|israeli,falafel|Falafel and hummus plates|falafel, hummus
+## Financial District 10004 10005 10006 10038 10280 10281 10282 10007
+Fraunces Tavern|u|3|american,pub|A tavern in a landmark with Revolutionary roots|chicken pot pie, fish and chips
+Delmonico's|u|4|steakhouse|A steakhouse with nearly two centuries of history|delmonico steak, baked alaska
+Harry's|u|3|steakhouse,american|Wall Street regulars and a deep wine cellar|beef wellington, steak
+Stone Street Tavern|b|2|pub|Outdoor tables on a cobbled lane|burger
+Ulysses' Folk House|b|2|pub,irish|An Irish pub for after work|fish and chips
+Overstory|b|4|cocktails,rooftop|Cocktails from a terrace 64 floors up|cocktail
+Saga|u|4|american|A tasting menu high above the harbor|
+Cipriani Wall Street|i|4|italian|Italian|
+Le Gratin|f|3|french|Lyonnaise bistro cooking|gratin dauphinois, quenelle
+Temple Court|u|4|american|Dining beneath a restored Victorian atrium|
+Fowler & Wells|u|4|american|American|
+Pisillo Italian Panini|i|1|italian,sandwiches|Enormous Italian panini|panini
+Joe's Pizza Fulton|i|1|pizza|Classic slices|pizza
+Underground Pizza|i|2|pizza|Crisp-edged pan pizza|pan pizza
+Route 66 Smokehouse|u|2|barbecue,bar|Barbecue and beer|brisket
+Mad Dog & Beans|l|2|mexican|Margaritas on Stone Street|guacamole
+The Malt House FiDi|b|2|bar|Beer and burgers|burger
+The Growler Bites & Brews|b|2|bar|Dog-friendly beer|beer
+Vintry Wine & Whiskey|b|3|wine bar,whiskey|Wine and whiskey|whiskey
+Blacktail|b|3|cocktails|Cocktails|
+Battery Gardens|u|3|american|Harbor views from the park|
+Gigino at Wagner Park|i|2|italian|Italian with a Statue of Liberty view|
+P.J. Clarke's on the Hudson|u|2|american,burgers|Burgers by the marina|burger, cadillac
+Le District|f|2|french,food hall|A French market and food hall|crepe
+Eataly Downtown|i|2|italian,food hall|Italian groceries and counters|pizza
+Hudson Eats|u|1|food hall|A food hall with river views|
+Tin Building|u|3|food hall,french|A grand waterfront food hall|
+The Fulton|u|3|seafood,french|Seafood with Brooklyn Bridge views|lobster, seafood
+Carne Mare|i|4|italian,steakhouse|An Italian chophouse on the pier|steak, mozzarella sticks
+Industry Kitchen|u|2|american|Waterfront pizza and plates|pizza
+Bar Pasquale|i|2|italian|Bar|
+Barbalu|i|2|italian|A courtyard Italian near the seaport|
+Acqua|i|2|italian|Italian on Peck Slip|pizza
+Suteishi|a|2|japanese,sushi|Easygoing sushi by the seaport|sushi
+Mark Joseph Steakhouse|u|4|steakhouse|Porterhouse near the bridge|porterhouse
+Jeremy's Ale House|b|1|bar,seafood|Fried clams and beer in foam cups|fried clams
+Cowgirl SeaHorse|u|2|seafood,tex-mex|Tex-Mex and seafood, happily kitschy|
+Nelson Blue|b|2|pub|New Zealand pub|
+Fresh Salt|b|2|bar,cafe|A relaxed seaport bar|burger
+Keg 229|b|2|bar|Beer|beer
+Dead Horse|b|2|bar|Bar|
+Pier 17 Malibu Farm|u|2|american|Californian plates|
+Hole in the Wall|u|2|australian,brunch|Australian-style brunch and coffee|avocado toast, burger
+Black Fox Coffee|c|1|coffee|Serious coffee for office mornings|espresso
+Voyager Espresso|c|1|coffee|A futuristic coffee bar in a subway arcade|espresso
+Irving Farm|c|1|coffee|Coffee|espresso
+Financier Patisserie|c|1|french,bakery|French pastries|financier
+Eggslut|u|1|breakfast,sandwiches|Egg sandwiches|slut
+Luke's Lobster|u|1|seafood,sandwiches|Maine-style lobster rolls|lobster roll
+Schilling|u|3|austrian|Austrian-leaning|schnitzel
+Reserve Cut|u|4|steakhouse,kosher|Kosher steaks|steak
+George's|u|1|diner|An old-fashioned downtown diner|burger
+Pearl Diner|u|1|diner|A tiny freestanding diner|burger
+Open Door Gastropub|b|2|pub|Pub|burger
+Trading Post|u|2|american|American|
+Los Tacos No 1 Fulton|l|1|mexican|Tacos|adobada
+Wagyu Social|a|3|japanese|Beef|
+O'Hara's Restaurant and Pub|b|2|irish,pub|A pub lined with first-responder patches|burger
+Brooklyn Chop House|u|3|steakhouse,chinese|Steakhouse meets dumplings|dumplings
+La Parisienne|f|1|french,cafe|French cafe|croissant
+Manhatta Bar|u|4|american|Views|
+Cafe Boulud FiDi|f|4|french|French|
+Nobu Fifty|a|4|japanese|Japanese|
+Wall Street Grill|u|4|american|Steak|
+## Chelsea 10001 10011
+Buddakan|a|3|chinese,asian|A cavernous hall for modern Asian dishes|edamame dumplings
+Cookshop|u|3|american,brunch|Seasonal American near the High Line|
+Cull & Pistol|u|3|seafood,oysters|Oysters inside Chelsea Market|oysters, lobster roll
+The Lobster Place|u|2|seafood|Steamed lobsters and sushi in Chelsea Market|lobster, lobster roll
+Chelsea Market|u|2|food hall|A food hall in an old biscuit factory|
+Mokbar|a|2|korean,ramen|Korean takes on ramen|ramen, kimchi
+Creamline|u|1|burgers,american|Burgers and shakes in Chelsea Market|burger, milkshake
+Friedman's|u|2|american,brunch,gluten-free|Comfort food with gluten-free options|chicken and waffles, pancakes
+Los Mariscos|l|2|mexican,seafood|Baja seafood from the Los Tacos team|fish tacos, aguachile
+Fat Witch Bakery|c|1|bakery|Brownies and little else|brownies
+Li-Lac Chocolates|c|1|chocolate,sweets|Handmade chocolates from a 1923 recipe book|chocolate
+Amy's Bread Chelsea|c|1|bakery|Breads and layer cakes|bread
+Doughnuttery|c|1|doughnuts|Hot mini doughnuts|doughnut
+Sarabeth's|u|2|american,brunch|Brunch and jams|lemon ricotta pancakes
+Empire Diner|u|2|american,diner|An art deco diner on Tenth Avenue|burger, patty melt
+Cafeteria|u|2|american|Comfort food around the clock|mac and cheese
+Westville Chelsea|u|2|american|Market plates|market plate
+Grand Sichuan|a|2|chinese,sichuan|Long-running Sichuan|
+Da Umberto|i|3|italian,tuscan|Old-guard Tuscan cooking|
+La Nacional|m|2|spanish|Paella in a historic Spanish society|paella, tortilla
+Salinas|m|3|spanish|Spanish plates under a retractable roof|paella, suckling pig
+Tia Pol|m|2|spanish,tapas|A narrow tapas bar|chorizo, patatas bravas
+El Quijote|m|3|spanish|A restored 1930s Spanish dining room|paella, gambas
+Lola Taverna|m|3|greek|Greek plates|
+Txikito|m|3|spanish,basque|Basque cooking|
+Rouge Tomate|u|3|american|American|
+Donostia|m|2|basque|Basque tapas|
+Coppelia|l|2|latin,diner|A late Latin diner|cubano, pancakes
+Rocking Horse Cafe|l|2|mexican|Neighborhood Mexican|margarita
+Tacombi Chelsea|l|1|mexican|Tacos|
+Crispo|i|3|italian|Rustic Italian with a year-round garden|spaghetti carbonara
+Bottino|i|3|italian|Tuscan plates with a garden among galleries|
+Ovest|i|2|italian,pizza|Pizza|
+Pepe Giallo|i|1|italian|Cheap, cheerful pasta|penne
+Co.|i|2|pizza|Pizza|
+Company XIV|b|3|bar|Bar|
+Motel Morris|u|3|american|Retro American|burger
+The Red Cat|u|3|american|American|
+Hwa Yuan Chelsea|a|2|chinese|Chinese|
+Zen Vegetarian|a|1|vegan|Vegan|
+Blossom|u|3|vegan|Refined vegan cooking|
+Beyond Sushi|a|2|vegan,sushi|Plant-based sushi rolls|spicy mang roll
+Sushi Seki Chelsea|a|4|japanese,sushi|Late-night sushi|sushi
+Momoya|a|3|japanese,sushi|Polished neighborhood sushi|sushi
+Morimoto|a|4|japanese|Japanese|
+Ootoya|a|2|japanese|Japanese set meals|tonkatsu
+Hinoki|a|3|japanese|Sushi|sushi
+Jun-Men Ramen Bar|a|2|ramen,japanese|A tiny ramen bar|ramen, pork buns
+Mizu|a|2|japanese|Japanese|
+Le Bain|b|3|rooftop bar|A rooftop with a skyline crowd|crepe
+Gallow Green|b|3|rooftop bar|An overgrown rooftop garden|cocktail
+Peter McManus Cafe|b|1|pub|A family-run Irish tavern from the 1930s|burger
+Porchlight|b|3|cocktails,southern|Southern-leaning cocktails|cocktail, biscuits
+Bathtub Gin|b|3|cocktails,speakeasy|Gin behind a coffee shop door|cocktail
+Raines Law Room|b|3|cocktails|Ring a bell for a drink on a velvet sofa|cocktail
+The Tippler|b|2|cocktails,bar|A cellar bar beneath Chelsea Market|cocktail
+Flight 151|b|1|bar|An aviation-themed local|burger
+Billymark's West|b|1|bar|A dive run by two brothers|beer
+Barcade|b|2|bar,arcade|Craft beer and vintage arcade games|beer
+Intelligentsia Coffee|c|1|coffee|Espresso in a hotel lobby|espresso
+Blue Bottle Coffee|c|1|coffee|Careful pour-overs|new orleans iced coffee
+Seed + Mill|c|1|israeli,halva|Fresh halva and tahini soft serve|halva, tahini
+Doughnut Plant Chelsea|c|1|doughnuts|Doughnuts in the Chelsea Hotel|doughnut
+Billy's Bakery|c|1|bakery,cakes|Old-fashioned cakes and icebox pie|banana cake, cupcakes
+Chelsea Papaya|u|1|hot dogs|Hot dogs|hot dog
+Johny's Luncheonette|u|1|diner|A tiny counter for breakfast|omelette
+Malibu Diner|u|1|diner|An all-hours diner|burger
+La Bergamote|c|1|french,bakery|French pastries and light lunches|croissant, mousse
+Foragers Table|u|3|american|Farm|
+Lasagna Ristorante|i|2|italian|Lasagna many ways|lasagna
+Artichoke Chelsea|i|1|pizza|Slices|
+Mercado Little Spain|m|2|spanish,food hall|A Spanish market from José Andrés|churros, paella
+Leña|m|4|spanish|Spanish cooking over fire|
+Milos Wine Bar|m|3|greek|Greek|
+Estiatorio Milos Hudson Yards|m|4|greek,seafood|Whole fish with a river view|
+Zou Zou's|m|3|middle eastern,mediterranean|Big-format eastern Mediterranean plates|dips, duck borek
+Queensyard|u|3|british|British|
+Wild Ink|a|3|asian|Asian|
+Ci Siamo|i|4|italian|Live-fire Italian from Danny Meyer|caramelized onion torta, pizza bianca
+Momofuku Kawi|a|3|korean|Korean|
+Citizens Manhattan West|u|2|food hall|A food hall|
+Electric Lemon|u|3|american|Hotel dining with a terrace|
+Peak|u|4|american|Dining on the 101st floor|
+Mae Mae Cafe|l|2|mexican|Plant|
+Cho Dang Gol Chelsea|a|2|korean|Korean|
+Kobrick Coffee|b|2|coffee,cocktails|Coffee by day, cocktails by night|espresso martini
+Vin Sur Vingt Chelsea|f|2|wine bar|Wine|
+The Standard Grill|u|3|american|A raucous brasserie under the High Line|burger
+Old Homestead Steakhouse|u|4|steakhouse|A steakhouse open since 1868|porterhouse, kobe burger
+Pastis|f|3|french,bistro|A buzzing French bistro|steak frites, moules
+STK Downtown|u|4|steakhouse|A clubby steakhouse|steak
+RH Rooftop|u|3|american|Salads under chandeliers on a rooftop|burger
+Dig|u|1|american|Vegetables|
+Hector's Cafe & Diner|u|1|diner|A diner under the High Line|burger
+Santina|i|3|italian|Italian|
+Untitled|u|3|american|American|
+Catch NYC|u|4|seafood|Seafood with a scene|
+Bubby's High Line|u|2|american,brunch|Pancakes and pie|pancakes

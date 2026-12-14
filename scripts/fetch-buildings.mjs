@@ -28,7 +28,9 @@ for (const p of places) {
 fs.writeFileSync(CACHE, JSON.stringify(cache));
 
 const shared = new Map();
-for (const b of Object.values(found)) if (b) shared.set(b.bin, (shared.get(b.bin) ?? 0) + 1);
+for (const p of places) if (p.researched && found[p.id]) shared.set(found[p.id].bin, (shared.get(found[p.id].bin) ?? 0) + 1);
+// A shorter card takes the building only if nobody else has it.
+for (const p of places) if (!p.researched && found[p.id]) { const { bin } = found[p.id]; if (shared.has(bin)) found[p.id] = undefined; else shared.set(bin, 1); }
 const out = {}; const stalls = [];
 for (const p of places) {
   const b = found[p.id];
@@ -39,4 +41,4 @@ for (const p of places) {
   out[p.id] = { c: c.map(r1), h: r1(b.h), ring: b.ring.map(([x, y]) => [r1(x - c[0]), r1(y - c[1])]) };
 }
 fs.writeFileSync('data/buildings.json', JSON.stringify(out));
-console.log(`${places.length - stalls.length} real buildings, ${stalls.length} stalls: ${stalls.join(', ')}`);
+console.log(`${places.length - stalls.length} real buildings, ${stalls.length} stalls`);

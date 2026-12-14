@@ -68,10 +68,10 @@ export function App() {
   const result = useMemo(() => {
     const found = search(settled, group, now);
     // Before any search, everything is there to look through.
-    if (!found.active) { found.matches = data.places.filter((p) => p.status !== 'closed').sort((a, b) => rank(b, 1) - rank(a, 1)); found.note = `All ${found.matches.length} places`; }
+    if (!found.active) { found.matches = data.places.filter((p) => p.status !== 'closed').sort((a, b) => rank(b, 1) - rank(a, 1)); found.note = `All ${countText(found.matches.length)}`; }
     // Browsing by filters puts what's open first; typed words keep the closest match on top.
     if (!found.parsed.rest.length) {
-      const isOpen = (p: Place) => (openStatus(p.openingHours, now)?.open ? 1 : 0);
+      const isOpen = (p: Place) => { const s = openStatus(p.openingHours, now); return s ? (s.open ? 2 : 0) : 1; };
       found.matches = [...found.matches].sort((a, b) => isOpen(b) - isOpen(a));
     }
     if (!here) return found;

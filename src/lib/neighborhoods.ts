@@ -8,7 +8,7 @@ export const HOOD_ALIASES: Record<string, string[]> = {
   'chinatown': ['Chinatown', 'Two Bridges'], 'soho': ['SoHo'], 'noho': ['NoHo'],
   'nolita': ['Nolita'], 'little italy': ['Nolita'],
   'tribeca': ['Tribeca'], 'fidi': ['Financial District'], 'financial district': ['Financial District'], 'wall street': ['Financial District'],
-  'flatiron': ['Flatiron', 'NoMad'], 'gramercy': ['Gramercy', 'Flatiron'], 'union square': ['Gramercy', 'Flatiron'], 'nomad': ['NoMad', 'Flatiron'],
+  'flatiron': ['Flatiron', 'NoMad'], 'gramercy': ['Gramercy'], 'murray hill': ['Gramercy', 'Midtown'], 'union square': ['Gramercy', 'Flatiron'], 'nomad': ['NoMad', 'Flatiron'],
   'chelsea': ['Chelsea'], 'meatpacking': ['Chelsea', 'West Village'],
   'koreatown': ['Koreatown'], 'k-town': ['Koreatown'], 'ktown': ['Koreatown'],
   'midtown': ['Midtown', 'Koreatown', "Hell's Kitchen"], 'times square': ['Midtown', "Hell's Kitchen"], 'theater district': ['Midtown', "Hell's Kitchen"],
@@ -17,7 +17,7 @@ export const HOOD_ALIASES: Record<string, string[]> = {
   'morningside heights': ['Morningside Heights'], 'columbia': ['Morningside Heights'],
   'upper east side': ['Upper East Side'], 'ues': ['Upper East Side'],
   'east harlem': ['East Harlem'], 'harlem': ['Harlem', 'East Harlem'],
-  'washington heights': ['Washington Heights'], 'the heights': ['Washington Heights'], 'inwood': ['Washington Heights'],
+  'washington heights': ['Washington Heights'], 'the heights': ['Washington Heights'], 'inwood': ['Washington Heights'], 'hamilton heights': ['Harlem', 'Washington Heights'],
   'downtown': ['Lower East Side', 'Two Bridges', 'East Village', 'West Village', 'Greenwich Village', 'Chinatown', 'SoHo', 'NoHo', 'Nolita', 'Tribeca', 'Financial District'],
   'uptown': ['Upper West Side', 'Upper East Side', 'Morningside Heights', 'East Harlem', 'Harlem', 'Washington Heights'],
 };

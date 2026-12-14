@@ -42,12 +42,12 @@ const tidy = (week) => { // join shifts that touch, and refuse weeks that make n
   return open.every((d) => { const n = d.reduce((t, [o, c]) => t + c - o, 0); return n >= 150 && n <= 1440 && d.length <= 2; }) ? out : null;
 };
 
-/** Every full week found in the words of a page. */
+/** Every week found in the words of a page. `some` marks one that leaves days out: "Tuesday - Saturday 5-10pm". */
 export function weeksInText(text) {
   const t = text.toLowerCase().replace(/[‐-―−~]/g, '-').replace(/ /g, ' ').replace(/\b12\s*(?::00)?\s*midnight|\bmidnight/g, '12:00am').replace(/\b12\s*(?::00)?\s*noon|\bnoon/g, '12:00pm').replace(/24 hours/g, '12:00am-11:59pm');
   const parts = [];
   for (const m of t.matchAll(new RegExp(`\\b${DAYS}(?![a-z])`, 'g'))) { const d = days(m[0]); if (d?.length) parts.push({ at: m.index, end: m.index + m[0].length, d }); }
-  for (const m of t.matchAll(new RegExp(`(?<![\\d$/])${T}\\s*(?:-|to|until|til|till)\\s*${T}(?![\\d%])`, 'g'))) { const s = span(...m.slice(1, 7)); if (s) parts.push({ at: m.index, end: m.index + m[0].length, s }); }
+  for (const m of t.matchAll(new RegExp(`(?<![\\d$/])${T}\\s*(?:-|to|until|til|till|thru|through)\\s*${T}(?![\\d%])`, 'g'))) { const s = span(...m.slice(1, 7)); if (s) parts.push({ at: m.index, end: m.index + m[0].length, s }); }
   for (const m of t.matchAll(/\bclosed\b/g)) parts.push({ at: m.index, end: m.index + 6, s: null, shut: true });
   parts.sort((a, b) => a.at - b.at);
   // "Closed" means a day off only right after a day: "Fri-Sun 3-10pm. Closed major holidays" is not one.
@@ -64,8 +64,8 @@ export function weeksInText(text) {
       if (p.d) { now = used ? [...p.d] : [...now, ...p.d]; used = false; continue; }
       used = true; for (const d of now) { const had = week.get(d); if (p.shut) { if (had?.length) clash = true; week.set(d, []); } else { if (had && !had.length) clash = true; week.set(d, [...(had ?? []), p.s]); } }
     }
-    if (clash || week.size < 7) continue;
-    const w = tidy(DAY.map((d) => week.get(d))); if (w) weeks.push({ week: w, at: run[0].at });
+    if (clash || week.size < 3) continue;
+    const w = tidy(DAY.map((d) => week.get(d) ?? [])); if (w) weeks.push({ week: w, at: run[0].at, end: run.at(-1).end, some: week.size < 7 });
   }
   return weeks;
 }
@@ -109,10 +109,17 @@ export function toSpec(week) {
 }
 
 /** The one week a site gives for this place, or null. `pages` are saved pages, `isOurs` recognises our address. */
-export function hoursOf(pages, isOurs = () => false) {
+export function hoursOf(pages, isOurs = () => false, spotsOf = () => []) {
   const data = pages.flatMap((p) => weeksInData(p.ld ?? [], isOurs).map((w) => ({ ...w, url: p.url })));
   const mine = data.filter((w) => w.ours); const pool = mine.length ? mine : data;
-  const words = pages.flatMap((p) => weeksInText(p.text ?? '').map((w) => ({ ...w, url: p.url })));
+  const all = pages.flatMap((p) => { const at = spotsOf(p.text ?? ''); return weeksInText(p.text ?? '').map((w) => ({ ...w, url: p.url, far: Math.min(Infinity, ...at.map((a) => (a < w.at ? w.at - a : Math.max(0, a - w.end)))) })); });
+  // A week that leaves days out means those days are closed, but only when the site says nothing else about hours.
+  const full = all.filter((w) => !w.some); let words = full.length ? full : all;
+  // Several branches on one page: the hours that stand beside our address, clearly closer than any others.
+  if (new Set(words.map((w) => key(w.week))).size > 1) {
+    const near = [...words].sort((x, y) => x.far - y.far); const other = near.find((w) => key(w.week) !== key(near[0].week));
+    if (near[0].far < 260 && other.far > near[0].far * 2 + 40) words = [near[0]];
+  }
   const one = (l) => (l.length && new Set(l.map((w) => key(w.week))).size === 1 ? l[0] : null);
   const a = one(pool); const b = one(words);
   // The words a visitor reads win: the data for search engines is often a forgotten first draft.

@@ -59,6 +59,7 @@ export function PlaceCard({ now, live, away, here, place: p, mobile, others, onC
 
   const crowd = crowdAt(p, now); const today = crowdDay(p, now);
   const hours = openStatus(p.openingHours, now);
+  const reviewed = Boolean(p.ratings?.length) || p.sources.some((s) => s.notes?.length);
   const instead = crowd?.name === 'packed' ? backup(p, others, now) : null;
   const insteadCrowd = instead && crowdAt(instead, now);
   const shown = peek ? peek.crowd : crowd; const color = shown?.color ?? CLOSED_COLOR;
@@ -92,7 +93,7 @@ export function PlaceCard({ now, live, away, here, place: p, mobile, others, onC
               <div className="min-w-0 flex-1">
                 <h2 className="font-display text-[26px] leading-[1.1] tracking-[-0.015em] text-balance">{p.name}</h2>
                 <p className="mt-1.5 text-[14px] leading-[1.3] text-balance text-dim">{cuisineLabel(p)} in {p.neighborhood}, <span role="img" aria-label={`price ${p.priceLevel} of 4`}>{'$'.repeat(p.priceLevel)}</span>{here && `, ${distanceText(p, here)}`}</p>
-                <p className="mt-3 text-[19px] leading-[1.2] font-medium tabular-nums transition-colors" style={{ color }}><span className="inline-block first-letter:uppercase">{shown ? shown.name : 'Closed'}</span> {when}</p>
+                <p className="mt-3 text-[19px] leading-[1.2] font-medium tabular-nums transition-colors" style={{ color }}><span className="inline-block first-letter:uppercase">{shown ? shown.name : hours ? 'Closed' : 'No hours yet'}</span> {hours && when}</p>
                 {later && <p className="mt-1 text-[13.5px] leading-tight text-dim tabular-nums">{later}</p>}
               </div>
               <BeenHere mine={mine} tally={said} open={openStatus(p.openingHours, live)?.open !== false} saved={saved} onChange={answer} />
@@ -110,7 +111,7 @@ export function PlaceCard({ now, live, away, here, place: p, mobile, others, onC
 
         <div className="card-body px-5">
           <div>
-            <p className="text-[16.5px] leading-[1.4] text-pretty">{p.line ? `${p.line}.` : p.verdict}</p>
+            <p className="text-[16.5px] leading-[1.4] text-pretty">{p.line ? `${p.line}.` : p.verdict || p.address}</p>
             {(p.goodToKnow?.length ?? 0) > 0 && (
               <ul className="mt-2 flex flex-wrap gap-x-4 gap-y-1.5 text-[13.5px] leading-tight text-dim">
                 {p.goodToKnow!.map((n) => { const Icon = noteIcon(n); return <li key={n} className="flex items-center gap-1.5"><Icon aria-hidden size={15} strokeWidth={1.7} className="shrink-0" />{n}</li>; })}
@@ -144,7 +145,7 @@ export function PlaceCard({ now, live, away, here, place: p, mobile, others, onC
       <footer ref={foot} inert={reading} className="card-foot @container shrink-0 border-t border-line px-5"><div className="flex gap-2 @max-[360px]:gap-1.5">
         <a className={`${MAIN} bg-text text-ink hover:bg-white`} target="_blank" rel="noreferrer"
           href={`https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(`${p.name}, ${p.address}, New York, NY`)}`}><Navigation aria-hidden size={16} className="hidden @min-[430px]:block" />Directions</a>
-        <button type="button" className={`${MAIN} bg-white/[0.08] text-text hover:bg-white/[0.16]`} onClick={() => setReading(true)} aria-haspopup="dialog" aria-expanded={reading}><MessagesSquare aria-hidden size={16} strokeWidth={1.8} className="hidden @min-[430px]:block" />Reviews</button>
+        {reviewed && <button type="button" className={`${MAIN} bg-white/[0.08] text-text hover:bg-white/[0.16]`} onClick={() => setReading(true)} aria-haspopup="dialog" aria-expanded={reading}><MessagesSquare aria-hidden size={16} strokeWidth={1.8} className="hidden @min-[430px]:block" />Reviews</button>}
         {p.website && <a className={ROUND} href={p.website} target="_blank" rel="noreferrer" aria-label={`${p.name} website`} title="Website"><Globe size={19} strokeWidth={1.7} /></a>}
         {p.phone && <a className={ROUND} href={`tel:${p.phone}`} aria-label={`Call ${p.name}`} title={p.phone.replace(/^\+1(...)(...)/, '($1) $2-')}><Phone size={18} strokeWidth={1.7} /></a>}
         <button type="button" className={ROUND} onClick={share} aria-label={copied ? 'Link copied' : `Share ${p.name}`} title={copied ? 'Link copied' : 'Share'}>{copied ? <Check size={19} /> : <Share size={18} strokeWidth={1.7} />}</button>

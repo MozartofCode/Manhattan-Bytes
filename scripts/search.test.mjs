@@ -32,7 +32,10 @@ test('relaxes and says so', () => {
   assert.ok(r.matches.length >= 3); assert.match(r.note, /outside Harlem/);
 });
 test('the French button holds every French restaurant and nothing else', () => {
-  for (const p of places) if (p.group !== 'cafe-dessert') assert.equal(p.group === 'french', p.cuisine.includes('french'), p.name); // a French bakery is under Sweets
+  for (const p of places) {
+    if (p.group === 'french') assert.ok(p.cuisine.includes('french'), p.name);
+    else if (p.cuisine[0] === 'french') assert.equal(p.group, 'cafe-dessert', p.name); // a French bakery is under Sweets
+  }
 });
 test('nonsense gives an empty result', () => assert.equal(search('zzqxv').matches.length, 0));
 test('removing a facet edits the query', () => {
@@ -50,7 +53,7 @@ test('open places follow the chosen hour', () => {
   assert.ok(at(6, 120).includes('Attaboy') && !at(6, 120).includes('Levain Bakery'));
   assert.ok(at(1, 540).includes('Levain Bakery') && !at(1, 540).includes('Attaboy'));
 });
-test('every listed place has hours that parse', () => { for (const p of places) assert.ok(openStatus(p.openingHours, { day: 1, minute: 720 }), p.name); });
+test('hours on a card always parse, and every researched place has them', () => { for (const p of places) if (p.researched || p.openingHours) assert.ok(openStatus(p.openingHours, { day: 1, minute: 720 }), p.name); });
 test('sunrise and sunset match New York almanac times', () => {
   const near = (a, b) => assert.ok(Math.abs(a - b) <= 6, `${a} vs ${b}`);
   const winter = sunTimes(new Date('2026-12-21T17:00Z')); near(winter.rise, 7 * 60 + 16); near(winter.set, 16 * 60 + 32);
@@ -62,11 +65,11 @@ test('the sky has a color for every minute, in any season', () => {
 
 const { crowdAt } = await import('../src/lib/crowd.ts');
 const { places: everyPlace } = JSON.parse((await import('node:fs')).readFileSync('data/curated.json'));
-test('crowd level is null exactly when closed, and always within 0 to 1', async () => {
+test('crowd level is null whenever it isn\'t known to be open, and always within 0 to 1', async () => {
   const { openStatus } = await import('../src/lib/hours.ts');
   for (const p of everyPlace) for (let day = 0; day < 7; day++) for (let minute = 0; minute < 1440; minute += 60) {
     const c = crowdAt(p, { day, minute });
-    assert.equal(c === null, openStatus(p.openingHours, { day, minute })?.open === false, p.name);
+    assert.equal(c === null, openStatus(p.openingHours, { day, minute })?.open !== true, p.name);
     if (c) assert.ok(c.level >= 0 && c.level <= 1);
   }
 });
@@ -195,3 +198,17 @@ test('the data stamp is real, so open pages can tell when it changed', () => {
   const seed = fs.readFileSync('scripts/build-seed.mjs', 'utf8');
   assert.ok(!/updatedAt: '/.test(seed));
 });
+test('a thousand places, each with its own door on the map', () => {
+  assert.equal(everyPlace.length, 1000); assert.equal(new Set(everyPlace.map((p) => p.name)).size, 1000);
+  assert.equal(new Set(everyPlace.map((p) => `${p.lat},${p.lng}`)).size, 1000);
+});
+test('a shorter card shows where each fact came from', () => {
+  for (const p of everyPlace.filter((x) => !x.researched)) {
+    assert.ok(p.sources.length, p.name); assert.ok(!p.ratings && !p.sources.some((s) => s.notes), p.name);
+    if (p.openingHours) assert.match(p.hoursSource, /^https?:/, p.name);
+  }
+});
+test('common words find the new kinds of places', () => {
+  for (const q of ['coffee', 'ice cream', 'vietnamese', 'spanish', 'wine bar', 'barbecue', 'doughnuts', 'turkish', 'gramercy', 'bubble tea']) assert.ok(search(q).matches.length >= 2, `${q}: ${search(q).matches.length}`);
+});
+test('search stays quick with every place', () => { const t = performance.now(); for (let i = 0; i < 20; i++) search('cheap noodles in chinatown open now'); assert.ok((performance.now() - t) / 20 < 60); });

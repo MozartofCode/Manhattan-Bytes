@@ -1,0 +1,310 @@
+## West Village 10014 10011
+Corner Bistro|u|1|burgers,bar|A no-frills bar with a famous bistro burger|bistro burger
+Employees Only|b|3|cocktails|Cocktails behind a psychic's window, late into the night|cocktail, steak tartare
+Little Owl|u|3|american,mediterranean|A tiny corner room with meatball sliders|meatball sliders, pork chop
+The Spotted Pig|b|3|gastropub|A gastropub|
+Tartine|f|2|french,bistro|A snug bring-your-own French bistro|croque monsieur, steak frites
+Cafe Cluny|f|3|french,american|A pretty corner bistro for brunch or dinner|steak frites, burger
+Dante West Village|b|3|cocktails,italian|Negronis and wood-fired plates|negroni, garibaldi
+Bar Pisellino|b|3|italian,bar|An Italian aperitivo bar for a quick stand-up drink|spritz, espresso
+Commerce Inn|u|3|american|Shaker-inspired American cooking in a tavern|rarebit, spoonbread
+Buvette|f|2|french|A tiny French gastrothèque|
+Anton's|i|3|american,italian|Old New York cooking with a wine focus|pasta
+St. Jardim|b|2|wine bar,cafe|A corner wine bar and cafe|wine
+Libertine|f|3|french,bistro|A modern bistro with a chalkboard menu|saucisse puree
+Zampa|b|2|wine bar,italian|A small Italian wine bar|wine
+Sevilla|m|2|spanish|Old-school paella since 1941|paella, garlic
+Casa Magazines|c|1|snacks|Magazines and snacks|
+The Meatball Shop|i|2|italian|Meatballs every way|meatballs
+Ramen-Ya|a|2|japanese,ramen|A small shop for rich ramen|ramen
+Taim|m|1|israeli,falafel|Falafel in three colors|falafel, sabich
+Murray's Cheese Bar|u|2|cheese,american|Everything involves cheese|mac and cheese, fondue
+Wogies|u|2|bar,sandwiches|Cheesesteaks and beer|cheesesteak
+White Horse Tavern|b|2|pub,bar|A literary tavern from 1880|burger
+Julius'|b|1|bar|One of the city's oldest gay bars, with a good burger|burger
+Katana Kitten|b|2|cocktails,japanese|Japanese-American cocktails and highballs|highball, katsu sando
+Bandits|b|2|bar,american|A retro dive with strong drinks|burger
+Orient Express|b|2|cocktails|A snug bar styled like a train car|cocktail
+Little Branch|b|3|cocktails,jazz|An underground cocktail bar with live jazz|cocktail
+Fiaschetteria Pistoia|i|2|italian,pasta|Tuscan pasta rolled in the window|pappardelle, pici
+Via Carota|i|3|italian|A Tuscan-leaning favorite|
+Morandi|i|3|italian|An easygoing trattoria with sidewalk tables|fried artichokes, meatballs
+Malaparte|i|2|italian,pizza|A cash-friendly corner trattoria|pizza, tagliatelle
+Rosemary's|i|2|italian|Italian cooking with a rooftop farm|focaccia, orecchiette
+Aria Wine Bar|i|2|italian,wine bar|Small Italian plates and communal tables|meatballs
+Osteria 57|i|3|italian,vegetarian,seafood|Italian cooking without meat|cacio e pepe, artichoke
+Barbuto|i|3|italian|Roast chicken with salsa verde|roast chicken, gnocchi
+Rezdôra Village|i|3|italian|Emilian pasta|
+San Sabino|i|3|italian,seafood|Italian-American seafood from the Don Angie team|shrimp parm, crab
+Bar Six|f|2|french,moroccan|A Franco-Moroccan bistro|steak frites, tagine
+Jack's Wife Freda|m|2|mediterranean,brunch|An all-day spot for green shakshuka|green shakshuka, rosewater waffle
+Mary's Fish Camp|u|2|seafood|Lobster rolls in a small room|lobster roll
+Pearl Oyster Bar|u|2|seafood|Lobster rolls with a pile of fries|lobster roll
+Figure Eight|u|3|southern,chinese,seafood|Southern-Chinese coastal cooking|
+Hudson Clearwater|u|3|american|Seasonal cooking behind a hidden door|
+Red Farm|a|3|chinese,dim sum|Playful dim sum and dumplings|pac man dumplings, pastrami egg roll
+Han Dynasty West|a|2|chinese|Sichuan cooking|
+Hakata TonTon|a|2|japanese,hot pot|Hot pot and pork dishes|hot pot
+Nami Nori|a|2|japanese,sushi|Open hand rolls at a counter|temaki, hand roll
+Kish-Kash|m|2|moroccan|Couscous|couscous
+Takashi|a|3|japanese,barbecue|Grill-your-own Japanese beef, nose to tail|yakiniku, beef
+Wagamama|a|2|japanese|Noodles|ramen
+Sushi Katsuei|a|3|japanese,sushi|A fair-priced omakase|omakase
+Semma West|a|3|indian|South Indian cooking|
+Bombay Bread Bar|a|2|indian|Breads|
+Rowdy Rooster|a|1|indian,fried chicken|Spicy Indian fried chicken|fried chicken sandwich
+Old Rose|i|2|italian,pizza|An all-day hotel restaurant|pizza
+High Street on Hudson|u|2|bakery,sandwiches|Bread-led cooking|
+Daily Provisions|u|1|bakery,breakfast,sandwiches|Crullers and breakfast sandwiches all day|cruller, breakfast sandwich
+Magnolia Bakery|c|1|bakery,cupcakes|The original home of that banana pudding|banana pudding, cupcakes
+Mah-Ze-Dahr Bakery|c|2|bakery|Brioche doughnuts and cheesecake|brioche doughnut, cheesecake
+Aux Merveilleux de Fred|c|2|bakery,french|Meringue cakes and cramique|merveilleux, cramique
+Rocco's Pastry Shop|c|1|italian,bakery,pastries|Cannoli filled to order on Bleecker|cannoli
+Murray's Bagels|u|1|bagels|Hand-rolled bagels, no toasting for years|bagel
+Apotheke West|b|3|cocktails|Cocktails|
+Elephant & Castle|u|2|american,brunch|A cozy brunch spot|omelette, burger
+Grey Dog|u|2|american,cafe,brunch|Coffee and breakfast in a busy cafe|pancakes
+Bus Stop Cafe|u|1|diner,american|A corner cafe across from the park|omelette
+La Bonbonniere|u|1|diner,breakfast|A greasy spoon with loyal regulars|pancakes
+Waverly Diner|u|1|diner|A round-the-clock-style diner|burger
+Faicco's Italian Specialties|i|1|italian,sandwiches,deli|Huge Italian sandwiches from an old pork store|italian special, chicken cutlet
+Bleecker Street Pizza|i|1|pizza|Thin slices on Seventh Avenue|nonna maria
+Kesté|i|2|pizza|Neapolitan pizza|margherita
+Suprema Provisions|i|2|italian|Italian small plates|
+Jajaja|l|2|mexican,vegan|Plant-based Mexican food|nachos, tacos
+Casa La Femme|m|3|egyptian|Egyptian dishes in tented booths|tagine
+Mémé Mediterranean|m|2|mediterranean,moroccan|Mediterranean plates on a corner|shakshuka
+Snack Taverna|m|2|greek|Modern Greek small plates|keftedes
+Galanga|a|2|thai|Thai cooking|
+Mitsuru|a|4|japanese,sushi|Japanese cooking|
+Bar Bête|f|3|french|French cooking|
+The Otheroom|b|2|wine bar,bar|Wine and beer by candlelight|wine
+Vin Sur Vingt|f|2|french,wine bar|French wine with cheese plates|croque, cheese
+Wild Cherry|f|3|american,bistro|A supper-club-style dining room|burger
+The Golden Swan|f|3|american|Cooking in a historic townhouse|
+Chez Nous|f|3|french|A French hotel dining room|
+Moody Tongue|a|4|japanese,sushi,beer|Beer paired with omakase|omakase
+Kubeh|m|2|middle eastern|Kubeh dumplings in bright broths|kubeh, hummus
+## Greenwich Village 10012 10011 10003
+Blue Hill|u|4|american,farm to table|A farm-driven set menu near Washington Square|
+Babbo|i|4|italian|Bold Italian cooking in a townhouse|beef cheek ravioli, mint love letters
+Lupa|i|3|italian,roman|Roman trattoria food|bavette cacio e pepe, ricotta gnocchi
+Otto|i|2|italian,pizza|Pizza|
+Arturo's|i|2|pizza,italian,jazz|Coal-oven pizza with live jazz|coal oven pizza
+Bleecker Street Bar|b|1|bar|Pool, darts and beer|beer
+Caffe Reggio|c|1|cafe,italian|A cafe from 1927 with its old espresso machine|cappuccino, tiramisu
+Dante|b|3|cocktails,italian,cafe|A century-old cafe turned negroni bar|negroni, garibaldi
+Mermaid Oyster Bar|u|3|seafood|Oysters and lobster rolls|lobster roll
+Saigon Shack|a|1|vietnamese|Big bowls of pho for students|pho, banh mi
+The Uncommons|c|1|cafe,board games|Coffee, beer and a wall of board games|coffee
+Artichoke Pizza|i|1|pizza|Creamy artichoke slices|artichoke
+Joe Coffee|c|1|coffee|Reliable espresso|espresso
+Stumptown Coffee Roasters|c|1|coffee|Strong coffee in a handsome corner room|cold brew
+La Lanterna di Vittorio|i|2|italian,pizza|A garden cafe with a fireplace|pizza
+Olive Tree Cafe|m|2|middle eastern|Falafel above the Comedy Cellar|falafel
+Comedy Cellar|b|2|bar|Comedy with food|
+Peacefood Cafe|u|2|vegan,bakery|Vegan comfort food and cakes|chickpea fries, cupcake
+Red Bamboo|u|1|vegan|Vegan soul food|buffalo wings
+NY Dosas|a|1|indian,vegan|Dosas from a cart in the park|dosa
+Quality Eats|u|3|steakhouse|Steaks without the steakhouse price|hanger steak, bacon
+Strip House|u|4|steakhouse|Steaks in a deep red room|strip steak, goose fat potatoes
+Knickerbocker Bar & Grill|u|3|steakhouse,american|T-bones and jazz near the square|t-bone
+Gotham|u|4|american|A grand downtown dining room|
+Gene's|i|2|italian|Old-school Italian since 1919|veal, chicken
+Da Andrea|i|2|italian|Emilian pasta at neighborhood prices|pappardelle, tigelle
+Loring Place|u|3|american,vegetarian-friendly|Seasonal cooking with strong vegetables|pizza, baked ricotta
+Nix|u|3|vegetarian|Vegetarian cooking|
+Bar Jamon|m|3|spanish,wine bar|Ham and sherry at a small counter|jamon
+Casa Mono|m|4|spanish,tapas|Catalan small plates with an open kitchen|duck egg, bone marrow
+Boucherie|f|3|french,steakhouse|A large French brasserie|steak frites, onion soup
+La Pecora Bianca|i|2|italian,brunch|Bright pasta and whipped ricotta|whipped ricotta, gramigna
+Num Pang|a|1|cambodian,sandwiches|Cambodian sandwiches|sandwich
+Dos Toros|l|1|mexican|Bay Area burritos|burrito
+Tacombi|l|1|mexican,tacos|Tacos served from a VW bus|baja fish, tacos
+Cuba|l|2|cuban|Cuban food with live music|ropa vieja, mojito
+Negril Village|l|3|jamaican,caribbean|Dressed-up Jamaican cooking|jerk chicken
+Vegetarian Dim Sum House|a|1|chinese|Dim sum|
+By Chloe|u|1|vegan|Vegan burgers|burger
+Sweetgreen|u|1|salads|Salads|salad
+Ikinari Steak|u|2|steak|Steak|
+Amelie|f|2|french,wine bar|A red-lit wine bar with a generous happy hour|wine flight, cheese
+Vol de Nuit|b|2|beer bar,belgian|Belgian beer in a hidden courtyard|mussels, frites
+124 Old Rabbit Club|b|2|beer bar|Rare beers behind a heavy door|beer
+The Up & Up|b|3|cocktails|An underground cocktail bar|cocktail
+Blue Ribbon Sushi|a|3|japanese,sushi|Fish from two oceans, late into the night|sushi
+Tomoe Sushi|a|2|japanese,sushi|Large cuts of sushi|sushi
+Kochi|a|4|korean|Korean skewers|
+Uluh|a|2|chinese,sichuan|Sichuan cooking|
+Jane|u|2|american,brunch|A dependable brunch address|benedict, burger
+Sant Ambroeus|i|3|italian,cafe|Milanese cafe with pastries and pasta|cappuccino, princess cake
+Citizens of Chelsea|u|2|brunch,australian|Australian-style brunch|avocado toast
+Llama San|l|4|peruvian,japanese|Peruvian-Japanese tasting plates|ceviche, duck
+Llamita|l|2|peruvian|Peruvian sandwiches|
+Cotenna|i|2|italian,pasta|A tiny pasta and wine bar|pasta
+Emmett's|i|2|pizza|Chicago deep-dish pizza in New York|deep dish
+Emmett's on Grove|i|2|pizza|Thin tavern-style pizza|tavern pizza, burger
+Song' E Napule|i|2|pizza,italian|Small room, true Neapolitan pizza|pizza
+Numero 28|i|2|pizza|Long Roman-style pies|pizza
+Mamoun's Falafel MacDougal|m|1|falafel|Falafel|
+Shuka|m|2|mediterranean|Eastern Mediterranean plates and dips|shakshuka, hummus
+Shukette|m|3|middle eastern|Breads, dips and charcoal grill at a counter|fish in a cage, rip bread
+Cha Cha Matcha|c|1|matcha,cafe|Matcha drinks in a pink room|matcha
+Matchaful|c|1|matcha,cafe|Ceremonial matcha drinks|matcha
+Breads Bakery|c|1|bakery,israeli|Chocolate babka and rugelach|chocolate babka, rugelach
+Dominique Ansel Workshop|c|2|bakery,french|Croissants at a pastry counter|croissant
+Mille-Feuille Bakery|c|1|bakery,french|French pastries by the university|mille-feuille, croissant
+Spot Dessert|c|1|dessert|Desserts|
+Amorino Gelato|c|1|gelato|Gelato shaped like a flower|gelato
+Venchi|c|2|gelato,chocolate|Italian chocolate and gelato|gelato, chocolate
+Sullivan Street Tea & Spice|c|1|tea|Tea|
+Big Gay Ice Cream|c|1|ice cream|Soft serve with a sense of humor|salty pimp
+The Little Owl Venue|u|3|american|Events|
+Porteno|l|3|argentine|Grill|
+Carroll Place|i|2|italian,bar|Pizza and wine in a tavern|pizza
+Wicked Willy's|b|1|bar|A student bar with beer pong|beer
+## SoHo 10012 10013
+Fanelli Cafe|b|2|bar,american|A corner saloon from 1847 with a good burger|burger
+Ear Inn|b|2|pub,american|A 19th-century riverside pub|burger, shepherd's pie
+Lure Fishbar|u|3|seafood,sushi|Seafood in a room like a yacht|lobster roll, burger
+Blue Ribbon Brasserie|f|3|american,french|Late-night oysters, marrow and fried chicken|bone marrow, fried chicken
+La Esquina|l|2|mexican|A taqueria with a hidden brasserie below|tacos, elote
+Cafe Habana|l|2|cuban,mexican|Grilled corn and Cuban sandwiches|grilled corn, cuban sandwich
+Altro Paradiso|i|3|italian|Light, precise Italian cooking|malfatti, fennel salad
+King|f|3|french,italian|A short daily menu from southern France and Italy|panisse
+Charlie Bird|i|3|italian,american|Italian-leaning plates with a hip-hop soundtrack|farro salad, razor clams
+Pasquale Jones|i|3|italian,pizza|Clam pie from a wood oven|clam pie
+Sadelle's|u|3|brunch,bagels,jewish|Towers of bagels and smoked fish|bagel tower, sticky bun
+The Dutch|u|3|american|Oysters and fried chicken on a SoHo corner|oysters, fried chicken
+Aquagrill|u|3|seafood|Seafood|
+Boqueria|m|2|spanish,tapas|Barcelona-style tapas|paella, patatas bravas
+Ladurée|c|2|french,tea,macarons|Macarons with a garden|macarons
+Felix|f|2|french|French bistro|
+Le Coucou|f|4|french|Grand French cooking under chandeliers|quenelle, rabbit
+Cipriani Downtown|i|4|italian|Bellinis and people-watching|bellini, carpaccio
+Galli|i|2|italian|Italian comfort food|
+Piccola Cucina|i|2|italian,sicilian|Sicilian cooking at close quarters|arancini, pasta alla norma
+San Carlo Osteria Piemonte|i|3|italian,piedmontese|Dishes from Turin|agnolotti, vitello tonnato
+Pepe Rosso|i|1|italian|Quick pasta|
+Kesté Fulton|i|2|pizza|Pizza|
+Ben's Pizzeria|i|1|pizza|A classic SoHo slice shop|pizza
+Nickel & Diner|u|2|diner|A modern diner|pancakes, burger
+Hampton Chutney Co.|a|1|indian|Dosas with modern fillings|dosa
+Baz Bagel|u|2|bagels,jewish|Hand-rolled bagels in a pastel diner|bagel, latke
+Happy Bones|c|1|coffee|New Zealand-style coffee|flat white
+Gasoline Alley Coffee|c|1|coffee|A quick espresso stop|espresso
+Vesuvio Bakery|c|1|bakery,italian|An old green storefront, now baking again|sandwich
+Balthazar Bakery|c|1|bakery,french|Bread and pastries from next door to the brasserie|croissant, baguette
+Once Upon a Tart|c|1|bakery|Tarts and sandwiches|tart
+MarieBelle|c|2|chocolate,cafe|Painted chocolates and thick hot chocolate|hot chocolate
+Harney & Sons|c|1|tea|A tea shop with a tasting counter|tea
+Pi Bakerie|c|1|greek,bakery|Greek pies and pastries|spanakopita, baklava
+Ruby's Cafe|u|2|australian,burgers|Australian burgers and bowls|bronte burger
+Two Hands|u|2|australian,brunch|Bright Australian all-day plates|avocado toast, ricotta hotcakes
+Banter|u|2|australian,brunch|Australian brunch|big brekky
+Shuko|a|4|japanese,sushi|Sushi and kaiseki with a downtown mood|omakase
+Omen Azen|a|3|japanese|Kyoto-style cooking and udon|omen udon
+Blue Ribbon Sushi SoHo|a|3|japanese,sushi|Late-night sushi|sushi
+Hirohisa|a|4|japanese|A serene kappo counter|
+Kappo Masa|a|4|japanese|Japanese|
+Aska|u|4|nordic|Nordic|
+Jean's|u|3|american|Farm cooking above a nightclub|burger
+Crosby Bar|u|3|british,hotel|Afternoon tea in a colorful hotel|afternoon tea
+Pegu Club|b|3|cocktails|Cocktails|
+Temple Bar|b|3|cocktails|A dark, glamorous martini bar|martini
+Jimmy at the James|b|3|rooftop bar,cocktails|A rooftop with skyline views|cocktail
+Milady's|b|2|cocktails,bar|A revived dive with serious drinks|appletini
+Toad Hall|b|1|bar|A friendly pub with a pool table|beer
+Broome Street Bar|b|2|bar,american|Burgers on pita in an old tavern|burger
+Dos Caminos|l|2|mexican|Guacamole and margaritas|guacamole
+Kiki de Montparnasse|f|3|french|French|
+Sartiano's|i|4|italian|Clubby Italian with a caviar cannoli|caviar cannoli
+Principe|i|4|italian,seafood|Italian seafood|crudo
+Bistrot Ha|f|3|french,vietnamese|A French-Vietnamese bistro|
+Manuela|u|3|american,southern|American cooking surrounded by art|cream biscuits
+Raku SoHo|a|2|japanese,udon|Udon in a calm room|udon
+Coco Pazzo|i|3|italian|Tuscan cooking|
+Osteria Morini|i|3|italian|Emilia-Romagna cooking|cappelletti, polpettine
+Torrisi Bar|i|4|italian|Italian|
+The Crosby Street Hotel|u|3|british|Hotel|
+Rintintin|f|2|mediterranean|Mediterranean plates|
+Shoo Shoo|m|2|israeli,mediterranean|Israeli plates with a pretty patio|shakshuka
+12 Chairs Cafe|m|2|israeli,brunch|Israeli cafe food all day|shakshuka, hummus
+Jack's Wife Freda SoHo|m|2|mediterranean|Brunch|
+## Nolita 10012 10013
+Balaboosta|m|3|israeli,mediterranean|Israeli home cooking|hummus, chicken under a brick
+Cafe Gitane|f|2|french,moroccan|Avocado toast and couscous with the fashion crowd|avocado toast, couscous
+Peasant|i|3|italian|Everything cooked over a wood fire|porchetta, octopus
+Emilio's Ballato|i|3|italian|Red-sauce cooking with a star following|veal parm, meatballs
+Parm|i|2|italian,sandwiches|Italian-American hero sandwiches|chicken parm, meatball
+Rubirosa Supper|i|2|pizza|Pizza|
+Musket Room|u|4|american,new zealand|A refined tasting menu with global touches|
+Oxalis|f|3|french|French|
+Public|u|3|australian|Cooking|
+Ruby's|u|2|australian,burgers|A small Australian burger cafe|bronte burger
+Tacombi Nolita|l|1|mexican,tacos|Tacos in a garage with a VW bus|fish taco, corn esquites
+Taim Nolita|m|1|israeli|Falafel|falafel
+Lovely Day|a|2|thai|Easy Thai food on a pretty corner|pad see ew, ginger chicken
+Uncle Boons|a|2|thai|Thai|
+Gimme! Coffee|c|1|coffee|An old neighborhood coffee bar|espresso
+Cafe Integral|c|1|coffee|Nicaraguan coffee|espresso
+Little Cupcake Bakeshop|c|1|bakery,cupcakes|Layer cakes and cupcakes|brooklyn blackout, cupcakes
+Eileen's Special Cheesecake|c|1|bakery,cheesecake|Light, individual cheesecakes|cheesecake
+Ferrara Bakery|c|1|italian,bakery|Italian pastries since 1892|cannoli, sfogliatelle
+Caffe Roma|c|1|italian,bakery|An old Little Italy pastry shop|cannoli
+Rice to Riches|c|1|dessert|A shop that only serves rice pudding|rice pudding
+Milk & Cream Cereal Bar|c|1|ice cream|Cereal ice cream|
+Di Palo's|i|2|italian,cheese,deli|An Italian cheese shop run by one family since 1925|parmigiano, porchetta
+Alleva Dairy|i|1|italian,cheese|Cheese|
+Parisi Bakery|i|1|italian,sandwiches|A towering sandwich called the Dennis|the dennis
+Da Nico|i|2|italian|Italian with a back garden|
+Umberto's Clam House|i|2|italian,seafood|Clams in Little Italy|clams
+Gelso & Grand|i|2|italian|Italian on a busy corner|pizza
+Margherita NYC|i|2|italian,pizza|Pizza|pizza
+Sofia's of Little Italy|i|2|italian|A Mulberry Street trattoria|
+La Mela|i|2|italian|Family-style set menus|
+Lombardi's Coal Oven|i|2|pizza|Pizza|
+Champion Pizza|i|1|pizza|Slices|pizza
+Mother's Ruin|b|2|cocktails,bar|A boisterous bar with a slushie machine|slushie, burger
+Sweet & Vicious|b|2|bar|A bar with a back garden|margarita
+Spring Lounge|b|1|bar|A corner dive with stuffed sharks|beer
+Tom & Jerry's|b|2|bar|An easygoing bar for groups|beer
+Pinkerton Wine Bar|b|2|wine bar|Wine|
+The Butcher's Daughter|u|2|vegetarian,brunch|A bright plant-based cafe|avocado toast, pancakes
+De Maria|u|2|american,cafe|All-day cafe|
+Seamore's|u|2|seafood|Sustainable fish made simple|fish tacos
+Chef's Club|f|4|french|Chefs|
+Wayan|a|3|indonesian,french|French-Indonesian cooking|satay, lobster noodles
+Ma-dé|a|3|indonesian,seafood|Southeast Asian seafood|
+Banh Mi Co Ut|a|1|vietnamese|Banh mi|banh mi
+Pho Bang|a|1|vietnamese|Plain, quick bowls of pho|pho
+Thai Diner Take|a|2|thai|Thai|
+Aunt Jake's|i|2|italian,pasta|Choose your pasta and sauce|pasta
+Prince Street Slices|i|1|pizza|Pizza|
+Bar Bruno|b|2|bar|Bar|
+## NoHo 10012 10003
+Il Buco|i|4|mediterranean,italian|Candlelit Mediterranean cooking among antiques|octopus, pasta
+Il Buco Alimentari & Vineria|i|3|italian,bakery|Porchetta, pasta and house bread|porchetta, short rib
+Bohemian|a|4|japanese|A referral-only room behind a butcher|
+Bondst|a|4|japanese,sushi|Sleek sushi on Bond Street|sushi
+Indochine|a|3|vietnamese,french|French-Vietnamese dishes under banana leaves since 1984|rouleaux, amok cambodgien
+Lafayette|f|3|french,bakery|A grand corner cafe with the Supreme croissant|the supreme, steak frites
+Atla|l|3|mexican|Relaxed modern Mexican all day|fish milanesa, chia
+Fish Cheeks Bond|a|2|thai|Thai|
+Great Jones Cafe|u|2|southern|Southern|
+Great Jones Distilling|b|3|cocktails,distillery|Whiskey made on Broadway|whiskey
+Bar Moga|b|3|cocktails,japanese|Japanese cocktails and omurice|omurice
+Hecho en Dumbo|l|2|mexican|Mexican|
+Saxon + Parole|u|3|american|American|
+Gemma|i|3|italian|An Italian hotel restaurant|pizza, pasta
+Ballato's|i|3|italian|Italian|
+Two Boots|i|1|pizza|Cajun-Italian slices|pizza
+Bianca|i|2|italian|Emilian food at gentle prices|lasagna, gnocco
+Aroma|i|2|italian|Wine bar|
+Von|b|2|bar,wine bar|Candles, wine and a basement|wine
+Swift Hibernian Lounge|b|2|irish,pub|A traditional Irish pub|guinness
+Think Coffee|c|1|coffee|Student-friendly coffee|coffee
+Noho Star|u|2|american|American|
+Jac's on Bond|b|3|cocktails,bar|A townhouse bar with a pool table|cocktail
+The Nines|b|4|piano bar,cocktails|Martinis and piano in a red room|martini, baked potato
+ACME|b|3|bar,american|Bar with a club below|
+Hasalon|m|4|israeli|A party with a menu|

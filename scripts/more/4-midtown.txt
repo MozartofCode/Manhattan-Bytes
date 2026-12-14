@@ -1,0 +1,398 @@
+## Flatiron 10010 10003 10011
+Eleven Madison Park|u|4|american,fine dining|A grand tasting menu on Madison Square Park|
+Eataly Flatiron|i|2|italian,food hall|A huge Italian market with counters|pizza, pasta
+ABC Kitchen|u|3|american,farm to table|Bright seasonal plates inside a furniture store|pretzel calamari, crab toast
+ABCV|u|3|vegetarian|Vegetable cooking all day|dosa, green chickpea hummus
+ABC Cocina|l|3|latin|Latin small plates|guacamole, arroz con pollo
+Union Square Cafe|u|4|american,italian|Warm service and Italian-leaning American food|ricotta gnocchi, tuna burger
+Gramercy Farmer & the Fish|u|3|seafood|Fish and farm vegetables|oysters
+Rezdôra|i|3|italian|Handmade pasta from Emilia-Romagna|grandma walking through forest, uovo raviolo
+Hawksmoor|u|4|steakhouse,british|British steakhouse in a vaulted hall|steak, sticky toffee pudding
+The Clocktower|u|4|british|British|
+Cosme Bar|l|4|mexican|Mexican|
+Sugarfish|a|3|japanese,sushi|Set sushi menus on warm rice|trust me
+KazuNori|a|2|japanese,sushi|Hand rolls in quick sets|hand roll
+Bondi Sushi|a|2|japanese,sushi|Simple sushi sets|
+Barn Joo|a|2|korean,barbecue|Korean barbecue with a bar|
+Hanjan|a|2|korean|Korean|
+Atoboy|a|3|korean|Modern Korean banchan-style courses|fried chicken
+Cote Bar Undercote|b|3|cocktails|Cocktails beneath Cote|
+Sona|a|3|indian|Indian|
+Junoon|a|4|indian|Polished Indian dining|
+Gupshup|a|2|indian|Indian food with Bombay flair|
+Baodega|a|2|chinese,shanghainese|Soup dumplings|soup dumplings
+Hao Noodle|a|2|chinese,noodles|Chinese regional noodles|
+Dos Caminos Park|l|2|mexican|Guacamole|guacamole
+Javelina|l|2|tex-mex|Queso and fajitas|queso, fajitas
+Casa Neta|l|2|mexican|Mezcal and Oaxacan plates|
+Tacombi Flatiron|l|1|mexican|Tacos|
+Trattoria Trecolori|i|2|italian|Italian|
+Giorgio's of Gramercy|u|2|american|American|
+Markette|u|3|caribbean|American|
+Almond|f|3|french,american|A lively bistro|
+Le Petit Parisien|f|1|french,sandwiches|Baguette sandwiches|
+Lysée|c|3|korean,french,dessert|Korean-French pastries treated like jewels|lysée, corn
+Milk Bar|c|1|bakery,dessert|Cereal milk soft serve and layer cakes|cereal milk, birthday cake
+Angelina Paris|c|2|french,tea|Parisian tearoom hot chocolate|hot chocolate, mont-blanc
+Maman NoMad|c|1|cafe|Cafe|
+Bo's Bagels Flatiron|u|1|bagels|Bagels|
+Eisenberg's|u|1|deli|Deli|
+Mel's Burger Bar|u|2|burgers|Burgers|
+Schnipper's|u|1|burgers|Burgers|
+Hill Country Barbecue Market|u|2|barbecue,texas|Texas brisket by the pound with live music|brisket, jalapeno cheddar sausage
+Blue Smoke|u|2|barbecue|Barbecue|
+Outback|u|2|steakhouse|Steak|
+Flatiron Room|b|3|whiskey,jazz|Whiskey and live music|whiskey
+Patent Pending|b|3|cocktails,speakeasy|A hidden bar behind a coffee shop|cocktail
+Dear Irving|b|3|cocktails|Cocktails by period room|cocktail
+Old Town Bar|b|2|bar,pub|A high-ceilinged bar from 1892|burger
+Heartland Brewery|b|2|brewery|Beer|beer
+Lillie's Victorian Establishment|b|2|bar,british|An ornate Victorian bar|fish and chips
+Society Cafe|u|3|american|American|
+The Smith|u|2|american,brunch|A lively brasserie for groups|mac and cheese, burger
+Tarallucci e Vino|i|2|italian,cafe|Espresso by day, wine by night|cappuccino
+Devoción|c|1|coffee,colombian|Very fresh Colombian coffee|coffee
+City Bakery|c|1|bakery|Bakery|
+Breads Union Square|c|1|bakery|Babka|babka
+Max Brenner|c|2|dessert,chocolate|Chocolate everything|hot chocolate, chocolate pizza
+5 Napkin Burger|u|2|burgers|Burgers|burger
+Rosa Mexicano|l|3|mexican|Tableside guacamole|guacamole
+Bocce|i|2|pizza,italian|Pizza and bocce in the square|pizza
+Laut|a|2|malaysian,singaporean|Malaysian and Singaporean noodles|laksa, roti canai
+Laut Singapura|a|2|singaporean|Singaporean hawker food|laksa
+Boucherie Union Square|f|3|french|Big French brasserie|steak frites
+Daily Provisions Union Square|u|1|cafe|Crullers|cruller
+Kazu Nori Flatiron|a|2|japanese|Hand rolls|
+Scampi Flatiron|i|3|italian,seafood|Southern Italian seafood|scampi
+Sagaponack|u|2|seafood|Seafood|
+Basta Pasta|i|3|italian,japanese|Italian food with a Japanese accent|spaghetti parmesan wheel
+Da Claudio|i|3|italian|Italian|
+Nur|m|3|israeli|Middle Eastern|
+Mari Vanna|u|3|russian|Russian home cooking in a grandmother's living room|pelmeni, borscht
+Bar Vetro|i|2|italian|Italian|
+Zero Otto Nove|i|3|italian,pizza|Salerno-style pizza and pasta|pizza, baked pasta
+Crema|l|3|mexican|Mexican|
+Cafe Medi|m|3|mediterranean|Mediterranean|
+Planta Queen|a|2|vegan,asian|Plant-based pan-Asian|
+## Gramercy 10010 10003 10016
+Maialino|i|3|italian,roman|Roman cooking by Gramercy Park|maialino al forno, cacio e pepe
+Pete's Tavern|b|2|pub,italian|A tavern from the 1860s with literary lore|burger
+Friend of a Farmer|u|2|american,brunch|Country cooking in a cabin-like room|pancakes, pot pie
+Ess-a-Bagel|u|1|bagels,jewish|Big, hand-rolled bagels|bagel, whitefish
+Barney Gramercy|u|2|deli|Deli|
+Dhaba|a|2|indian|Punjabi cooking in Curry Hill|chaat, curry
+Pongal|a|1|indian,vegetarian,kosher|Kosher South Indian vegetarian|dosa
+Saravanaa Bhavan|a|1|indian,vegetarian|A South Indian vegetarian favorite|dosa, idli
+Tiffin Wallah|a|1|indian,vegetarian|A vegetarian lunch buffet|dosa
+Haandi|a|1|pakistani,indian|Late-night steam-table curry|
+Kalustyan's|m|1|indian,middle eastern|A spice emporium with a deli upstairs|mujadara
+Sahib|a|2|indian|North Indian cooking|
+Bhatti Indian Grill|a|2|indian|Indian grill|kebab
+Kailash Parbat|a|1|indian,vegetarian|Sindhi snacks and chaat|chaat
+Vatan|a|2|indian,vegetarian|A Gujarati feast in a village set|
+Jaiya|a|2|thai|Thai with real heat|pad thai
+Pippali|a|2|indian|Regional Indian|
+Ponty Bistro|f|2|french,senegalese|French-Senegalese cooking|
+Yama|a|2|japanese,sushi|Big cuts of sushi|sushi
+Zenkichi|a|3|japanese|Japanese|
+Sarge's Delicatessen & Diner|u|2|jewish,deli|Pastrami and matzo ball soup late at night|pastrami, matzo ball soup
+2nd Ave Deli|u|2|jewish,deli,kosher|Kosher pastrami and free gribenes|pastrami, matzo ball soup
+Penelope|u|2|brunch,american|Homey brunch|french toast
+Park Avenue Tavern|b|2|bar|Bar|
+The Gander|u|3|american|American|
+Posto|i|2|pizza|Very thin crust pizza|thin crust pizza, shroomtown
+Joe Junior|u|1|diner,burgers|A coffee shop with a beloved burger|burger
+Gramercy Kitchen|u|2|diner|Diner|
+Lamalo|m|3|middle eastern|Laffa bread and dips|laffa
+Novita|i|3|italian|Northern Italian|
+Bar Jamón|m|3|spanish|Sherry and ham next to Casa Mono|jamon
+Paul & Jimmy's|i|3|italian|Family-run Italian since 1950|
+Javaholic|c|1|coffee|Coffee|
+Irving Farm Gramercy|c|1|coffee,cafe|A townhouse coffee shop|espresso
+Molly's Pub & Shebeen|b|2|irish,pub|Sawdust, a fire and a burger|burger, shepherd's pie
+Rolf's|u|3|german,bar|Famous for its Christmas decorations|schnitzel
+Paddy Maguire's|b|1|irish,pub|An Irish pub|guinness
+Ootoya Gramercy|a|2|japanese|Japanese set meals|
+Hane Sushi|a|3|japanese|Sushi|sushi
+Upland|u|3|californian,italian|Californian-Italian cooking|bucatini cacio e pepe, pizza
+Chote Nawab|a|2|indian|Kebabs and curries|kebab, biryani
+Ravagh Persian Grill|m|2|persian|Persian kebabs and rice|kebab
+Turkish Kitchen|m|2|turkish|A red-walled Turkish dining room|lamb
+Noreetuh|a|3|hawaiian|Hawaiian|
+Gyu-Kaku|a|2|japanese,barbecue|Grill your own beef|yakiniku
+L'Express|f|2|french,bistro|A French bistro that keeps late hours|steak frites
+Casa Mono Gramercy|m|4|spanish|Tapas|
+Los Tacos|l|1|mexican|Tacos|
+Veselka Grand|u|1|ukrainian|Pierogi|
+Tsubame|a|4|japanese|Japanese|
+## NoMad 10001 10016 10010
+The NoMad Library|b|3|bar|Bar|
+Ilili|m|3|lebanese,mediterranean|Lebanese mezze in a striking cedar room|brussels sprouts, hummus
+Marta|i|3|italian,pizza|Crackling thin Roman pizza|pizza, meatballs
+The Breslin|b|3|gastropub|Pub|
+Milu|a|1|chinese|Chinese rice bowls|chili crisp chicken, duck
+Hillstone|u|3|american|Spinach dip and ribs, done precisely|spinach dip, french dip
+Cafe Chelsea|f|3|french,bistro|A French bistro in the Chelsea Hotel|steak frites
+Antoya|a|3|korean,barbecue|Korean barbecue|
+Oscar Wilde|b|2|bar,irish|A lavish bar with a very long counter|fish and chips
+230 Fifth|b|2|rooftop bar|A rooftop facing the Empire State Building|cocktail
+Sweetcatch Poke|a|1|poke|Poke|
+Tipsy Scoop|c|1|ice cream,cocktails|Ice cream made with liquor|ice cream
+The Little Beet Table|u|3|american,gluten-free|Gluten-free cooking|
+Bourke Street Bakery|c|1|australian,bakery|Australian sausage rolls and ginger tarts|sausage roll, ginger brulee tart
+Dōmodomo|a|3|japanese|Hand rolls|
+Scarpetta|i|4|italian|Famously simple spaghetti|spaghetti tomato and basil, polenta
+Koloman|f|4|austrian,french|Viennese and French cooking|schnitzel, soufflé
+Oscar's|u|2|american|American|
+HanGawi|a|3|korean,vegetarian|Shoes off for serene vegetarian Korean|
+Nonono|a|2|japanese,yakitori|Yakitori and Japanese comfort plates|yakitori
+Dear Irving on Hudson Nomad|b|3|bar|Bar|
+La Pecora Bianca NoMad|i|2|italian|Pasta and whipped ricotta|whipped ricotta
+Rosemary's East|i|2|italian|Italian|
+Black Barn|u|3|american|Barn-like American cooking|
+Merakia|m|3|greek,steakhouse|Greek grill|
+Penthouse Jimmy|b|3|bar|Bar|
+Ninety Five|u|1|cafe|Cafe|
+## Koreatown 10001 10016 10018
+Cho Dang Gol|a|2|korean|Fresh tofu and Korean home cooking|tofu
+Jongro BBQ|a|2|korean,barbecue|Barbecue in a retro Seoul setting|brisket, pork belly
+Kang Ho Dong Baekjeong|a|3|korean,barbecue|Barbecue with corn cheese around the grill|pork belly, corn cheese
+New Wonjo|a|2|korean,barbecue|Charcoal barbecue at any hour|galbi
+miss KOREA BBQ|a|2|korean,barbecue|Round-the-clock Korean barbecue|
+Gopchang Story|a|2|korean,barbecue|Grilled intestines and beef|gopchang
+Woorijip|a|1|korean,quick|Korean food by the tray|kimbap
+Food Gallery 32|a|1|korean,food hall|A three-floor Korean food court|
+Take31|a|2|korean,bar|Korean small plates and drinks|
+Hojokban|a|3|korean|Playful Korean dishes from Seoul|
+Okdongsik|a|2|korean|Clear pork soup at a tiny counter|dweji gomtang, mandu
+Mandoo Bar|a|1|korean,dumplings|Dumplings made in the window|mandoo
+The Kunjip|a|2|korean|All-day Korean classics|
+Pelicana Chicken|a|1|korean,fried chicken|Korean fried chicken|fried chicken
+Turntable Chicken Jazz|a|2|korean,fried chicken,bar|Fried chicken among vinyl records|fried chicken
+Samwoojung|a|2|korean|Korean bulgogi|bulgogi
+Grace Street Coffee|c|1|korean,dessert,coffee|Shaved snow and filled doughnuts|shaved snow, ho-dduk
+Besfren|c|1|korean,dessert|Matcha croissants and soft serve|matcha croissant
+Keki|c|1|bakery|Cakes|
+Tous Les Jours|c|1|korean,bakery|A Korean-French bakery chain|bread
+Paris Baguette|c|1|korean,bakery|Soft breads and cream cakes|
+Udon Lab|a|2|japanese,udon|Udon|udon
+Yoon Haeundae Galbi|a|3|korean,barbecue|Busan-style short ribs on a domed grill|short ribs, potato noodles
+Love Korean BBQ|a|2|korean,barbecue|Barbecue|
+Osamil|a|2|korean,bar|Korean gastropub|
+Barn Joo 35|a|2|korean|Korean barbecue|
+Seoul Garden|a|2|korean|Tofu stews|
+Ichiran|a|2|japanese,ramen|Solo ramen booths|tonkotsu ramen
+Arirang|a|1|korean,noodles|Knife-cut noodle and dough-flake soups|kalgooksoo
+Hangawon|a|2|korean|Korean|
+## Midtown 10017 10018 10019 10020 10022 10036 10016 10001 10110 10111 10112 10118 10119 10152 10153 10154 10166 10170 10172 10173
+The Modern|u|4|american,french|Fine dining overlooking MoMA's sculpture garden|
+Aquavit|u|4|nordic,scandinavian|Refined Nordic cooking|
+Gabriel Kreuther|f|4|french,alsatian|Alsatian-French luxury by Bryant Park|tarte flambée, sturgeon
+Le Pavillon|f|4|french,seafood|Daniel Boulud's light-filled seafood room|
+La Grenouille|f|4|french|French|
+Benoit|f|3|french,bistro|Alain Ducasse's bistro|cassoulet, roast chicken
+Marea|i|4|italian,seafood|Italian seafood and lavish pasta|fusilli, crudo
+Casa Lever|i|4|italian|Milanese food beneath Warhols|
+Avra Madison|m|4|greek,seafood|Whole fish on ice|grilled fish
+Avra Estiatorio|m|4|greek,seafood|Whole fish on ice|grilled fish
+Estiatorio Milos|m|4|greek,seafood|Pristine Greek seafood|milos special, grilled fish
+Nerai|m|4|greek|Modern Greek|octopus
+Uncle Jack's Steakhouse|u|4|steakhouse|Steaks|porterhouse
+Smith & Wollensky|u|4|steakhouse|A green-and-white steakhouse landmark|sirloin, split pea soup
+Sparks Steak House|u|4|steakhouse|Classic steaks and a serious wine cellar|prime sirloin
+The Palm|u|4|steakhouse|Steaks|
+Wolfgang's Steakhouse|u|4|steakhouse|Dry-aged porterhouse under tiled vaults|porterhouse
+Ben & Jack's Steak House|u|4|steakhouse|Dry-aged porterhouse|porterhouse
+Quality Meats|u|4|steakhouse|A modern steakhouse with industrial looks|steak, corn crème brûlée
+Quality Italian|i|4|italian,steakhouse|An Italian-American steakhouse|chicken parm pizza
+Del Frisco's Double Eagle|u|4|steakhouse|Power-lunch steaks|steak
+Bobby Van's|u|4|steakhouse|Steaks|porterhouse
+Capital Grille|u|4|steakhouse|Dry-aged steaks|steak
+Benjamin Steakhouse|u|4|steakhouse|Porterhouse beneath a tall fireplace|porterhouse
+Empire Steak House|u|4|steakhouse|Porterhouse|porterhouse
+P.J. Clarke's|u|2|burgers,bar,american|A saloon since 1884|cadillac burger
+The Grill|u|4|american|Mid-century power dining in the Seagram Building|pasta a la presse, prime rib
+The Pool|u|4|seafood|Seafood|
+The Lobster Club|a|3|japanese|Japanese|
+The Polo Bar|u|4|american|Ralph Lauren's clubby dining room|burger, corned beef
+21 Club|u|4|american|American|
+Ai Fiori|i|4|italian|Riviera cooking in a hotel|agnolotti
+Oceana|u|4|seafood|Seafood in a grand room|
+Ocean Prime|u|4|seafood,steakhouse|Seafood and steaks|
+Limani|m|4|greek,seafood|Greek seafood by Rockefeller Center|
+Lodi|i|3|italian,cafe|A Milanese-style cafe in Rockefeller Center|
+Le Rock|f|4|french,brasserie|An art deco French brasserie|steak au poivre, bison
+Jupiter|i|3|italian,pasta|Pasta by the Rockefeller rink|pasta
+Naro|a|4|korean|Modern Korean at Rockefeller Center|
+Ace's Pizza|i|2|pizza|Detroit-style slices at Rockefeller Center|pizza
+Five Acres|u|3|american|American at the rink|
+Pebble Bar|b|3|cocktails,bar|A townhouse bar by Radio City|
+Rainbow Room|u|4|american|American|
+NAYA|m|1|lebanese|Lebanese bowls and wraps|shawarma
+Urbanspace Vanderbilt|u|1|food hall|A food hall by Grand Central|
+Urban Hawker|a|2|singaporean,food hall|A Singapore-style hawker center|chicken rice, laksa
+Ess-a-Bagel Midtown|u|1|bagels|Giant bagels|bagel
+H&H Midtown Bagels East|u|1|bagels|Bagels|
+Liberty Bagels|u|1|bagels|Rainbow bagels and classics|rainbow bagel
+Best Bagel & Coffee|u|1|bagels|Fresh bagels near Penn Station|bagel
+Utopia Bagels|u|1|bagels|A Queens bagel name in Midtown|bagel
+Pick A Bagel|u|1|bagels|Big bagels|bagel
+Zucker's Bagels Grand Central|u|1|bagels|Hand-rolled bagels|bagel
+Brooklyn Diner|u|2|american,diner|A dressed-up diner|chicken pot pie, hot dog
+Carnegie Diner & Cafe|u|2|diner|A big, bright diner|pastrami, pancakes
+Ellen's Stardust Diner|u|2|diner|Singing waitstaff|burger
+Junior's|u|2|american,cheesecake,diner|Strawberry cheesecake near the theaters|cheesecake
+Tick Tock Diner|u|2|diner|A neon diner|burger
+Andrews Coffee Shop|u|1|diner|Diner|
+Scotty's Diner|u|1|diner|Diner|burger
+Pershing Square Cafe|u|2|american,breakfast|Pancakes under the Grand Central viaduct|pancakes
+Burger Joint|u|1|burgers|Burgers behind a hotel curtain|burger
+Five Guys|u|1|burgers|Burgers|
+The Halal Guys 53rd|m|1|halal|Halal|
+Aldo Sohm Wine Bar|b|3|wine bar,french|A living-room wine bar from Le Bernardin|cauliflower, wine
+Ardesia|b|2|wine bar|Wine|wine
+La Masseria|i|3|italian|Puglian cooking in the theater district|
+Il Gattopardo|i|4|italian|Neapolitan elegance|
+Osteria Laguna|i|2|italian|Venetian-style neighborhood Italian|
+Remi|i|3|italian|Italian|
+Trattoria dell'Arte|i|3|italian,pizza|Antipasti beneath giant noses|antipasto, pizza
+Patsy's Italian Restaurant|i|3|italian|Sinatra's old red-sauce haunt|fusilli, veal
+Carmine's|i|3|italian|Family-style platters near Times Square|chicken parm, penne alla vodka
+Tony's Di Napoli|i|2|italian|Family-style Italian for groups|chicken parm
+Serafina|i|2|italian,pizza|Thin pizza|pizza
+Obicà|i|3|italian|Mozzarella bar|mozzarella
+Fresco by Scotto|i|4|italian|A TV crowd's Italian|potato zucchini chips
+San Pietro|i|4|italian|Southern Italian for power lunches|
+Harry Cipriani|i|4|italian|Bellinis on Fifth Avenue|bellini, carpaccio
+Nerolab|i|1|italian|Italian|
+Angelo's Pizza|i|2|pizza|Coal-oven pizza|pizza
+NY Pizza Suprema|i|1|pizza|Slices by Penn Station since 1964|upside down, pizza
+Joe's Pizza Broadway|i|1|pizza|Slices near Times Square|pizza
+Little Italy Pizza|i|1|pizza|Slices|pizza
+Sushi Ginza Onodera|a|4|japanese,sushi|Formal Edomae sushi|omakase
+Sushi Ann|a|4|japanese,sushi|Traditional sushi|omakase
+Hatsuhana|a|4|japanese,sushi|A pioneering sushi bar from 1976|sushi
+Kurumazushi|a|4|japanese,sushi|Upstairs sushi splurge|omakase
+Sakagura|a|3|japanese,izakaya,sake|A sake cellar under an office building|soba, sake
+Soba Totto|a|2|japanese,soba,yakitori|Soba and yakitori|soba, yakitori
+Yakitori Totto|a|2|japanese,yakitori|Smoky skewers upstairs|yakitori, chicken oyster
+Aburiya Kinnosuke|a|3|japanese,izakaya|Robata grilling|tsukune
+Hide-Chan Ramen|a|1|japanese,ramen|Tonkotsu ramen|ramen
+Totto Ramen|a|1|japanese,ramen|Chicken paitan ramen|chicken ramen, char siu
+Sapporo|a|1|japanese,ramen|A long-running ramen counter|miso ramen
+Ramen Misoya|a|1|japanese,ramen|Miso ramen|ramen
+Katsu-Hama|a|2|japanese,tonkatsu|Crisp pork cutlets|tonkatsu
+Tonchin|a|2|japanese,ramen|Tokyo ramen with stylish sides|tonkotsu, shaved ice
+Teisui|a|4|japanese,yakitori|Yakitori tasting menu|
+Cafe Zaiya|a|1|japanese,bakery,quick|Japanese buns and bento|onigiri, curry pan
+Sunrise Mart Midtown|a|1|japanese|Japanese market snacks|
+Katagiri|a|1|japanese,quick|A Japanese grocery with bento|bento
+Dainobu|a|1|japanese,quick|Bento and rice balls|bento
+Omusubi Gonbei|a|1|japanese,quick|Rice balls made fresh|omusubi
+Kati Roll Company|a|1|indian,quick|Kebabs rolled in paratha|kati roll
+Utsav|a|2|indian|Indian lunch buffet|buffet
+Bengal Tiger|a|2|indian|Upstairs Indian|chicken tikka
+Indian Accent|a|4|indian|Inventive Indian fine dining|blue cheese naan, daulat ki chaat
+aRoqa|a|3|indian|Indian|
+Bungalow|a|3|indian|Indian|
+Passerine|a|4|indian|Indian|
+Ambassador Grill|u|3|american|American|
+Pio Pio|l|2|peruvian|Rotisserie chicken with green sauce|rotisserie chicken, aji verde
+Chola|a|2|indian|Coastal Indian|
+Darbar|a|2|indian|North Indian|
+Phoenix Garden|a|2|chinese,cantonese|Cantonese|salt and pepper shrimp
+Café China|a|2|chinese,sichuan|Sichuan in a 1930s Shanghai setting|dan dan noodles, mapo tofu
+Hutong|a|4|chinese|Glamorous northern Chinese|peking duck
+Mr. Chow|a|4|chinese|Hand-pulled noodles and glamour|satay, noodles
+Philippe Chow|a|4|chinese|Chinese|
+Tang Pavilion|a|3|chinese,shanghainese|Shanghainese classics|
+Wolf & Lamb|u|3|steakhouse,kosher|Kosher steakhouse|
+DaDong|a|4|chinese|Duck|
+Chi Restaurant & Bar|a|2|chinese,sichuan|Sichuan|
+Land of Plenty|a|2|chinese,sichuan|Sichuan|
+Bonchon|a|2|korean,fried chicken|Korean fried chicken|fried chicken
+Danji|a|3|korean|Modern Korean small plates|bulgogi sliders
+Don's Bogam|a|3|korean,barbecue|Korean barbecue and wine|
+Wondee Siam|a|1|thai|No-frills Thai|
+Pure Thai Cookhouse|a|1|thai,noodles|Ratchaburi noodles from a shophouse kitchen|ratchaburi noodles
+Obao|a|2|vietnamese,thai|Southeast Asian noodles|pho
+Tue Thai|a|1|thai|Thai|
+Toloache|l|3|mexican|Mexican near the theaters|tacos, guacamole
+La Biblioteca|l|3|mexican|Tequila library|
+Empellón|l|3|mexican|Inventive tacos and avocado dessert|tacos, avocado
+Ortomare|i|2|italian|Italian|
+Churrascaria Plataforma|l|4|brazilian,steakhouse|All-you-can-eat Brazilian grill|picanha
+Fogo de Chão|l|4|brazilian,steakhouse|Brazilian grilled meat carved at the table|picanha
+Fasano|i|4|italian|Northern Italian|
+Aretsky's Patroon|u|4|american|A clubby dining room with a rooftop|
+Virgil's Real Barbecue|u|2|barbecue,southern|Barbecue in Times Square|brisket, ribs
+Sardi's|u|3|american,italian|Caricatures on the wall since the 1920s|cannelloni
+Joe Allen|u|3|american|A Broadway hangout|burger, meatloaf
+Bryant Park Grill|u|3|american|Dining behind the library|
+Koi|a|3|japanese|Sushi|crispy rice
+Kellogg's Diner|u|2|diner|Diner|
+Ippudo Westside|a|2|japanese,ramen|Ramen|akamaru
+Nizza|i|2|italian|Ligurian food|socca
+Bar Centrale|b|3|cocktails,bar|A discreet theater-crowd bar|
+The Rum House|b|3|cocktails,jazz|Live piano and rum in a hotel bar|cocktail
+Jimmy's Corner|b|1|bar|A boxing dive off Times Square|beer
+The Campbell|b|3|cocktails|Cocktails in a financier's old office|cocktail
+King Cole Bar|b|4|cocktails,hotel bar|Where the Bloody Mary is called a Red Snapper|red snapper
+Bar Bemelmans Midtown|b|4|bar|Bar|
+The Blue Bar|b|4|bar|Bar|
+Bar SixtyFive|b|4|cocktails,rooftop|Drinks high in Rockefeller Center|cocktail
+Monkey Bar|u|4|american|Steaks and cocktails beneath old murals|prime rib
+The Landmark Tavern|b|2|pub|A waterfront tavern|
+Ophelia|b|3|cocktails,rooftop bar|A rooftop lounge in a deco tower|cocktail
+Sarabeth's Central Park South|u|3|brunch|Brunch facing the park|lemon ricotta pancakes
+Russian Samovar|u|3|russian|Infused vodka and live piano|vodka, chicken kiev
+The Russian Tea Room|u|4|russian|Caviar in a gilded room|blini, caviar
+Nusr-Et|u|4|steakhouse|Steak|
+Blue Box Café|u|4|american|Tea at Tiffany's|
+The Palm Court|u|4|afternoon tea|Tea beneath the Plaza's stained glass|afternoon tea
+Lady M|c|2|bakery,french,japanese|Twenty-layer crepe cakes|mille crepes
+Magnolia Bakery Rockefeller|c|1|bakery|Banana pudding|banana pudding
+Levain Midtown|c|1|bakery|Cookies|cookie
+Little Pie Company|c|1|pie,bakery|Sour cream apple walnut pie|sour cream apple walnut
+Minamoto Kitchoan|c|2|japanese,sweets|Seasonal Japanese sweets|mochi
+Kee's Chocolates|c|2|chocolate|Hand-dipped chocolates|chocolate
+La Maison du Chocolat|c|3|chocolate,french|Parisian chocolates|ganache
+Teuscher|c|3|chocolate|Champagne truffles|champagne truffles
+Culture Espresso|c|1|coffee|Good espresso and warm cookies|chocolate chip cookie, espresso
+Blank Street|c|1|coffee|Coffee|
+Bibble & Sip|c|1|coffee,bakery|Alpaca-themed cream puffs|cream puff, latte
+Angelina Bakery|c|1|italian,bakery|Filled Italian croissants and bomboloni|bomboloni
+Wafels & Dinges|c|1|belgian,dessert|Belgian waffles|wafel
+Margon Cuban|l|1|cuban|Cuban|
+Sophie's Cuban Cuisine|l|1|cuban|Cuban lunch plates|pernil
+Guantanamera|l|2|cuban|Cuban food with live music|ropa vieja, mojito
+Victor's Cafe|l|3|cuban|Cuban classics since 1963|ropa vieja, mojito
+Kellari Taverna|m|3|greek,seafood|Greek seafood near the theaters|grilled fish
+Ousia|m|3|greek|Greek|
+Persepolis|m|2|persian|Persian|kebab
+Sip Sak|m|2|turkish|Turkish home cooking|
+Ali Baba|m|2|turkish|Turkish grill with a terrace|lahmacun
+Pera|m|3|mediterranean,turkish|Turkish-leaning grill|
+Colbeh|m|2|persian,kosher|Kosher Persian|kebab
+Ayza|b|2|wine bar,chocolate|Wine and chocolate|
+Stout|b|2|pub|A huge Irish pub|burger
+O'Lunney's|b|2|irish,pub|An Irish pub in Times Square|shepherd's pie
+The Perfect Pint|b|2|pub|Pub|beer
+Connolly's|b|2|irish,pub|Irish pub|shepherd's pie
+The Long Room|b|2|bar|Bar|burger
+Valerie|b|3|cocktails,american|Cocktails and bites near Bryant Park|cocktail
+Refinery Rooftop|b|3|rooftop bar|Empire State views|
+Ted's Montana Grill|u|2|american,burgers|Bison burgers|bison burger
+Parker & Quinn|u|2|american|American|
+Printers Alley|b|2|bar|Bar|
+Gotham West Market|u|1|food hall|Food hall|
+Le Chalet|f|4|french|French|
+Café Boulud Midtown|f|4|french|French|
+L'Avenue at Saks|f|4|french|Parisian glamour above Saks|
+Armani Ristorante|i|4|italian|Italian|
+Four Twenty Five|f|4|french,american|Jean-Georges in a Park Avenue tower|
+Cellai|i|4|italian|Italian|
+Vini e Fritti|b|2|italian|Wine|
+Hudson Yards Grill|u|2|american|American|
+Bar 54|b|4|rooftop bar|A very high rooftop bar in Times Square|cocktail
+Tanner Smith's|b|2|cocktails,bar|A prohibition-style bar|cocktail, burger

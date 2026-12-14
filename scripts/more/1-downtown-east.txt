@@ -1,0 +1,226 @@
+## Lower East Side 10002
+Wildair|f|3|wine bar,small plates|A lively natural wine bar with clever small plates|potato darphin, beef tartare
+Russ & Daughters|u|2|jewish,bagels,smoked fish|Smoked fish and bagels from a counter open since 1914|bagel, smoked salmon
+Clinton St. Baking Company|u|2|american,brunch,breakfast|Pancakes with warm maple butter, at any hour|pancakes, fried chicken
+Kossar's Bagels & Bialys|u|1|bagels,bakery,jewish|Bialys baked the old way on Grand Street|bialy, bagel
+Yonah Shimmel Knish Bakery|u|1|jewish,bakery|Baked knishes in a shop from another century|potato knish, kasha knish
+Economy Candy|c|1|candy,sweets|Floor-to-ceiling candy since 1937|halvah, chocolate
+Il Laboratorio del Gelato|c|1|gelato,ice cream|Small-batch gelato in dozens of flavors|gelato, sorbet
+Supermoon Bakehouse|c|2|bakery,pastries|Showy croissants and cruffins|croissant, cruffin
+Doughnut Plant|c|1|doughnuts,bakery|Filled square doughnuts and cake doughnuts|tres leches, peanut butter
+Essex Market|u|1|food hall,market|A public market full of small food stalls|
+Dudley's|u|2|american,australian,brunch|An easygoing corner spot for brunch or a burger|bronte burger, ricotta
+Contra|b|3|cocktails,bar|Inventive cocktails with a small food menu|cocktail
+Bar Goto|b|3|cocktails,japanese|Japanese cocktails and savory okonomiyaki|okonomiyaki, sakura martini
+Ten Bells|b|2|wine bar|Natural wine, oysters and candlelight|oysters, cheese
+Loreley Beer Garden|b|2|beer garden,german|German beer and sausages with a garden|bratwurst, pretzel
+Beauty & Essex|u|3|american,cocktails|A glossy dining room hidden behind a pawn shop|grilled cheese, tomato soup
+Speedy Romeo|i|2|pizza,italian|Wood-fired pizza from a converted shop|saint louie, pizza
+Sauce|i|2|italian|Red-sauce cooking at close-set tables|meatballs, gnocchi
+Sonnyboy|u|2|australian,brunch,cafe|Australian all-day cafe with a bright patio|avocado toast, burger
+Regina's Grocery|i|1|italian,sandwiches|Big Italian sandwiches named after family|sandwich
+Ernesto's|m|3|spanish,basque|Basque cooking with a lively bar|tortilla, jamon
+Gem Wine|b|2|wine bar|A small, relaxed natural wine bar|wine
+Eel Bar|m|3|spanish,basque,seafood|Basque-style bar food from the Cervo's family|mussels, burger
+Time Again|b|2|bar,wine bar|A Canal Street bar for drinks and snacks|wine
+Le Dive|f|2|french,wine bar|A French corner bar with tables on the street|steak frites, tartare
+Corner Bar|f|3|french,american|A polished hotel brasserie|steak frites, burger
+Casa Enrique|l|2|mexican|Regional Mexican cooking|mole, tacos
+Wu's Wonton King|a|2|chinese,cantonese|Round tables, roast meats and wonton soup|wonton, roast duck
+Lanzhou Noodle Bar|a|1|chinese,noodles|Hand-pulled noodles in clear broth|hand-pulled noodles
+Shu Jiao Fu Zhou|a|1|chinese,noodles,dumplings|Peanut noodles and dumplings for a few dollars|peanut noodles, dumplings
+King Dumplings|a|1|chinese,dumplings|A hole in the wall for fried dumplings|dumplings
+Vanessa's Dumpling House|a|1|chinese,dumplings|Cheap dumplings and sesame pancake sandwiches|dumplings, sesame pancake
+Kopitiam|a|1|malaysian,cafe|Malaysian breakfast and pulled tea all day|nasi lemak, kaya toast
+Uncle Boons Sister|a|1|thai|Thai comfort food|khao soi
+Lam Zhou Handmade Noodle|a|1|chinese,noodles,dumplings|Noodles pulled by hand while you watch|hand-pulled noodles, dumplings
+Sunday to Sunday|u|2|american,cafe,brunch|A sunny all-day cafe|egg sandwich, salad
+Ivan Ramen|a|2|japanese,ramen|Ramen with rye noodles on Clinton Street|ramen, pork buns
+Forgtmenot|m|2|greek,bar|A casual corner with Greek leanings and late drinks|burger
+Gaia Italian Cafe|i|1|italian,sandwiches|Homely Italian panini and pasta|panini, lasagna
+Scampi|i|3|italian,seafood|Southern Italian seafood and pasta|scampi
+Pig and Khao|a|2|filipino,thai|Bold Filipino and Thai cooking|sisig, khao soi
+Barrio Chino|l|2|mexican,cocktails|Tequila, tacos and a small, loud room|enchiladas, margarita
+Cafe Katja|u|2|austrian,german|Austrian sausages and schnitzel in a snug bar|bratwurst, schnitzel
+Sunshine Co|u|2|brunch,american|A sunny corner for brunch|burger
+Rice & Miso|a|1|japanese|Japanese rice balls and miso soup|onigiri
+Banh Mi Saigon|a|1|vietnamese,sandwiches|Pork banh mi to take away|banh mi
+Sara's|u|2|american|A neighborhood table|burger
+Skin Contact|b|2|wine bar|Orange and natural wine in a tiny bar|wine
+Bar Valentina|b|2|bar,wine bar|A small bar for wine and snacks|wine
+Verlaine|b|2|cocktails,bar|Lychee martinis and a long happy hour|lychee martini
+Mr. Fong's|b|2|cocktails,bar|A Chinatown bar with a jukebox|cocktail
+Reception Bar|b|3|cocktails,korean|Cocktails built on Korean spirits|soju
+Nine Orchard|b|3|cocktails,hotel bar|Drinks under a grand bank ceiling|cocktail
+The Back Room|b|2|cocktails,speakeasy|Drinks in teacups behind an unmarked gate|cocktail
+Mel the Bakery|c|1|bakery,bread|Naturally leavened bread and pastries|bread, croissant
+Petee's Pie Company|c|1|pie,bakery|Butter-crust pies by the slice|pie, sour cherry
+Sugar Sweet Sunshine|c|1|bakery,cupcakes|Homestyle cupcakes and banana pudding|cupcakes, pudding
+Ice & Vice|c|1|ice cream|Ice cream in playful flavors|ice cream
+Round K by Sol|c|1|coffee,korean|Korean-style coffee in a moody room|black latte
+Ludlow Coffee Supply|c|1|coffee,cafe|A roomy coffee shop for a slow morning|espresso
+Caffe Vita|c|1|coffee|Espresso from a small coffee bar|espresso
+Cheeky Sandwiches|u|1|sandwiches,southern|New Orleans-style sandwiches|po'boy, fried chicken
+Lucky Cat|a|1|japanese|Japanese comfort food|
+Yopparai|a|3|japanese,izakaya|A sake bar with careful small plates|oden, sake
+Davelle|a|2|japanese,cafe|Japanese toast by day, small plates by night|uni spaghetti, toast
+Nakaji|a|4|japanese,sushi|A hidden sushi counter in Chinatown|omakase
+Foxface Natural|u|3|american,wine|Unusual meat and fish with natural wine|
+Bar Belly|b|2|cocktails,oysters|Oysters and cocktails below street level|oysters
+Pop's Pizza|i|1|pizza|Slices on the Lower East Side|pizza
+Saigon Social|a|2|vietnamese|Vietnamese cooking with fine-dining skill|pho, garlic noodles
+Parcelle|b|3|wine bar|A living-room wine bar with a deep list|wine, caviar
+Potluck Club|a|2|chinese,cantonese|New Cantonese-American cooking|salt and pepper chicken, potstickers
+Phoenix Palace|a|2|chinese,cantonese|Playful Cantonese-American dishes|
+Uncle Lou|a|2|chinese,cantonese|Old-school Cantonese cooking for sharing|lo wah kiu, duck
+Bridges|f|4|french,american|Refined cooking in a spare modern room|
+Ha's Snack Bar|f|3|vietnamese,french|A tiny bar mixing French and Vietnamese flavors|snails
+Sunn's|a|2|korean|A small spot built around banchan|banchan
+Comal|l|3|mexican|Modern Mexican cooking|tetela
+Golden Steamer|a|1|chinese,bakery|Steamed buns by the bag|pumpkin bun, pork bun
+Kam Hing Coffee Shop|c|1|chinese,bakery|Soft sponge cake for pocket change|sponge cake
+C&B Cafe|u|1|breakfast,sandwiches,cafe|Breakfast sandwiches made with care|breakfast sandwich
+Van Da|a|2|vietnamese|Regional Vietnamese plates|pho, short rib
+Bluestone Lane|c|1|coffee,australian|Australian-style coffee and toast|flat white
+## East Village 10003 10009
+Jeepney|a|2|filipino|Filipino cooking with punch|
+Claud|f|4|french,wine bar|A basement wine bar with a famous chocolate cake|chocolate cake, escargot
+Penny|f|3|seafood,wine bar|A long raw bar above Claud|oysters, shrimp cocktail
+Kabawa|l|4|caribbean|A Caribbean tasting menu from the Momofuku family|
+Bar Kabawa|b|3|caribbean,cocktails|Daiquiris and Caribbean patties|patty, daiquiri
+Ko Bar|b|3|bar|Snacks and drinks|
+Mala Project|a|2|chinese,sichuan|Build your own Sichuan dry pot|dry pot
+Dun-Well Doughnuts|c|1|doughnuts,vegan|Vegan doughnuts|doughnut
+Hanoi House|a|2|vietnamese|Northern Vietnamese noodle soup|pho, bun cha
+Madame Vo|a|2|vietnamese|Southern Vietnamese home cooking|pho, caramelized
+Com Tam Ninh Kieu|a|1|vietnamese|Broken rice plates|broken rice
+Hearth|i|3|italian,american|Seasonal Italian-leaning cooking and good broth|polenta, meatballs
+Lil' Frankie's|i|2|italian,pizza|Pizza and pasta from a wood oven|pizza, spaghetti limone
+Frank|i|2|italian|Small-room Italian with generous plates|rigatoni, meatloaf
+Supper|i|2|italian|Northern Italian cooking in a candlelit room|spaghetti al limone
+Gnocco|i|2|italian,pizza|Emilian cooking with a back garden|gnocco, tagliatelle
+Motorino|i|2|pizza|Blistered Neapolitan-style pizza|brussels sprout, margherita
+Ruffian|b|3|wine bar,mediterranean|Orange wine and vegetable plates at a small bar|wine
+Cafe Select|u|2|swiss|Swiss comfort food|
+Ladybird|u|2|vegan,vegetarian|Vegan small plates and fondue|fondue
+Avant Garden|u|2|vegan,vegetarian|Vegan plates at a small counter|toast
+Bar Primi|i|2|italian,pasta|A pasta bar on the Bowery|pasta, meatballs
+Phebe's|b|2|bar,american|A Bowery tavern for groups|burger
+Il Posto Accanto|i|2|italian,wine bar|A tiny Roman wine bar|carbonara
+Malai Marke|a|2|indian|Curry Row cooking with a bright bar|
+Curry-Ya|a|1|japanese,curry|Japanese curry at a counter|katsu curry
+Rai Rai Ken|a|1|japanese,ramen|A long-running ramen shop|shoyu ramen, shio
+Ichibantei|a|1|japanese|Japanese soul food late into the night|
+Kanoyama|a|3|japanese,sushi|Serious fish without the stiff setting|omakase, sushi
+Takahachi|a|2|japanese,sushi|A reliable neighborhood sushi spot|sushi
+Hasaki|a|3|japanese,sushi|One of the East Village's oldest sushi bars|sushi
+Sake Bar Decibel|b|2|sake bar,japanese|An underground sake bar covered in graffiti|sake
+Cha An Teahouse|c|2|japanese,tea|A quiet upstairs tearoom with Japanese sweets|creme brulee, matcha
+Angel's Share|b|3|cocktails,japanese|A hushed Japanese cocktail den|cocktail
+Please Don't Tell|b|3|cocktails,speakeasy|Enter through a phone booth in a hot dog shop|cocktail, hot dog
+Crif Dogs|u|1|hot dogs,american|Deep-fried hot dogs with wild toppings|hot dog
+Amor y Amargo|b|2|cocktails|A tiny bar devoted to bitters|cocktail
+Mother of Pearl|b|2|cocktails,tiki|Tropical drinks in a bright corner room|cocktail
+The Immigrant|b|2|wine bar,bar|A narrow room for wine or beer|wine, cheese
+Proletariat|b|2|beer bar|Rare beers in a tiny bar|beer
+Bar Veloce|b|2|wine bar,italian|A slim Italian wine bar|panini, wine
+Holiday Cocktail Lounge|b|2|cocktails,bar|A restored old lounge on St Marks|cocktail
+Niagara|b|1|bar|A corner bar facing the park|beer
+KGB Bar|b|1|bar|A red literary bar up a flight of stairs|beer
+Pardon My French|f|2|french,brunch|A lively Avenue B bistro|steak frites, french toast
+Lucien|f|3|french,bistro|A packed French bistro with downtown regulars|steak frites, bouillabaisse
+Virginia's|u|2|american,burgers|A neighborhood spot with a proper burger|burger
+Westville|u|2|american,vegetarian-friendly|Market vegetables and simple plates|market plate
+Northern Spy|u|2|american|Seasonal cooking|
+The Mermaid Inn|u|3|seafood,american|Oysters, lobster rolls and a happy hour|lobster roll, oysters
+Emmy Squared|i|2|pizza,burgers|Detroit-style pan pizza|colony, burger
+Ray's Candy Store|c|1|snacks,ice cream|Late-night fries and egg creams since 1974|egg cream, beignets
+Pommes Frites|u|1|belgian,fries|Belgian fries with a wall of sauces|fries
+Artichoke Basille's Pizza|i|1|pizza|Thick, creamy artichoke slices late at night|artichoke slice
+Stromboli Pizza|i|1|pizza|A classic St Marks slice|pizza
+Baker's Pizza|i|1|pizza|Crisp thin-crust slices|pizza
+Joe's Steam Rice Roll|a|1|chinese|Freshly steamed rice rolls|rice roll
+Dian Kitchen|a|1|chinese,noodles|Yunnan rice noodles|mixian, rice noodles
+Little Tong Noodle Shop|a|2|chinese,noodles|Yunnan noodles|mixian
+Han Dynasty|a|2|chinese,sichuan|Fiery Sichuan dishes for sharing|dan dan noodles, dry pepper chicken
+Szechuan Chalet|a|2|chinese,sichuan|Sichuan cooking|
+Ho Foods|a|1|taiwanese,noodles|Taiwanese beef noodle soup|beef noodle soup, scallion pancake
+886|a|2|taiwanese|Modern Taiwanese snacks and beer|sausage, fried chicken
+Win Son Bakery|c|1|taiwanese,bakery|Taiwanese-American breakfast and pastries|bolo bao, mochi donut
+Cathédrale|f|3|french,mediterranean|A dramatic hotel dining room|
+Nowon|a|2|korean,burgers|Korean-American food and loud fun|cheeseburger, chopped cheese
+Oiji|a|2|korean|Modern Korean plates|honey butter chips
+Ariari|a|2|korean,seafood|Busan-style seafood bar|
+Kisa|a|2|korean|Set trays modeled on Seoul drivers' diners|bulgogi, spicy pork
+C as in Charlie|a|2|korean,american|Korean food with Southern touches|
+Hwaban|a|3|korean|Refined Korean cooking|
+Dok Suni|a|2|korean|Korean home cooking|bibimbap
+Boka|a|2|korean,fried chicken|Korean fried chicken|fried chicken
+Somtum Der|a|2|thai|Isan Thai food built around papaya salad|som tum, fried chicken
+Soothr|a|2|thai,noodles|Thai noodles and cocktails|sukhothai noodles, koong karee
+Thai Villa|a|2|thai|Thai dishes in an ornate room|
+Baan|a|2|thai|Thai cooking|
+Zabb Elee|a|1|thai|Isan salads and larb|larb
+Sunday Dreamin|u|2|brunch,american|All-day brunch|pancakes
+Cafe Himalaya|a|1|tibetan,nepalese|Cheap Tibetan dumplings and noodles|momo
+Adda|a|3|indian|Bold regional Indian cooking|butter chicken, biryani
+Punjabi Grocery & Deli|a|1|indian,vegetarian|Cabbie-favorite vegetarian plates|samosa, chole
+Veerays|a|3|indian,cocktails|Indian cooking with speakeasy flair|
+Desnuda|b|3|wine bar,ceviche|Ceviche and wine at a small bar|ceviche, oysters
+Yuca Bar|l|2|latin,brunch|Latin food and people-watching|arepas, empanadas
+Caracas Arepa Bar|l|1|venezuelan|Stuffed corn arepas|arepa
+Casa Adela|l|1|puerto rican|Puerto Rican roast chicken and stews|rotisserie chicken, mofongo
+Rosie's|l|2|mexican|A big corner cantina with a comal in the middle|tacos, guacamole
+Downtown Bakery|l|1|mexican,breakfast|Breakfast burritos from a tiny counter|burrito
+Electric Burrito|l|1|mexican|Cal-Mex burritos|burrito
+San Loco|l|1|mexican|Late-night tacos|taco
+Empellon Al Pastor|l|2|mexican|Tacos al pastor|al pastor
+Ducks Eatery|u|2|american,barbecue|Smoked meats|
+Mighty Quinn's Barbeque|u|2|barbecue|Brisket and giant ribs by the pound|brisket, brontosaurus rib
+Hi-Collar|c|1|japanese,coffee|Siphon coffee by day, sake by night|hotcakes, katsu sando
+Abraço|c|1|coffee,bakery|Tiny espresso bar with olive oil cake|olive oil cake, espresso
+Ninth Street Espresso|c|1|coffee|An early pioneer of good espresso here|espresso
+Third Rail Coffee|c|1|coffee|Well-made espresso|espresso
+Mudspot|c|1|coffee,cafe|A cozy coffee house with a garden|coffee
+La Cabra|c|2|coffee,bakery|Danish coffee roaster with superb buns|cardamom bun, croissant
+Librae Bakery|c|1|bakery,coffee|Pastries with Middle Eastern flavors|rose croissant, loomi babka
+From Lucie|c|1|bakery,cakes|Small cakes decorated with fresh flowers|cake
+Spot Dessert Bar|c|2|dessert|Asian-inspired plated desserts|harvest, toast
+Van Leeuwen Ice Cream|c|1|ice cream|French-style ice cream, many flavors vegan|ice cream
+Caffè Panna|c|1|ice cream,coffee|Ice cream sundaes with imported cream|panna
+Davey's Ice Cream|c|1|ice cream|Small-batch ice cream|ice cream
+Sundaes and Cones|c|1|ice cream|Ice cream in Asian flavors|black sesame, taro
+Morgenstern's|c|1|ice cream|Eggless ice cream in many flavors|ice cream
+Black Seed Bagels|u|1|bagels|Wood-fired bagels, halfway to Montreal|bagel
+Mile End Deli|u|2|jewish,deli|Montreal smoked meat and poutine|smoked meat, poutine
+David's Brisket|u|1|deli|Brisket sandwiches|brisket
+Frankel's|u|2|jewish,deli|Pastrami, egg and cheese|pastrami
+Smør|u|2|scandinavian,brunch|Open-faced Danish sandwiches|smorrebrod
+Cafe Orlin|u|2|brunch|A St Marks brunch spot|
+Little Poland|u|1|polish,diner|Pierogi and soup at diner prices|pierogi
+Streecha|u|1|ukrainian|Homemade Ukrainian food in a church basement|varenyky
+Ukrainian East Village Restaurant|u|2|ukrainian|Borscht and dumplings in a community hall|borscht, pierogi
+Cafe Mocha|c|1|cafe|An easy corner cafe|
+Remedy Diner|u|2|diner|A late-night diner|burger
+Horus Cafe|m|2|middle eastern|Middle Eastern plates|falafel
+Moustache|m|2|middle eastern|Fresh-baked pitza and lamb|pitza, lamb
+Pyramida|m|1|middle eastern,falafel|Falafel and shawarma|falafel
+Nai Tapas Bar|m|2|spanish,tapas|Tapas with flamenco nights|tapas, paella
+Huertas|m|2|spanish,basque|Basque pintxos and vermouth|pintxos
+Cucina di Pesce|i|2|italian,seafood|Italian seafood at fair prices|
+John's of 12th Street|i|2|italian,vegan|Red sauce by candlelight since 1908, with a vegan menu|chicken parm, vegan
+Foul Witch|i|4|italian|Candlelit Italian from the Roberta's team|veal tortellini
+Nudibranch|u|3|american|A short set menu of global small plates|
+Smithereens|u|3|seafood,american|Moody New England seafood|lobster roll
+Lhasa Fast Food|a|1|tibetan|Beef momos|momo
+Tsukimi|a|4|japanese,kaiseki|A small kaiseki counter|kaiseki
+Shabushabu Macoron|a|4|japanese,shabu shabu|Shabu shabu served course by course|shabu
+Juku|a|3|japanese|Japanese dining|
+Jewel Bako|a|4|japanese,sushi|Sushi under a bamboo arch|omakase, sushi
+Wayla|a|2|thai|Thai home cooking with a garden|noodle wrapped meatballs, branzino
+Tim Ho Wan|a|2|chinese,dim sum|Hong Kong dim sum chain with baked pork buns|pork bun, dumplings
+Au Za'atar|m|2|lebanese|Tableside shawarma towers|shawarma, hummus
+Cafe Maud|u|2|american,cafe|An all-day cafe and bar|burger
+The Penrose|b|2|bar|A neighborhood pub|burger
+The Wren|b|2|bar,irish|A handsome Bowery tavern|burger
+B Bar|b|2|bar|A bar with outdoor space|

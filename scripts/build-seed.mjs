@@ -110,6 +110,11 @@ for (const [id, c] of Object.entries(checked)) {
   if (c.openingHours) p.hoursSource = c.openingHours.from;
   if (c.tips) p.goodToKnow = [...new Set([...p.goodToKnow, ...c.tips])];
 }
+// The other 900: shorter cards, made only of what open records and the places' own sites say (scripts/more/build.mjs).
+for (const p of JSON.parse(fs.readFileSync('scripts/more/places.json', 'utf8'))) {
+  if (places.some((x) => x.id === p.id)) throw new Error(`more/places.json: ${p.id} is already a card`);
+  places.push(p);
+}
 fs.writeFileSync(CACHE, JSON.stringify(cache, null, 1));
 // Open pages only take data with a later stamp, so it has to move whenever a place changes, and only then.
 const last = fs.existsSync('data/curated.json') ? JSON.parse(fs.readFileSync('data/curated.json', 'utf8')) : null;
