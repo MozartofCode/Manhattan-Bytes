@@ -88,5 +88,8 @@ for (const p of places) {
   });
 }
 fs.writeFileSync(CACHE, JSON.stringify(cache, null, 1));
-fs.writeFileSync('data/curated.json', JSON.stringify({ updatedAt: '2026-12-13T09:12:00Z', sample: true, places }, null, 1));
+// Open pages only take data with a later stamp, so it has to move whenever a place changes, and only then.
+const last = fs.existsSync('data/curated.json') ? JSON.parse(fs.readFileSync('data/curated.json', 'utf8')) : null;
+const updatedAt = last && JSON.stringify(last.places) === JSON.stringify(places) ? last.updatedAt : new Date().toISOString();
+fs.writeFileSync('data/curated.json', JSON.stringify({ updatedAt, sample: true, places }, null, 1));
 console.log(`curated: ${places.length} places, ${places.filter((p) => p.openingHours).length} with hours`);

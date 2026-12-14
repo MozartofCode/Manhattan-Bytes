@@ -13,6 +13,8 @@ export function freshen(was: CuratedFile, is: CuratedFile): CuratedFile {
 /** Looks for newer data every half hour while the page is open, and on coming back to it. */
 export function useFresh(first: CuratedFile): CuratedFile {
   const [data, setData] = useState(first);
+  const [from, setFrom] = useState(first);
+  if (from !== first) { setFrom(first); setData(first); } // the data file changed while developing
   useEffect(() => {
     let last = Date.now(); let busy = false;
     const look = async () => {

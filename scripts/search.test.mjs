@@ -174,3 +174,8 @@ test('answers: kept per place, undone cleanly, and broken storage is survived', 
   Object.defineProperty(globalThis, 'localStorage', { configurable: true, get() { throw new Error('blocked'); } });
   assert.deepEqual(load('a'), {}); assert.equal(save('a', { again: { yes: true, at: 1 } }), false);
 });
+
+test('the data stamp is real, so open pages can tell when it changed', () => {
+  const seed = fs.readFileSync('scripts/build-seed.mjs', 'utf8');
+  assert.ok(!/updatedAt: '/.test(seed));
+});
