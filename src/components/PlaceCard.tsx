@@ -44,7 +44,7 @@ export function PlaceCard({ now, live, away, here, place: p, mobile, others, onC
   const instead = crowd?.name === 'packed' ? backup(p, others, now) : null;
   const shown = peek ? peek.crowd : crowd; const color = shown?.color ?? CLOSED_COLOR;
   const when = peek && !peek.now ? `at ${clock(peek.minute)}` : away ? `at ${clock(now.minute)}` : 'now';
-  const advice = crowd ? bestTime(today) ?? hours?.text : hours?.text.replace('Closed, opens', 'Opens');
+  const advice = (crowd ? bestTime(today) ?? hours?.text : hours?.text.replace('Closed, opens', 'Opens'))?.replace(/ (?=[ap]m\b)/g, '\u00a0'); // "9:30 pm" stays on one line
   const sources = [...new Map(p.sources.map((x) => [x.publisher, x])).values()];
 
   const answer = (m: Mine) => { setMine(m); setSaved(save(p.id, m)); };
@@ -66,9 +66,8 @@ export function PlaceCard({ now, live, away, here, place: p, mobile, others, onC
               <h2 className="min-w-0 flex-1 font-display text-[28px] leading-[1.12] tracking-[-0.015em] text-balance">{p.name}</h2>
               <button type="button" className="icon-btn -mt-0.5 -mr-2.5 -mb-2 shrink-0" onClick={onClose} aria-label="Close"><X size={19} /></button>
             </div>
-            <p className="mt-1 text-[14px] text-dim">{cuisineLabel(p)} in {p.neighborhood}, <span role="img" aria-label={`price ${p.priceLevel} of 4`}>{'$'.repeat(p.priceLevel)}</span>{here && `, ${distanceText(p, here)}`}</p>
-            <p className="mt-4 text-[20px] leading-tight font-medium tabular-nums transition-colors" style={{ color }}><span className="inline-block first-letter:uppercase">{shown ? shown.name : 'Closed'}</span> {when}</p>
-            <p className="mt-0.5 pb-3 text-[14px] leading-snug text-dim">{advice}{instead && <>{/^Go/.test(advice ?? '') ? ', or try ' : '. Try '}<button type="button" onClick={() => onOpen(instead.id)} className="text-text underline decoration-white/25 underline-offset-[3px] transition-colors hover:decoration-white/70">{instead.name}</button></>}</p>
+            <p className="mt-1 text-[14px] leading-[1.45] text-pretty text-dim">{cuisineLabel(p)} in {p.neighborhood}, <span role="img" aria-label={`price ${p.priceLevel} of 4`}>{'$'.repeat(p.priceLevel)}</span>{here && `, ${distanceText(p, here)}`}{advice && <>. <span className="text-text">{advice}{instead && <>{/^Go/.test(advice) ? ', ' : '. '}<span className="inline-block">{/^Go/.test(advice) ? 'or try ' : 'Try '}<button type="button" onClick={() => onOpen(instead.id)} className="underline decoration-white/30 underline-offset-[3px] transition-colors hover:decoration-white">{instead.name}</button></span></>}</span></>}</p>
+            <p className="mt-3.5 pb-3 text-[20px] leading-tight font-medium tabular-nums transition-colors" style={{ color }}><span className="inline-block first-letter:uppercase">{shown ? shown.name : 'Closed'}</span> {when}</p>
           </div>
           {today.some((s) => !s.past && s.crowd) && <DayCurve slots={today} level={crowd?.level ?? null} minute={now.minute + (now.minute < 300 ? 1440 : 0)} color={color} peek={peek} onPeek={setPeek} />}
         </header>
