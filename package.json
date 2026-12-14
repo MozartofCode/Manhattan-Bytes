@@ -8,11 +8,13 @@
     "build": "tsc --noEmit && vite build",
     "preview": "vite preview",
     "typecheck": "tsc --noEmit",
-    "test": "node --test scripts/search.test.mjs",
+    "test": "node --test scripts/search.test.mjs scripts/agent/agent.test.mjs",
     "data:baseline": "node scripts/fetch-baseline.mjs && node scripts/smooth-shore.mjs",
     "data:contacts": "node scripts/fetch-contacts.mjs",
     "data:seed": "node scripts/build-seed.mjs",
     "data:buildings": "node scripts/fetch-buildings.mjs",
+    "agent:collect": "node scripts/agent/collect.mjs",
+    "agent:prove": "node scripts/agent/prove.mjs",
     "data:validate": "node scripts/validate-data.mjs"
   },
   "dependencies": {
