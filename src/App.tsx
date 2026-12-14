@@ -113,7 +113,9 @@ export function App() {
   const clear = () => { apply(''); setGroup(null); setHere(null); setSnap('peek'); if (!mobile) input.current?.focus(); };
   const toggle = (s: string) => {
     const f = parse(query).facets.find((x) => x.text === s.toLowerCase());
-    apply(f ? without(query, f) : `${query.trim()} ${s.toLowerCase()}`.trim());
+    const next = f ? without(query, f) : `${query.trim()} ${s.toLowerCase()}`.trim();
+    apply(next);
+    if (!f && group && !search(next, group, now).matches.length) setGroup(null); // the last tap wins, so buttons never lead to nothing
     if (!f) setSnap((v) => (v === 'peek' ? 'half' : v));
   };
 
@@ -150,7 +152,7 @@ export function App() {
     ? { top: 104, right: 54, left: 10, bottom: snapHeight(snap === 'full' ? 'half' : snap, vh, home) + (dial ? 114 : 26) }
     : { top: 126, bottom: 88, left: (result.active || picks.length) && listOpen ? 352 : 24, right: selectedId ? 412 : 24 };
 
-  const changeGroup = (g: CuisineGroup | null) => { setGroup(g); setSelectedId(null); if (g) setSnap((s) => (s === 'peek' ? 'half' : s)); };
+  const changeGroup = (g: CuisineGroup | null) => { if (g && query && !search(query, g, now).matches.length) apply(''); setGroup(g); setSelectedId(null); if (g) setSnap((s) => (s === 'peek' ? 'half' : s)); };
   const field = (className: string) => (
     <SearchInput
       className={className} query={query} clearable={Boolean(query) || group !== null || here !== null} inputRef={input}
@@ -163,7 +165,7 @@ export function App() {
   const tokens = (className: string) => <Tokens away={Boolean(visit)} parsed={parsed} onRemove={(f: Facet) => apply(without(query, f))} className={className} />;
   const hide = !mobile && <button type="button" className="icon-btn -mr-2 shrink-0" onClick={() => setListOpen(false)} aria-label="Hide the list" title="Hide the list"><PanelLeftClose size={17} /></button>;
   const rail = result.active && (
-    <ResultsRail here={here} now={now} action={hide} result={result} shown={shown} hoveredId={hoveredId} selectedId={selectedId} onHover={setHoveredId} onSelect={open} onMore={() => setShown((n) => n + PAGE)} onTry={apply} />
+    <ResultsRail here={here} now={now} action={hide} result={result} shown={shown} hoveredId={hoveredId} selectedId={selectedId} onHover={setHoveredId} onSelect={open} onMore={() => setShown((n) => n + PAGE)} />
   );
   const ideas = picks.length > 0 && <Picks picks={picks} now={now} away={Boolean(visit)} mobile={mobile} hoveredId={hoveredId} selectedId={selectedId} still={reducedMotion} action={hide} onHover={setHoveredId} onSelect={open} />;
   const side = rail || ideas;

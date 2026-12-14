@@ -16,12 +16,12 @@ interface Props {
   /** Sits beside the count, e.g. a hide button. */
   action?: ReactNode;
   result: SearchResult; shown: number; hoveredId: string | null; selectedId: string | null;
-  onHover(id: string | null): void; onSelect(id: string): void; onMore(): void; onTry(q: string): void;
+  onHover(id: string | null): void; onSelect(id: string): void; onMore(): void;
 }
 
 export const countText = (n: number) => (n === 1 ? '1 place' : `${n} places`);
 
-export function ResultsRail({ now, here, action, result, shown, hoveredId, selectedId, onHover, onSelect, onMore, onTry }: Props) {
+export function ResultsRail({ now, here, action, result, shown, hoveredId, selectedId, onHover, onSelect, onMore }: Props) {
   const { matches, note } = result;
   const list = useRef<HTMLUListElement>(null);
   const [byPointer, setByPointer] = useState(false);
@@ -30,17 +30,7 @@ export function ResultsRail({ now, here, action, result, shown, hoveredId, selec
     if (hoveredId && !byPointer) list.current?.querySelector(`[data-id="${hoveredId}"]`)?.scrollIntoView({ block: 'nearest' });
   }, [hoveredId, byPointer]);
 
-  if (!matches.length) {
-    return (
-      <div className="px-5 pt-4 pb-6">
-        <div className="flex items-center justify-between"><p className="font-display text-[19px]">No matches</p>{action}</div>
-        <p className="mt-1.5 text-[14.5px] leading-relaxed text-dim">Try a dish, a neighborhood or a mood. These work:</p>
-        <div className="mt-4 flex flex-wrap gap-2">
-          {['dumplings in Chinatown', 'steak', 'brunch uptown'].map((q) => <button key={q} type="button" className="chip" onClick={() => onTry(q)}>{q}</button>)}
-        </div>
-      </div>
-    );
-  }
+  if (!matches.length) return <div className="flex items-center justify-between gap-2 px-5 pt-3 pb-4 text-[13.5px] text-dim"><span aria-live="polite">Nothing found</span>{action}</div>;
   return (
     <>
       <div className="flex items-center justify-between gap-2 px-5 pt-3 pb-1 text-[13.5px] text-dim">

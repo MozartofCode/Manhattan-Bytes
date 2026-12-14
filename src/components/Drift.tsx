@@ -25,6 +25,7 @@ export function Drift({ children, down = false, still, className = '', lead = 0 
     const read = () => (down ? b.scrollTop : b.scrollLeft);
     let at = read(); let last = 0; let over = false; let touching = false; let until = 0; let frame = 0;
     const tick = (t: number) => {
+      if (!first.current) return; // a last frame can land just after it leaves the page
       const dt = Math.min(50, t - last); last = t;
       const loop = down ? first.current!.offsetHeight : first.current!.offsetWidth;
       if (over || touching || t < until || b.querySelector(':focus-visible')) at = read();
