@@ -31,7 +31,7 @@ Both `data/curated.json` and the sample run log in `data/runs` carry `"sample": 
 - `scripts/seed-guide.txt`: go if, skip if, good to know, and where critics and diners differ, for every place
 - `scripts/seed-contacts.json`: each place's website and phone, from `npm run data:contacts`
 - `src/lib/links.ts`: each restaurant's own address, like `/r/raos-east-harlem`. The build writes a real page for each one, with its own title and preview text
-- `src/lib/reports.ts`: one-tap answers ("how busy is it", "would you go back"), saved only in the visitor's browser for now. On the dev server, add `?example` to the address to see made-up answers
+- `src/lib/reports.ts`: one-tap answers ("how busy is it", "would you go again"), saved only in the visitor's browser for now. On the dev server, add `?example` to the address to see made-up answers
 - `src/lib/pictures.tsx`: the little drawings for dishes and notes, matched by word
 - `scripts/seed-lines.txt`, `scripts/seed-said.txt`: each card's one-line reason to go, what people love and the catch
 - `src/lib/picks.ts`: the three suggestions on the first screen, by time of day

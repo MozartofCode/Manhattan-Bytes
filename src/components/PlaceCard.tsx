@@ -80,7 +80,7 @@ export function PlaceCard({ now, live, away, here, place: p, mobile, others, onC
         <header className="relative transition-colors duration-500" style={{ background: `linear-gradient(to top, color-mix(in srgb, ${color} ${shown ? 8 : 4}%, transparent), transparent 80%)` }}>
           <div className={`px-5 ${mobile ? 'pt-0.5' : 'card-top'}`}>
             {/* The place on the left, your say on the right, where a thumb already is. */}
-            <div className="flex items-start justify-between gap-4">
+            <div className="flex items-start justify-between gap-3">
               <div className="min-w-0 flex-1">
                 <h2 className="font-display text-[26px] leading-[1.1] tracking-[-0.015em] text-balance">{p.name}</h2>
                 <p className="mt-1.5 text-[14px] leading-[1.3] text-balance text-dim">{cuisineLabel(p)} in {p.neighborhood}, <span role="img" aria-label={`price ${p.priceLevel} of 4`}>{'$'.repeat(p.priceLevel)}</span>{here && `, ${distanceText(p, here)}`}</p>

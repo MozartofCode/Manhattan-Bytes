@@ -1,7 +1,7 @@
 import type { Crowd, Level } from './crowd.ts';
 
 /**
- * What visitors say with one tap: how busy it is right now, and whether they'd go back.
+ * What visitors say with one tap: how busy it is right now, and whether they'd go again.
  * For now answers live only in this browser. A shared database later replaces `load`,
  * `save` and `OTHERS`; the counting below stays the same. An answer holds the place,
  * the answer and the time, and nothing about the person.

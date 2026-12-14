@@ -207,7 +207,7 @@ export function App() {
             <h1 className="font-display text-[21px]">Manhattan Bytes</h1>
             <CrowdKey className="absolute top-12 left-4 !gap-3 !text-[12px]" />
           </header>
-          {vh - sheet > 122 && (
+          {vh - sheet > (dial ? 190 : 122) && (
             <div className="absolute inset-x-3 z-10 flex gap-2" style={{ bottom: sheet + 12 }}>
               {dial ? timepiece('w-full', () => setDial(false)) : (
                 <button type="button" onClick={() => setDial(true)} className="glass flex h-11 items-center gap-2 rounded-full px-4 text-[14px] tabular-nums" aria-label={`${clock(now.minute)} in New York, ${openCount} open. Change the time.`}>
