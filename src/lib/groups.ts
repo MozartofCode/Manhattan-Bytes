@@ -1,4 +1,4 @@
-import { CakeSlice, Citrus, Martini, Pizza, Salad, Sandwich, Soup, UtensilsCrossed, type LucideIcon } from 'lucide-react';
+import { CakeSlice, Citrus, Croissant, Martini, Pizza, Salad, Sandwich, Soup, type LucideIcon } from 'lucide-react';
 import type { CuisineGroup } from './types.ts';
 
 export const GROUPS: { id: CuisineGroup; label: string; short: string; Icon: LucideIcon }[] = [
@@ -9,6 +9,6 @@ export const GROUPS: { id: CuisineGroup; label: string; short: string; Icon: Luc
   { id: 'american-deli', label: 'American and deli', short: 'American', Icon: Sandwich },
   { id: 'bar-drinks', label: 'Bars and cocktails', short: 'Bars', Icon: Martini },
   { id: 'cafe-dessert', label: 'Bakeries and dessert', short: 'Sweets', Icon: CakeSlice },
-  { id: 'other', label: 'French, seafood and others', short: 'Others', Icon: UtensilsCrossed },
+  { id: 'french', label: 'French', short: 'French', Icon: Croissant },
 ];
 export const groupOf = (id: CuisineGroup) => GROUPS.find((g) => g.id === id)!;

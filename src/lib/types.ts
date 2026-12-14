@@ -1,6 +1,6 @@
 export type CuisineGroup =
   | 'italian-pizza' | 'asian' | 'american-deli' | 'latin-mexican'
-  | 'mideast-med' | 'cafe-dessert' | 'bar-drinks' | 'other';
+  | 'mideast-med' | 'cafe-dessert' | 'bar-drinks' | 'french';
 
 export interface Source { title: string; url: string; publisher: string; retrievedAt: string }
 

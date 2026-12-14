@@ -31,6 +31,9 @@ test('relaxes and says so', () => {
   const r = search('ramen in harlem');
   assert.ok(r.matches.length >= 3); assert.match(r.note, /outside Harlem/);
 });
+test('the French button holds every French restaurant and nothing else', () => {
+  for (const p of places) if (p.group !== 'cafe-dessert') assert.equal(p.group === 'french', p.cuisine.includes('french'), p.name); // a French bakery is under Sweets
+});
 test('nonsense gives an empty result', () => assert.equal(search('zzqxv').matches.length, 0));
 test('removing a facet edits the query', () => {
   const p = parse('cheap ramen in harlem');
