@@ -64,15 +64,18 @@ export function crowdDay(p: Place, now: Moment): Slot[] {
   return slots.slice(slots.findIndex((s) => s.crowd), slots.findLastIndex((s) => s.crowd) + 1);
 }
 
-/** When to go today: around the next packed spell, if there is one. */
-export function bestTime(slots: Slot[]): string | null {
-  const ahead = slots.filter((s) => !s.past); const open = ahead.filter((s) => s.crowd);
-  if (!open.length) return null;
+/** The current packed spell, or the next one today. `to` is null when it stays packed until closing. */
+export function packedSpell(slots: Slot[]): { now: boolean; from: number; to: number | null } | null {
+  const ahead = slots.filter((s) => !s.past);
   const start = ahead.findIndex((s) => s.crowd?.name === 'packed');
-  if (start < 0) return 'Shouldn’t get packed today';
+  if (start < 0) return null;
   const calm = ahead.slice(start).find((s) => s.crowd && s.crowd.name !== 'packed');
-  if (ahead[start].now) return calm ? `Go after ${clock(calm.minute)}` : 'Packed until it closes';
-  const before = open[0].minute < ahead[start].minute ? `before ${clock(ahead[start].minute)}` : null;
-  const after = calm ? `after ${clock(calm.minute)}` : null;
-  return before || after ? `Go ${[before, after].filter(Boolean).join(' or ')}` : 'Packed whenever it’s open today';
+  return { now: ahead[start].now, from: ahead[start].minute, to: calm?.minute ?? null };
+}
+
+/** "7:30 to 9:30 pm", naming am or pm once when it's the same. */
+export function spellText({ from, to }: { from: number; to: number | null }): string {
+  if (to === null) return `from ${clock(from)}`;
+  const [a, b] = [clock(from), clock(to)]; const half = / [ap]m$/;
+  return `${a.match(half)?.[0] === b.match(half)?.[0] ? a.replace(half, '') : a} to ${b}`;
 }

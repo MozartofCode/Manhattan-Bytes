@@ -104,17 +104,19 @@ test('newer data replaces older, pins stay put, junk is ignored', () => {
   assert.equal(freshen(is, was), is); assert.equal(freshen(was, {}), was);
 });
 
-const { bestTime, crowdDay } = await import('../src/lib/crowd.ts');
-test('best time: the advice never points at a packed time', () => {
-  const mins = (t) => { const m = t.match(/(\d+)(?::(\d+))? (am|pm)/); return m ? (m[1] % 12) * 60 + +(m[2] ?? 0) + (m[3] === 'pm' ? 720 : 0) : 0; };
+const { packedSpell, spellText, crowdDay } = await import('../src/lib/crowd.ts');
+test('packed spell: starts packed, ends calm, and is only "now" when the card says packed', () => {
   for (const p of places) for (let day = 0; day < 7; day++) for (const minute of [30, 400, 720, 1106, 1290]) {
-    const slots = crowdDay(p, { day, minute }); const text = bestTime(slots);
-    assert.equal(slots.find((s) => s.now)?.crowd?.name, crowdAt(p, { day, minute })?.name);
-    if (!text) { assert.ok(!slots.some((s) => s.crowd && !s.past)); continue; }
-    const after = text.match(/after (.+)$/)?.[1];
-    if (after) assert.ok(slots.find((s) => s.minute % 1440 === (after === 'midnight' ? 0 : mins(after))).crowd.name !== 'packed', `${p.name}: ${text}`);
-    if (/Shouldn/.test(text)) assert.ok(!slots.some((s) => !s.past && s.crowd?.name === 'packed'));
+    const slots = crowdDay(p, { day, minute }); const spell = packedSpell(slots); const is = crowdAt(p, { day, minute })?.name;
+    assert.equal(slots.find((s) => s.now)?.crowd?.name, is);
+    assert.equal(Boolean(spell?.now), is === 'packed', `${p.name} ${day} ${minute}`);
+    if (!spell) { assert.ok(!slots.some((s) => !s.past && s.crowd?.name === 'packed')); continue; }
+    assert.equal(slots.find((s) => s.minute === spell.from).crowd.name, 'packed');
+    if (spell.to !== null) assert.notEqual(slots.find((s) => s.minute === spell.to).crowd.name, 'packed');
   }
+  assert.equal(spellText({ from: 1170, to: 1290 }), '7:30 to 9:30 pm');
+  assert.equal(spellText({ from: 690, to: 840 }), '11:30 am to 2 pm');
+  assert.equal(spellText({ from: 1260, to: null }), 'from 9 pm');
 });
 
 const { backup, hardToWalkInto } = await import('../src/lib/near.ts');

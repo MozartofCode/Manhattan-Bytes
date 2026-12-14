@@ -1,7 +1,7 @@
 import { Fragment, useEffect, useRef, useState } from 'react';
-import { Check, ChevronRight, Clock, Globe, Navigation, Phone, Share, X } from 'lucide-react';
+import { Check, ChevronRight, Globe, Navigation, Phone, Share, X } from 'lucide-react';
 import type { Place } from '../lib/types.ts';
-import { CLOSED_COLOR, CROWD_IS_SAMPLE, bestTime, crowdAt, crowdDay, type Slot } from '../lib/crowd.ts';
+import { CLOSED_COLOR, CROWD_IS_SAMPLE, crowdAt, crowdDay, packedSpell, spellText, type Slot } from '../lib/crowd.ts';
 import { cuisineLabel } from '../lib/format.ts';
 import { clock, openStatus, type Moment } from '../lib/hours.ts';
 import { backup, distanceText, type Spot } from '../lib/near.ts';
@@ -21,6 +21,8 @@ interface Props {
 }
 
 const ROUND = 'grid size-12 shrink-0 place-items-center rounded-full bg-white/[0.08] text-text transition-colors hover:bg-white/[0.16]';
+/** "9:30 pm" stays on one line. */
+const keep = (s: string) => s.replace(/ (?=[ap]m\b)/g, '\u00a0');
 /** "the Filetti pie (cherry tomatoes, buffalo mozzarella)" is too long to order out loud. */
 const dish = (s: string) => { const t = s.replace(/\s*\(.*\)/, '').replace(/^(the|an?) /, ''); return t.charAt(0).toUpperCase() + t.slice(1); };
 
@@ -45,8 +47,13 @@ export function PlaceCard({ now, live, away, here, place: p, mobile, others, onC
   const instead = crowd?.name === 'packed' ? backup(p, others, now) : null;
   const insteadCrowd = instead && crowdAt(instead, now);
   const shown = peek ? peek.crowd : crowd; const color = shown?.color ?? CLOSED_COLOR;
-  const when = peek && !peek.now ? `at ${clock(peek.minute)}` : away ? `at ${clock(now.minute)}` : 'now';
-  const advice = (crowd ? bestTime(today) ?? hours?.text : hours?.text.replace('Closed, opens', 'Opens'))?.replace(/ (?=[ap]m\b)/g, '\u00a0'); // "9:30 pm" stays on one line
+  // One line says how busy it is and how long that lasts: "Packed until 9:30 pm", "Closed until 5 pm".
+  const spell = packedSpell(today);
+  const when = keep(peek && !peek.now ? `at ${clock(peek.minute)}`
+    : spell?.now ? `until ${spell.to === null ? 'it closes' : clock(spell.to)}`
+    : !crowd && hours?.text.startsWith('Closed, opens') ? hours.text.replace('Closed, opens', 'until')
+    : away ? `at ${clock(now.minute)}` : 'now');
+  const later = spell && !spell.now ? keep(`Packed ${spellText(spell)}`) : null;
   const sources = [...new Map(p.sources.map((x) => [x.publisher, x])).values()];
 
   const answer = (m: Mine) => { setMine(m); setSaved(save(p.id, m)); };
@@ -68,19 +75,19 @@ export function PlaceCard({ now, live, away, here, place: p, mobile, others, onC
               <h2 className="min-w-0 flex-1 font-display text-[28px] leading-[1.12] tracking-[-0.015em] text-balance">{p.name}</h2>
               <button type="button" className="icon-btn -mt-0.5 -mr-2.5 -mb-2 shrink-0" onClick={onClose} aria-label="Close"><X size={19} /></button>
             </div>
-            {/* Where it is on the left, what to do about the crowd on the right. Too narrow for both, and the right half moves down as one. */}
+            {/* Where it is, and when that's no good, somewhere like it that isn't packed. */}
             <div className="mt-1.5 flex flex-wrap items-center justify-between gap-x-4 gap-y-2.5 text-[14px] leading-tight">
               <p className="text-dim">{cuisineLabel(p)} in {p.neighborhood}, <span role="img" aria-label={`price ${p.priceLevel} of 4`}>{'$'.repeat(p.priceLevel)}</span>{here && `, ${distanceText(p, here)}`}</p>
-              <div className="flex min-w-0 flex-wrap items-center gap-x-3 gap-y-2">
-                {advice && <p className="flex items-center gap-1.5"><Clock aria-hidden size={15} strokeWidth={1.8} className="shrink-0 text-dim" />{advice}</p>}
-                {instead && (
-                  <button type="button" onClick={() => onOpen(instead.id)} className="flex h-8 max-w-full min-w-0 items-center gap-2 rounded-full bg-white/[0.09] pr-2 pl-3 transition-colors hover:bg-white/[0.17]">
-                    <CrowdMark height={15} crowd={insteadCrowd} /><span className="truncate">Try {instead.name}</span><ChevronRight aria-hidden size={15} className="-ml-0.5 shrink-0 text-dim" />
-                  </button>
-                )}
-              </div>
+              {instead && (
+                <button type="button" onClick={() => onOpen(instead.id)} className="flex h-8 max-w-full min-w-0 items-center gap-2 rounded-full bg-white/[0.09] pr-2 pl-3 transition-colors hover:bg-white/[0.17]">
+                  <CrowdMark height={15} crowd={insteadCrowd} /><span className="truncate">Try {instead.name} instead</span><ChevronRight aria-hidden size={15} className="-ml-0.5 shrink-0 text-dim" />
+                </button>
+              )}
             </div>
-            <p className="mt-3.5 pb-3 text-[20px] leading-tight font-medium tabular-nums transition-colors" style={{ color }}><span className="inline-block first-letter:uppercase">{shown ? shown.name : 'Closed'}</span> {when}</p>
+            <div className="mt-3.5 flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 pb-3 leading-tight tabular-nums">
+              <p className="text-[20px] font-medium transition-colors" style={{ color }}><span className="inline-block first-letter:uppercase">{shown ? shown.name : 'Closed'}</span> {when}</p>
+              {later && <p className="text-[14px] text-dim">{later}</p>}
+            </div>
           </div>
           {today.some((s) => !s.past && s.crowd) && <DayCurve slots={today} level={crowd?.level ?? null} minute={now.minute + (now.minute < 300 ? 1440 : 0)} color={color} peek={peek} onPeek={setPeek} />}
         </header>
