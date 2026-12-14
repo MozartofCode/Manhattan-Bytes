@@ -1,4 +1,4 @@
-import { useEffect, useState, type KeyboardEvent, type RefObject } from 'react';
+import { useEffect, useState, type KeyboardEvent, type ReactNode, type RefObject } from 'react';
 import { Search, X } from 'lucide-react';
 import type { Facet, Parsed } from '../lib/search.ts';
 import type { CuisineGroup } from '../lib/types.ts';
@@ -27,7 +27,7 @@ function useExample(paused: boolean) {
 }
 
 interface InputProps {
-  query: string; clearable: boolean; hasResults: boolean; activeOption: string | undefined; inputRef: RefObject<HTMLInputElement | null>; className?: string;
+  query: string; clearable: boolean; /** Sits at the end of the box. */ action?: ReactNode; hasResults: boolean; activeOption: string | undefined; inputRef: RefObject<HTMLInputElement | null>; className?: string;
   onQuery(q: string): void; onClear(): void; onKeyDown(e: KeyboardEvent<HTMLInputElement>): void; onFocus?(): void;
 }
 export function SearchInput(p: InputProps) {
@@ -43,7 +43,8 @@ export function SearchInput(p: InputProps) {
         aria-label="What are you craving?" placeholder={example || ' '} autoComplete="off" autoCorrect="off" spellCheck={false} enterKeyHint="search"
         className="h-full min-w-0 flex-1 bg-transparent px-3 text-[19px] tracking-[-0.01em] text-text outline-none placeholder:text-dim/75"
       />
-      {p.clearable && <button type="button" className="icon-btn mr-1.5 shrink-0" onClick={p.onClear} aria-label="Clear search"><X size={18} /></button>}
+      {p.clearable && <button type="button" className={`icon-btn shrink-0 ${p.action ? '' : 'mr-1.5'}`} onClick={p.onClear} aria-label="Clear search"><X size={18} /></button>}
+      {p.action}
     </div>
   );
 }

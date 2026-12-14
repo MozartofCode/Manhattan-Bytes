@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState, type KeyboardEvent } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
-import { Clock, List, LoaderCircle, LocateFixed, Maximize, Minus, PanelLeftClose, Plus, SlidersHorizontal } from 'lucide-react';
+import { List, LoaderCircle, LocateFixed, Maximize, Minus, PanelLeftClose, Plus, SlidersHorizontal } from 'lucide-react';
 import curated from '../data/curated.json';
 import { createSearch, parse, without, type Facet } from './lib/search.ts';
 import type { CuisineGroup, CuratedFile, Place } from './lib/types.ts';
@@ -8,8 +8,8 @@ import { useReducedMotion, useViewport } from './lib/useViewport.ts';
 import { MapView, type MapHandle } from './components/MapView.tsx';
 import { CuisineLamps, SearchInput, Shortcuts, Tokens } from './components/Controls.tsx';
 import { PAGE, ResultsRail, countText } from './components/ResultsRail.tsx';
-import { CityClock } from './components/CityClock.tsx';
-import { clock, nycNow, openStatus, type Moment } from './lib/hours.ts';
+import { CityClock, ClockButton } from './components/CityClock.tsx';
+import { nycNow, openStatus, type Moment } from './lib/hours.ts';
 import { skyAt, sunTimes } from './lib/sky.ts';
 import { CrowdKey } from './components/CrowdKey.tsx';
 import { HOME_TITLE, idFromPath, pathFor } from './lib/links.ts';
@@ -108,6 +108,16 @@ export function App() {
   }, [mobile]);
   useEffect(() => { if (keyboard) { setSnap('full'); return () => setSnap((s) => (s === 'full' ? 'half' : s)); } }, [keyboard]);
 
+  // Only offered where it can work: some browsers, and people who said no, block location.
+  const [canLocate, setCanLocate] = useState(false);
+  useEffect(() => {
+    if (!('geolocation' in navigator)) return;
+    if (!navigator.permissions) { setCanLocate(true); return; }
+    let state: PermissionStatus | undefined; const read = () => setCanLocate(state?.state !== 'denied');
+    navigator.permissions.query({ name: 'geolocation' }).then((x) => { state = x; read(); x.addEventListener('change', read); }, () => setCanLocate(true));
+    return () => state?.removeEventListener('change', read);
+  }, []);
+
   const near = async () => {
     setTrouble(null);
     if (here) { setHere(null); return; }
@@ -164,21 +174,24 @@ export function App() {
   const empty = !selectedId && !result.matches.length && !keyboard;
   const [cardHeight, setCardHeight] = useState(0);
   const fit = selectedId ? (cardHeight ? cardHeight + HANDLE : undefined) : empty ? EMPTY : undefined;
-  const sheet = snapHeight(snap, vh, fit);
+
   const insets = mobile
-    ? { top: selectedId ? 48 : 104, right: 54, left: 10, bottom: snapHeight(snap === 'full' ? 'half' : snap, vh, fit) + (dial ? 114 : 26) }
+    ? { top: dial ? 150 : selectedId ? 48 : 104, right: 54, left: 10, bottom: snapHeight(snap === 'full' ? 'half' : snap, vh, fit) + 18 }
     : { top: 126, bottom: 88, left: result.matches.length && listOpen ? 352 : 24, right: selectedId ? 412 : 24 };
 
   const changeGroup = (g: CuisineGroup | null) => { if (g && query && !search(query, g, now).matches.length) apply(''); setGroup(g); setSelectedId(null); if (g) setSnap((s) => (s === 'peek' ? 'half' : s)); };
+  const nearLabel = here ? 'Stop showing what’s near me' : 'Near me: open and not packed';
+  const nearIcon = locating ? <LoaderCircle aria-hidden size={18} className="animate-spin" /> : <LocateFixed aria-hidden size={18} />;
   const field = (className: string) => (
     <SearchInput
       className={className} query={query} clearable={Boolean(query) || group !== null || here !== null} inputRef={input}
+      action={canLocate && <button type="button" className={`icon-btn mr-1.5 shrink-0 ${here ? '!bg-accent !text-white' : ''}`} aria-pressed={here !== null} aria-label={nearLabel} title={nearLabel} disabled={locating} onClick={near}>{nearIcon}</button>}
       hasResults={result.matches.length > 0} activeOption={hoveredId && result.matches.some((p) => p.id === hoveredId) ? `opt-${hoveredId}` : undefined}
       onQuery={(q) => { setQuery(q); setSelectedId(null); setTray(false); }} onClear={clear} onKeyDown={onInputKey}
       onFocus={() => { if (mobile) setSnap((s) => (s === 'peek' ? 'half' : s)); }}
     />
   );
-  const timepiece = (className: string, onClose?: () => void) => <CityClock onClose={onClose} now={now} live={live} away={Boolean(visit)} sun={sun} openCount={openCount} onChange={setVisit} className={className} />;
+  const timepiece = (className: string, slim = false) => <CityClock slim={slim} now={now} live={live} away={Boolean(visit)} sun={sun} openCount={openCount} onChange={setVisit} className={className} />;
   const tokens = (className: string) => <Tokens away={Boolean(visit)} parsed={parsed} onRemove={(f: Facet) => apply(without(query, f))} className={className} />;
   const hide = !mobile && <button type="button" className="icon-btn -mr-2 shrink-0" onClick={() => setListOpen(false)} aria-label="Hide the list" title="Hide the list"><PanelLeftClose size={17} /></button>;
   const rail = result.matches.length > 0 && (
@@ -189,8 +202,6 @@ export function App() {
   const shortcuts = (className = '') => <Shortcuts options={options} parsed={parsed} onToggle={toggle} className={className} />;
   const tuned = options.some((x) => parsed.facets.some((f) => f.text === x.words));
   const card = selected && <PlaceCard here={here} others={data.places} onOpen={open} now={now} live={live} away={Boolean(visit)} place={selected} mobile={mobile} onFit={mobile ? setCardHeight : undefined} onClose={mobile ? () => setSelectedId(null) : close} />;
-  const nearLabel = here ? 'Stop showing what’s near me' : 'Near me: open and not packed';
-  const nearIcon = locating ? <LoaderCircle aria-hidden size={16} className="animate-spin" /> : <LocateFixed aria-hidden size={16} />;
   const enter = reducedMotion ? { initial: false as const, animate: {}, exit: { opacity: 0 } } : {
     initial: { opacity: 0, y: 18, filter: 'blur(10px)' }, animate: { opacity: 1, y: 0, filter: 'blur(0px)' }, exit: { opacity: 0, y: 10, filter: 'blur(6px)', transition: { duration: 0.14 } },
   };
@@ -206,21 +217,9 @@ export function App() {
           <header className="pointer-events-none absolute inset-x-0 top-0 z-10 flex items-center justify-between bg-gradient-to-b from-ink from-30% to-transparent px-4 pt-3 pb-16">
             <h1 className="font-display text-[21px]">Manhattan Bytes</h1>
             <CrowdKey className="absolute top-12 left-4 !gap-3 !text-[12px]" />
+            <ClockButton now={now} away={Boolean(visit)} sun={sun} openCount={openCount} open={dial} onClick={() => setDial((d) => !d)} />
           </header>
-          {vh - sheet > (dial ? 190 : 122) && (
-            <div className="absolute inset-x-3 z-10 flex gap-2" style={{ bottom: sheet + 12 }}>
-              {dial ? timepiece('w-full', () => setDial(false)) : (
-                <button type="button" onClick={() => setDial(true)} className="glass flex h-11 items-center gap-2 rounded-full px-4 text-[14px] tabular-nums" aria-label={`${clock(now.minute)} in New York, ${openCount} open. Change the time.`}>
-                  <Clock aria-hidden size={16} style={{ color: sky.shore }} />{clock(now.minute)}<span className="text-dim">{openCount} open</span>
-                </button>
-              )}
-              {!dial && (
-                <button type="button" onClick={near} disabled={locating} aria-pressed={here !== null} aria-label={nearLabel} className={`glass flex h-11 items-center gap-2 rounded-full px-4 text-[14px] ${here ? '!border-accent-soft !bg-accent' : ''}`}>
-                  {nearIcon}Near me
-                </button>
-              )}
-            </div>
-          )}
+          {dial && timepiece('!absolute inset-x-3 top-[76px] z-30', true)}
           <BottomSheet snap={snap} vh={vh} fit={fit} reducedMotion={reducedMotion} onSnap={setSnap}>
             {card ? <div className="min-h-0 flex-1">{card}</div> : (
               <div className="scroll-quiet min-h-0 flex-1 overflow-y-auto overscroll-contain">
@@ -244,9 +243,6 @@ export function App() {
                 <h1 className="shrink-0 font-display text-[21px] leading-none tracking-[-0.01em] xl:text-[24px]">Manhattan Bytes</h1>
                 {field('h-12 min-w-0 flex-1')}
                 <CuisineLamps group={group} onGroup={changeGroup} className="w-[376px] shrink-0" />
-                <button type="button" className="chip !h-11 !px-4" aria-pressed={here !== null} aria-label={nearLabel} title={nearLabel} disabled={locating} onClick={near}>
-                  {nearIcon}<span className="hidden xl:inline">Near me</span>
-                </button>
                 <button type="button" className="chip relative !h-11 !px-4 xl:-ml-3" aria-expanded={tray} aria-controls="tray" aria-pressed={tray} onClick={() => setTray((t) => !t)}>
                   <SlidersHorizontal aria-hidden size={16} />Mood
                   {tuned && !tray && <span className="absolute -top-0.5 right-1 size-2.5 rounded-full bg-accent-soft shadow-[0_0_10px_var(--accent)]"><span className="sr-only">, filters on</span></span>}
