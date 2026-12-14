@@ -1,0 +1,18 @@
+# name | hours (OpenStreetMap format) | the restaurant's own page they were read on (2026-12-13)
+# Wins over OpenStreetMap. Only own sites and the open map may be used here; a place with neither says "No hours yet".
+# "none" drops OpenStreetMap hours that are plainly wrong.
+Buvette | Mo-Su 08:00-24:00 | https://www.ilovebuvette.com/eat-drink-newyork-location
+Cote | Su-We 17:00-23:00; Th-Sa 17:00-24:00 | https://www.cotekoreansteakhouse.com/locations/cotenycflatiron
+Keens Steakhouse | Mo-Fr 11:45-22:30; Sa 17:00-22:30; Su 17:00-21:30 | https://keens.com/specials
+Sushi Yasuda | Mo-Fr 12:00-14:00,18:00-22:00; Sa 17:00-22:00 | https://sushiyasuda.com/information.html
+The Odeon | Mo 11:00-22:00; Tu-Fr 11:00-23:00; Sa 10:00-23:00; Su 10:00-22:00 | https://www.theodeonrestaurant.com/directions
+Katz's Delicatessen | Mo-Th 08:00-23:00; Fr 08:00-24:00; Sa 00:00-24:00; Su 00:00-23:00 | https://katzsdelicatessen.com/location
+Cervo's | Mo-Su 17:30-23:00 | https://www.cervosnyc.com
+Kiki's | Su-Mo 12:00-23:00; Tu-Sa 12:00-24:00 | https://kikisnyc.com/reservation.html
+John's of Bleecker Street | Su-Th 11:30-22:00; Fr-Sa 11:30-23:00 | https://johnsofbleecker.com
+4 Charles Prime Rib | Mo-Th 16:00-23:30; Fr 12:00-23:30; Sa 11:00-23:30; Su 11:00-22:00 | https://www.nycprimerib.com/about
+Margon | Mo-Fr 07:00-17:00; Sa 08:00-17:00 | https://www.margonrestaurant.com
+Daniel | Tu-Su 17:00-21:30 | https://www.danielnyc.com/
+Los Tacos No. 1 | Mo-Sa 11:00-22:00; Su 11:00-21:00 | https://www.openstreetmap.org/node/4300475590
+Via Carota | Mo-Th 11:00-23:00; Fr-Su 10:00-23:00 | https://www.viacarota.com
+B&H Dairy | none

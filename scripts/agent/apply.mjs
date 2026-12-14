@@ -14,7 +14,7 @@ let put = 0; let wrong = 0;
 for (const f of findings) {
   if (!FACTS.includes(f.field) || !(['fix', 'add'].includes(f.kind) || (f.kind === 'ask' && f.ok))) continue;
   const card = cards.find((p) => p.id === f.place); const tip = f.field === 'goodToKnow';
-  if (tip ? card?.goodToKnow.includes(f.after) : card?.[f.field] === f.after) continue; // already there
+  if (tip ? card?.goodToKnow?.includes(f.after) : card?.[f.field] === f.after) continue; // already there
   const pages = JSON.parse(fs.readFileSync(`.cache/agent/${f.place}/${day}.json`, 'utf8')).pages; const bad = problems(f, card, pages);
   if (bad.length) { wrong++; console.error(`✗ ${f.place}, ${f.field}: ${bad.join('; ')}`); continue; }
   const c = (checked[f.place] ??= {}); put++;

@@ -4,6 +4,7 @@ const errors = [];
 let data;
 try { data = JSON.parse(fs.readFileSync('data/curated.json', 'utf8')); } catch (e) { console.error(`curated.json does not parse: ${e.message}`); process.exit(1); }
 const REQUIRED = ['id', 'name', 'lat', 'lng', 'neighborhood', 'address', 'group', 'cuisine', 'priceLevel', 'verdict', 'orderThis', 'skipThis', 'tags', 'vibe', 'bestFor', 'score', 'confidence', 'sources', 'lastResearchedAt', 'status'];
+const REVIEWS = /(^|\.)(wanderlog|tripexpert|timeout|theinfatuation|yelp|tripadvisor|google|reddit|eater|nymag|grubstreet|michelin|opentable|resy|atly|zabihah|foodle|frankiapp|nyc|aaa|joinpearl|evgrieve|finedininglovers)\.(com|co|ie|pro|co\.uk)$/;
 const ids = new Set();
 for (const p of data.places) {
   const bad = (m) => errors.push(`${p.id ?? p.name ?? '?'}: ${m}`);
@@ -13,29 +14,20 @@ for (const p of data.places) {
   for (const k of ['score', 'confidence']) if (!(p[k] >= 0 && p[k] <= 1)) bad(`${k} outside 0–1`);
   if (![1, 2, 3, 4].includes(p.priceLevel)) bad('priceLevel must be 1–4');
   if (!['open', 'closed', 'unsure'].includes(p.status)) bad('unknown status');
-  if (p.verdict?.length > (p.researched ? 240 : 200)) bad(`verdict is ${p.verdict.length} characters`);
+  if (p.verdict?.length > 200) bad(`verdict is ${p.verdict.length} characters`);
+  if (!p.sources?.length) bad('needs a source');
+  // Only the places' own sites and open records: nothing from review or listing sites, and no reviews or scores.
+  for (const s of p.sources ?? []) if (!['Its own site', 'NYC Open Data', 'OpenStreetMap'].includes(s.publisher) || s.notes) bad(`${s.publisher} is not a source we use`);
+  for (const k of ['ratings', 'love', 'but', 'goIf', 'skipIf', 'split']) if (p[k]) bad(`${k} came from review sites`);
+  for (const u of [p.website, p.hoursSource, ...(p.sources ?? []).map((s) => s.url)]) if (u && REVIEWS.test(new URL(u).hostname)) bad(`review or listing site: ${u}`);
+  if (p.openingHours && !p.hoursSource) bad('hours need a source');
+  if (p.line && (p.line.length > 62 || /[.]$/.test(p.line))) bad('line must be one short phrase without a full stop');
+  if (p.goodToKnow && (p.goodToKnow.length > 3 || p.goodToKnow.some((t) => t.length > 42))) bad('goodToKnow takes up to 3 short facts');
   if (p.researched) {
-    if (!(p.sources?.length >= 3)) bad('a researched summary needs at least 3 sources');
-    if (p.sources?.some((s) => /\/search[/?]/.test(s.url))) bad('a researched summary must link pages, not searches');
-    for (const k of ['goIf', 'skipIf']) if (!p[k] || p[k].length > 60) bad(`${k} must be 1–60 characters`);
-    if (!p.line || p.line.length > 52 || /[.]$/.test(p.line)) bad('line must be one short phrase without a full stop');
-    for (const k of ['love', 'but']) if (!p[k] || p[k].length > 46 || /[.]$/.test(p[k])) bad(`${k} must be one short phrase without a full stop`);
-    if (!Array.isArray(p.goodToKnow) || p.goodToKnow.length > 3 || p.goodToKnow.some((t) => t.length > 42)) bad('goodToKnow takes up to 3 short facts');
-    if (p.split && !(p.split.critics && p.split.diners)) bad('split needs both sides');
-    for (const r of p.ratings ?? []) if (!r.by || !(r.value > 0 && r.value <= r.outOf) || !/^https:/.test(r.url)) bad(`bad rating from ${r.by}`);
-    if (new Set(p.ratings?.map((r) => r.by)).size !== p.ratings?.length) bad('two ratings from one source');
-    if (p.sources.filter((s) => s.notes?.length).length < 3) bad('at least 3 sources need a note on what they say');
-    for (const n of p.sources.flatMap((s) => s.notes ?? [])) {
-      if (!n.text || n.text.length > 96) bad(`note must be 1–96 characters: ${n.text}`);
-      if (/["“”]/.test(n.text)) bad(`notes are in our own words, never quotes: ${n.text}`);
-      if (n.stars !== undefined && !(n.stars >= 1 && n.stars <= 5 && n.when)) bad('a diner\'s note needs 1–5 stars and a month');
-    }
-    if (new Set(p.sources?.map((s) => s.url)).size !== p.sources?.length) bad('duplicate source');
-  }
-  if (!p.researched) { // a shorter card may leave things out, but never claim more than it can show
-    if (p.ratings || p.love || p.but || p.goodToKnow || p.sources.some((s) => s.notes)) bad('only a researched card has reviews, ratings or tips');
-    if (p.openingHours && !p.hoursSource) bad('hours need a source');
-    if (p.line && (p.line.length > 62 || /[.]$/.test(p.line))) bad('line must be one short phrase without a full stop');
+    if (!p.line) bad('a full card needs a line');
+    if (!p.orderThis.length) bad('a full card needs something to order');
+  } else { // a shorter card may leave things out, but never claim more than it can show
+    if (p.goodToKnow?.length) bad('only a full card has tips');
     if (p.orderThis.length && !p.website) bad('dishes come from the place\'s own site');
   }
   if (p.website && !/^https?:\/\//.test(p.website)) bad('website must be a link');

@@ -16,9 +16,8 @@ export const distanceText = (a: Spot, b: Spot) => {
 const REACH = 20; // minutes on foot
 const ENOUGH = 3;
 
-/** Booked out weeks ahead, invitation only, or known for very long waits: no use to someone who is hungry now. */
-export const hardToWalkInto = (p: Place) => (!p.researched && p.priceLevel === 4) || (p.goodToKnow ?? []).some((t) =>
-  (/^(tables open|book(ing)? |invitation|set menu)/i.test(t) && !/skip the wait|weekend|parlor|in back/i.test(t)) || /waits? of|lines of|leave your name/i.test(t));
+/** Places to plan for: no use to someone who is hungry now. The most expensive of the shorter cards count too. */
+export const hardToWalkInto = (p: Place) => Boolean(p.bookAhead) || (!p.researched && p.priceLevel === 4);
 
 /** Open, not packed, and close: the nearest first. `walkIn` also leaves out places you can't just turn up at. */
 export function nearby(list: Place[], here: Spot, now: Moment, walkIn = false): { matches: Place[]; note?: string } {

@@ -16,46 +16,26 @@ const rows = fs.readFileSync('scripts/seed-places.txt', 'utf8').split('\n').filt
 const FIXED = { 'Shake Shack': [40.74153, -73.98816], 'The Halal Guys': [40.76178, -73.97915], Tatiana: [40.77272, -73.98305] };
 // Moved recently: use the new address, because the OpenStreetMap pin may still be the old shop.
 const MOVED = new Set(['Mei Lai Wah']);
-const today = Date.UTC(2026, 11, 13);
-const day = (n) => new Date(today - n * 864e5).toISOString().slice(0, 10);
+const today = '2026-12-13';
 
-// Hours read from the web, for places OpenStreetMap has none (or wrong ones) for.
+// Hours read on the restaurants' own sites, for places OpenStreetMap has none (or wrong ones) for.
 const webHours = new Map(fs.readFileSync('scripts/seed-hours.txt', 'utf8').split('\n').filter((l) => l && l[0] !== '#').map((l) => l.split('|').map((s) => s.trim())).map(([name, spec, url]) => [name, { spec, url }]));
 for (const name of webHours.keys()) if (!rows.some((r) => r[0] === name)) throw new Error(`seed-hours.txt: no place called ${name}`);
 
-// Real summaries, for every place.
-const { _about, ...summaries } = JSON.parse(fs.readFileSync('scripts/seed-summaries.json', 'utf8'));
-for (const name of Object.keys(summaries)) if (!rows.some((r) => r[0] === name)) throw new Error(`seed-summaries.json: no place called ${name}`);
-
-// The quick decision: go if, skip if, good to know, and where critics and diners differ.
-const guide = new Map(fs.readFileSync('scripts/seed-guide.txt', 'utf8').split('\n').filter((l) => l && l[0] !== '#').map((l) => l.split('|').map((s) => s.trim())).map(([name, goIf, skipIf, know, split = '']) => {
-  const [critics, diners] = split.split('>').map((s) => s.trim());
-  return [name, { goIf, skipIf, goodToKnow: know.split(';').map((s) => s.trim()).filter(Boolean), ...(diners && { split: { critics, diners } }) }];
-}));
-for (const name of guide.keys()) if (!rows.some((r) => r[0] === name)) throw new Error(`seed-guide.txt: no place called ${name}`);
-
-const lines = new Map(fs.readFileSync('scripts/seed-lines.txt', 'utf8').split('\n').filter((l) => l && l[0] !== '#').map((l) => l.split('|').map((s) => s.trim())));
-for (const name of lines.keys()) if (!rows.some((r) => r[0] === name)) throw new Error(`seed-lines.txt: no place called ${name}`);
-const said = new Map(fs.readFileSync('scripts/seed-said.txt', 'utf8').split('\n').filter((l) => l && l[0] !== '#').map((l) => l.split('|').map((s) => s.trim())).map(([name, love, but]) => [name, { love, but }]));
-for (const name of said.keys()) if (!rows.some((r) => r[0] === name)) throw new Error(`seed-said.txt: no place called ${name}`);
-// What each source says, in our words, and the overall ratings as printed on the pages we read.
-const ratings = JSON.parse(fs.readFileSync('scripts/seed-ratings.json', 'utf8'));
-const comments = new Map();
-for (const l of fs.readFileSync('scripts/seed-comments.txt', 'utf8').split('\n').filter((l) => l && l[0] !== '#')) {
-  if (l.startsWith('== ')) { comments.set(l.slice(3).trim(), []); continue; }
-  const m = l.match(/^(\d) (?:([1-5])\* (\w{3} \d{4}): )?(.+)$/);
-  if (!m) throw new Error(`seed-comments.txt: can't read "${l}"`);
-  [...comments.values()].at(-1).push({ source: +m[1], text: m[4].trim(), ...(m[2] && { stars: +m[2], when: m[3] }) });
-}
-for (const [name, list] of comments) for (const c of list) if (!summaries[name]?.sources[c.source]) throw new Error(`seed-comments.txt: ${name} has no source ${c.source}`);
+// The words on each card, and the open records and own sites its facts come from. No review sites, critics or diners.
+const cards = new Map(fs.readFileSync('scripts/seed-cards.txt', 'utf8').split('\n').filter((l) => l && l[0] !== '#').map((l) => l.split('|').map((s) => s.trim()))
+  .map(([name, line, order, tips = '', book = '']) => [name, { line, verdict: `${line}.`, orderThis: list(order), goodToKnow: tips.split(';').map((s) => s.trim()).filter(Boolean), ...(book && { bookAhead: true }) }]));
+for (const name of cards.keys()) if (!rows.some((r) => r[0] === name)) throw new Error(`seed-cards.txt: no place called ${name}`);
+const origins = JSON.parse(fs.readFileSync('scripts/seed-sources.json', 'utf8'));
 const contacts = JSON.parse(fs.readFileSync('scripts/seed-contacts.json', 'utf8'));
 
 // Facts the research agent has checked since. They win over everything above.
 const checked = JSON.parse(fs.readFileSync('data/agent/checked.json', 'utf8'));
 
 const places = [];
-for (const [i, r] of rows.entries()) {
-  const [name, address, neighborhood, group, cuisine, price, score, tags, vibe, bestFor, order, skip, verdict] = r;
+for (const r of rows) {
+  const [name, address, neighborhood, group, cuisine, price, score, tags, vibe, bestFor] = r;
+  const card = cards.get(name); if (!card) throw new Error(`seed-cards.txt: nothing for ${name}`);
   if (!FIXED[name] && !cache[address]) {
     const u = `https://geosearch.planninglabs.nyc/v2/search?size=1&text=${encodeURIComponent(address + ', Manhattan, New York, NY')}`;
     const f = (await (await fetch(u)).json()).features?.[0];
@@ -71,38 +51,19 @@ for (const [i, r] of rows.entries()) {
   const near = osm && osm.d < 150;
   if (!near) console.warn(`CHECK ${name} @ ${geo.label ?? address}: ${osm ? `nearest OSM match ${Math.round(osm.d)} m away` : 'no OSM match'}`);
   const at = near && !MOVED.has(name) ? osm : geo;
-  const q = encodeURIComponent(`"${name}"`);
   places.push({
     id: `${slug(name)}-${slug(neighborhood)}`,
     ...(near && { osmId: osm.osmId }),
     name, lat: +at.lat.toFixed(5), lng: +at.lng.toFixed(5), neighborhood, address, group,
-    cuisine: list(cuisine), priceLevel: +price, verdict,
-    orderThis: list(order), skipThis: skip ? [skip] : [],
+    cuisine: list(cuisine), priceLevel: +price, researched: true, ...card, ...contacts[name], skipThis: [],
     tags: list(tags), vibe: list(vibe), bestFor: list(bestFor),
-    ...(webHours.has(name) ? { openingHours: webHours.get(name).spec, hoursSource: webHours.get(name).url } : near && osm.openingHours && { openingHours: osm.openingHours }),
+    ...(webHours.get(name)?.spec === 'none' ? {} : webHours.has(name) ? { openingHours: webHours.get(name).spec, hoursSource: webHours.get(name).url } : near && osm.openingHours && { openingHours: osm.openingHours, hoursSource: `https://www.openstreetmap.org/${osm.osmId}` }),
     score: +score,
-    // Sample evidence level so every confidence state shows up in the UI.
-    confidence: i % 11 === 6 ? 0.42 : +(0.62 + ((i * 37) % 34) / 100).toFixed(2),
-    sources: [
-      { title: `${name} on r/FoodNYC`, url: `https://www.reddit.com/r/FoodNYC/search/?q=${q}&restrict_sr=1`, publisher: 'Reddit', retrievedAt: day(i % 40) },
-      ...(i % 11 === 6 ? [] : [{ title: `${name} on Eater NY`, url: `https://www.google.com/search?q=site%3Any.eater.com+${q}`, publisher: 'Eater NY', retrievedAt: day(i % 40) }]),
-      ...(i % 3 === 0 && i % 11 !== 6 ? [{ title: `${name} on The Infatuation`, url: `https://www.google.com/search?q=site%3Atheinfatuation.com+${q}`, publisher: 'The Infatuation', retrievedAt: day(i % 40) }] : []),
-    ],
-    firstResearchedAt: day(60 + (i % 30)), lastResearchedAt: day(i % 40), status: 'open',
+    confidence: 0.9,
+    sources: [...origins[name].map(([publisher, url, title]) => ({ title, url, publisher, retrievedAt: today })), ...(near ? [{ title: `${name} on the open map`, url: `https://www.openstreetmap.org/${osm.osmId}`, publisher: 'OpenStreetMap', retrievedAt: today }] : [])],
+    firstResearchedAt: today, lastResearchedAt: today, status: 'open',
   });
-}
-for (const p of places) {
-  const s = summaries[p.name]; if (!s) { console.warn('NO SUMMARY', p.name); continue; }
-  if (!guide.has(p.name)) console.warn('NO GUIDE', p.name);
-  Object.assign(p, {
-    researched: true, verdict: s.verdict, line: lines.get(p.name), ...said.get(p.name), ...guide.get(p.name), ...contacts[p.name], orderThis: s.order, skipThis: [],
-    sources: s.sources.map(([publisher, url, title], i) => {
-      const notes = (comments.get(p.name) ?? []).filter((c) => c.source === i).map(({ source, ...c }) => c);
-      return { title, url, publisher, retrievedAt: s.readAt, ...(notes.length && { notes }) };
-    }),
-    ratings: ratings[p.name] ?? [],
-    firstResearchedAt: s.readAt, lastResearchedAt: s.readAt,
-  });
+  const p = places.at(-1); if (p.sources.length < 2) p.confidence = 0.42;
 }
 for (const [id, c] of Object.entries(checked)) {
   const p = places.find((x) => x.id === id); if (!p) throw new Error(`checked.json: no place called ${id}`);

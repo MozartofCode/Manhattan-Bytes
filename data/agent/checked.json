@@ -1,0 +1,361 @@
+{
+ "adriennes-pizzabar-financial-district": {
+  "openingHours": {
+   "value": "Mo 11:30-22:00; Tu-We 11:30-23:00; Th-Sa 11:30-24:00; Su 11:30-22:00",
+   "from": "https://www.adriennespizzabar.com",
+   "day": "2026-12-13"
+  }
+ },
+ "attaboy-lower-east-side": {
+  "openingHours": {
+   "value": "Mo-Su 17:00-03:00",
+   "from": "https://attaboy.us/nyc",
+   "day": "2026-12-13"
+  }
+ },
+ "balthazar-soho": {
+  "openingHours": {
+   "value": "Mo-Fr 08:00-24:00; Sa-Su 09:00-24:00",
+   "from": "https://balthazarny.com/contact-us/",
+   "day": "2026-12-13"
+  }
+ },
+ "barney-greengrass-upper-west-side": {
+  "openingHours": {
+   "value": "Tu-Fr 08:30-16:00; Sa-Su 08:30-17:00",
+   "from": "https://www.barneygreengrass.com/",
+   "day": "2026-12-13"
+  }
+ },
+ "bemelmans-bar-upper-east-side": {
+  "openingHours": {
+   "value": "Mo 12:00-24:00; Tu-Th 12:00-00:30; Fr 12:00-01:00; Sa 15:00-01:00; Su 15:00-24:00",
+   "from": "https://m.rosewoodhotels.com/en/the-carlyle-new-york/dining/bemelmans-bar",
+   "day": "2026-12-13"
+  }
+ },
+ "cafe-mogador-east-village": {
+  "openingHours": {
+   "value": "Mo-Th 10:00-22:30; Fr 10:00-23:30; Sa 09:30-23:30; Su 09:30-22:30",
+   "from": "https://www.cafemogador.com/contact",
+   "day": "2026-12-13"
+  }
+ },
+ "carbone-greenwich-village": {
+  "openingHours": {
+   "value": "Mo 17:00-23:30; Tu-Su 11:30-14:00,17:00-23:30",
+   "from": "https://carbonenewyork.com/",
+   "day": "2026-12-13"
+  }
+ },
+ "cervos-lower-east-side": {
+  "phone": {
+   "value": "+12122262545",
+   "from": "https://www.cervosnyc.com",
+   "day": "2026-12-13"
+  }
+ },
+ "charles-panfried-chicken-harlem": {
+  "openingHours": {
+   "value": "Su-Th 11:00-22:00; Fr-Sa 11:00-23:00",
+   "from": "https://www.charlespanfriedchicken.com/locations",
+   "day": "2026-12-13"
+  },
+  "phone": {
+   "value": "+19296130247",
+   "from": "https://www.charlespanfriedchicken.com/locations",
+   "day": "2026-12-13"
+  }
+ },
+ "cosme-flatiron": {
+  "openingHours": {
+   "value": "Mo-We 17:00-21:30; Th-Sa 17:00-22:00; Su 17:00-21:30",
+   "from": "https://cosmenyc.com/contact/",
+   "day": "2026-12-13"
+  }
+ },
+ "crown-shy-financial-district": {
+  "openingHours": {
+   "value": "Mo-We 11:30-14:00, 17:00-21:30; Th-Fr 11:30-14:00, 17:00-22:00; Sa 17:00-22:00; Su 17:00-21:30",
+   "from": "https://www.crownshy.nyc/location/crown-shy/",
+   "day": "2026-12-13"
+  }
+ },
+ "dead-rabbit-financial-district": {
+  "openingHours": {
+   "value": "Mo-Th 11:00-02:00; Fr-Sa 11:00-03:00; Su 11:00-02:00",
+   "from": "https://www.thedeadrabbit.com",
+   "day": "2026-12-13"
+  }
+ },
+ "death-co-east-village": {
+  "openingHours": {
+   "value": "Mo-We 18:00-01:00; Th-Sa 18:00-02:00; Su 18:00-01:00",
+   "from": "https://www.deathandcompany.com/location/death-co-new-york/",
+   "day": "2026-12-13"
+  }
+ },
+ "dirt-candy-lower-east-side": {
+  "openingHours": {
+   "value": "Tu-Sa 17:30-22:30",
+   "from": "https://www.dirtcandynyc.com/hours-location",
+   "day": "2026-12-13"
+  }
+ },
+ "dominique-ansel-bakery-soho": {
+  "openingHours": {
+   "value": "Mo-Su 08:00-19:00",
+   "from": "https://www.dominiqueanselny.com",
+   "day": "2026-12-13"
+  }
+ },
+ "don-angie-west-village": {
+  "openingHours": {
+   "value": "Mo-Th 17:00-22:30; Fr-Su 11:30-14:00, 16:00-22:30",
+   "from": "https://www.donangie.com/location/don-angie/",
+   "day": "2026-12-13"
+  }
+ },
+ "double-chicken-please-lower-east-side": {
+  "openingHours": {
+   "value": "Tu-Th 17:00-01:00; Fr-Sa 17:00-01:30; Su 17:00-24:00",
+   "from": "https://doublechickenplease.com/pages/visitus",
+   "day": "2026-12-13"
+  }
+ },
+ "estela-nolita": {
+  "openingHours": {
+   "value": "Mo-Th 17:00-22:30; Fr-Su 12:00-22:30",
+   "from": "https://estelanyc.com",
+   "day": "2026-12-13"
+  }
+ },
+ "fish-cheeks-noho": {
+  "openingHours": {
+   "value": "Mo-Th 12:00-22:15; Fr-Sa 12:00-23:15; Su 12:00-22:15",
+   "from": "https://www.fishcheeksnyc.com/location/fish-cheeks/",
+   "day": "2026-12-13"
+  }
+ },
+ "gallaghers-steakhouse-midtown": {
+  "openingHours": {
+   "value": "Mo-Th 11:45-22:00; Fr-Sa 11:45-23:00; Su 11:45-22:00",
+   "from": "https://www.gallaghersnysteakhouse.com/location/gallaghers-nyc/",
+   "day": "2026-12-13"
+  }
+ },
+ "golden-diner-two-bridges": {
+  "openingHours": {
+   "value": "Mo-Su 09:00-22:00",
+   "from": "https://goldendinerny.com",
+   "day": "2026-12-13"
+  },
+  "tips": [
+   "Weekend waits reach 2 hours by 11am"
+  ]
+ },
+ "gramercy-tavern-flatiron": {
+  "openingHours": {
+   "value": "Mo-Su 11:30-23:00",
+   "from": "https://www.gramercytavern.com/location/gramercy-tavern-the-tavern/",
+   "day": "2026-12-13"
+  }
+ },
+ "her-name-is-han-koreatown": {
+  "openingHours": {
+   "value": "Mo-Th 12:00-15:00,17:00-23:00; Fr-Sa 12:00-15:00,17:00-24:00; Su 12:00-15:00,17:00-23:00",
+   "from": "https://www.hernameishan.com/han-menu",
+   "day": "2026-12-13"
+  }
+ },
+ "i-sodi-west-village": {
+  "openingHours": {
+   "value": "Mo-Th 16:30-22:30; Fr-Su 11:30-14:30,17:00-23:00",
+   "from": "https://www.isodinyc.com",
+   "day": "2026-12-13"
+  }
+ },
+ "jeju-noodle-bar-west-village": {
+  "openingHours": {
+   "value": "Mo-Th 17:00-22:00; Fr-Su 15:00-22:00",
+   "from": "https://jejunoodlebar.com",
+   "day": "2026-12-13"
+  }
+ },
+ "lartusi-west-village": {
+  "openingHours": {
+   "value": "Mo-Th 12:00-14:30,17:00-23:00; Fr 12:00-14:30,17:00-24:00; Sa 11:00-14:30,17:00-24:00; Su 11:00-14:30,17:00-23:00",
+   "from": "https://www.lartusi.com",
+   "day": "2026-12-13"
+  }
+ },
+ "le-veau-dor-upper-east-side": {
+  "openingHours": {
+   "value": "Mo 17:00-21:30; Tu-Fr 11:30-14:00,17:00-21:30; Sa 17:00-21:30",
+   "from": "https://www.lvdnyc.com",
+   "day": "2026-12-13"
+  }
+ },
+ "levain-bakery-upper-west-side": {
+  "openingHours": {
+   "value": "Mo-Su 07:00-21:00",
+   "from": "https://levainbakery.com/pages/our-locations",
+   "day": "2026-12-13"
+  }
+ },
+ "lexington-candy-shop-upper-east-side": {
+  "openingHours": {
+   "value": "Mo-Fr 07:00-18:00; Sa 08:00-18:00; Su 08:00-16:00",
+   "from": "https://www.lexingtoncandyshop.com/",
+   "day": "2026-12-13"
+  }
+ },
+ "locanda-verde-tribeca": {
+  "openingHours": {
+   "value": "Mo-We 07:00-15:00,17:00-22:00; Th-Fr 07:00-15:00,17:00-23:00; Sa 07:00-15:00,17:00-23:00; Su 07:00-15:00,17:00-22:00",
+   "from": "https://www.locandaverdenyc.com/location/-tribeca/",
+   "day": "2026-12-13"
+  }
+ },
+ "manhatta-financial-district": {
+  "openingHours": {
+   "value": "Mo-We 11:30-14:00,17:00-21:30; Th-Sa 11:30-14:00,17:00-22:30; Su 11:30-14:00,17:00-21:30",
+   "from": "https://www.manhattarestaurant.com/location/manhatta/",
+   "day": "2026-12-13"
+  }
+ },
+ "mcsorleys-old-ale-house-east-village": {
+  "openingHours": {
+   "value": "Mo-Sa 11:00-01:00; Su 12:00-01:00",
+   "from": "https://mcsorleysoldalehouse.nyc/",
+   "day": "2026-12-13"
+  }
+ },
+ "mei-lai-wah-chinatown": {
+  "openingHours": {
+   "value": "Mo-Su 08:30-20:00",
+   "from": "https://mlwbakery.com/",
+   "day": "2026-12-13"
+  },
+  "website": {
+   "value": "https://mlwbakery.com/",
+   "from": "https://mlwbakery.com/",
+   "day": "2026-12-13"
+  },
+  "tips": [
+   "Takes cards, in a separate line"
+  ]
+ },
+ "minetta-tavern-greenwich-village": {
+  "openingHours": {
+   "value": "Mo-Tu 17:00-24:00; We-Fr 12:00-15:30,17:00-24:00; Sa-Su 11:00-15:30,17:00-24:00",
+   "from": "https://minettatavernny.com/hours-and-location",
+   "day": "2026-12-13"
+  }
+ },
+ "nom-wah-tea-parlor-chinatown": {
+  "openingHours": {
+   "value": "Mo-Su 11:00-21:00",
+   "from": "https://www.nomwah.com/locations",
+   "day": "2026-12-13"
+  }
+ },
+ "raku-east-village": {
+  "openingHours": {
+   "value": "Mo 17:00-21:00; Tu-Th 12:00-21:00; Fr-Sa 12:00-21:30; Su 12:00-21:00",
+   "from": "https://rakunyc.com/",
+   "day": "2026-12-13"
+  }
+ },
+ "rubirosa-nolita": {
+  "openingHours": {
+   "value": "Mo-Su 11:00-23:00",
+   "from": "https://www.rubirosanyc.com/location/rubirosa-ristorante/",
+   "day": "2026-12-13"
+  }
+ },
+ "russ-daughters-cafe-lower-east-side": {
+  "openingHours": {
+   "value": "Mo-Th 08:30-15:30; Fr-Su 08:30-16:30",
+   "from": "https://www.russanddaughterscafe.com/",
+   "day": "2026-12-13"
+  }
+ },
+ "scarrs-pizza-lower-east-side": {
+  "openingHours": {
+   "value": "Mo-We 11:30-23:00; Th 11:30-24:00; Fr-Sa 11:30-02:00; Su 11:30-23:00",
+   "from": "https://www.scarrspizza.com/location/scarrs-pizza/",
+   "day": "2026-12-13"
+  }
+ },
+ "semma-west-village": {
+  "openingHours": {
+   "value": "Mo-Sa 17:00-22:00",
+   "from": "https://www.semma.nyc",
+   "day": "2026-12-13"
+  }
+ },
+ "sp-lunch-flatiron": {
+  "openingHours": {
+   "value": "Mo-Fr 08:00-20:00; Sa-Su 09:00-20:00",
+   "from": "https://sandwich.place",
+   "day": "2026-12-13"
+  }
+ },
+ "spicy-village-chinatown": {
+  "website": {
+   "value": null,
+   "from": "https://spicy-village.com/",
+   "day": "2026-12-13"
+  }
+ },
+ "super-taste-chinatown": {
+  "openingHours": {
+   "value": "Mo-Su 11:00-21:20",
+   "from": "https://noodle5888.com/",
+   "day": "2026-12-13"
+  }
+ },
+ "szechuan-mountain-house-east-village": {
+  "openingHours": {
+   "value": "Mo-Th 11:30-22:00; Fr-Sa 11:30-23:00; Su 11:30-22:00",
+   "from": "https://www.szechuanmountainhouse.com/reservation",
+   "day": "2026-12-13"
+  }
+ },
+ "tatiana-upper-west-side": {
+  "openingHours": {
+   "value": "Tu-Sa 17:00-22:00",
+   "from": "https://www.tatiananyc.com/location/tatiana-by-kwame-onwuachi/",
+   "day": "2026-12-13"
+  }
+ },
+ "thai-diner-nolita": {
+  "openingHours": {
+   "value": "Mo-We 08:30-22:30; Th-Fr 08:30-23:30; Sa 10:00-23:30; Su 10:00-22:30",
+   "from": "https://www.thaidiner.com",
+   "day": "2026-12-13"
+  }
+ },
+ "torrisi-nolita": {
+  "openingHours": {
+   "value": "Mo-Tu 17:00-23:00; We-Sa 11:30-14:00,17:00-23:00",
+   "from": "https://www.torrisinyc.com",
+   "day": "2026-12-13"
+  }
+ },
+ "una-pizza-napoletana-lower-east-side": {
+  "openingHours": {
+   "value": "Mo-We off; Th-Sa 17:00-21:45; Su off",
+   "from": "https://unapizza.com/faq/",
+   "day": "2026-12-13"
+  }
+ },
+ "zabars-upper-west-side": {
+  "openingHours": {
+   "value": "Mo-Sa 08:00-19:30; Su 09:00-18:00",
+   "from": "https://www.zabars.com/our-store-on-broadway.html",
+   "day": "2026-12-13"
+  }
+ }
+}

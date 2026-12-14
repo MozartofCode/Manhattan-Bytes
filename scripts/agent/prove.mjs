@@ -39,7 +39,7 @@ const hours = (spec) => {
   }
   return rows.map((r) => `${DAY[r.from]}${r.to === r.from ? '' : `–${DAY[r.to]}`} ${r.t}`).join(', ');
 };
-const NAME = { openingHours: 'Hours', phone: 'Phone', website: 'Website', goodToKnow: 'Tip', review: 'A review', ratings: 'Scores' };
+const NAME = { openingHours: 'Hours', phone: 'Phone', website: 'Website', goodToKnow: 'Tip' };
 const say = (f, v) => (v === undefined ? 'nothing' : f.field === 'openingHours' ? hours(v) : v);
 
 if (import.meta.main) {
@@ -60,7 +60,7 @@ if (import.meta.main) {
       out.push('', `### ${cards.find((p) => p.id === id).name}`);
       for (const f of list) {
         out.push('', `**${NAME[f.field]}.** ${f.why}`, '');
-        if (f.kind === 'same') out.push(`- Card: ${say(f, f.before)}`); else out.push(`- Now: ${f.field === 'goodToKnow' ? cards.find((p) => p.id === id).goodToKnow.join('; ') || 'nothing' : say(f, f.before)}`, `- ${f.kind === 'ask' ? 'Suggested' : 'New'}: ${f.after === undefined ? 'remove it' : say(f, f.after)}`);
+        if (f.kind === 'same') out.push(`- Card: ${say(f, f.before)}`); else out.push(`- Now: ${f.field === 'goodToKnow' ? cards.find((p) => p.id === id).goodToKnow?.join('; ') || 'nothing' : say(f, f.before)}`, `- ${f.kind === 'ask' ? 'Suggested' : 'New'}: ${f.after === undefined ? 'remove it' : say(f, f.after)}`);
         out.push(`- Proof: ${[...new Set(f.proof.map((p) => p.url))].map((u) => `[${new URL(u).host.replace(/^www\./, '')}](${u})`).join(', ')}`);
       }
     }
