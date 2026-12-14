@@ -209,8 +209,8 @@ export function App() {
                   {field('h-14')}
                   {tokens('-mt-1')}
                   {ideas}
-                  <CuisineLamps group={group} onGroup={changeGroup} />
                   {shortcuts()}
+                  <CuisineLamps group={group} onGroup={changeGroup} />
                 </div>
                 {rail}
               </div>
