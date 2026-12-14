@@ -38,8 +38,8 @@ const lines = new Map(fs.readFileSync('scripts/seed-lines.txt', 'utf8').split('\
 for (const name of lines.keys()) if (!rows.some((r) => r[0] === name)) throw new Error(`seed-lines.txt: no place called ${name}`);
 const said = new Map(fs.readFileSync('scripts/seed-said.txt', 'utf8').split('\n').filter((l) => l && l[0] !== '#').map((l) => l.split('|').map((s) => s.trim())).map(([name, love, but]) => [name, { love, but }]));
 for (const name of said.keys()) if (!rows.some((r) => r[0] === name)) throw new Error(`seed-said.txt: no place called ${name}`);
-// What each source says, in our words, and the score printed on its page.
-const scores = JSON.parse(fs.readFileSync('scripts/seed-scores.json', 'utf8'));
+// What each source says, in our words, and the overall ratings as printed on the pages we read.
+const ratings = JSON.parse(fs.readFileSync('scripts/seed-ratings.json', 'utf8'));
 const comments = new Map();
 for (const l of fs.readFileSync('scripts/seed-comments.txt', 'utf8').split('\n').filter((l) => l && l[0] !== '#')) {
   if (l.startsWith('== ')) { comments.set(l.slice(3).trim(), []); continue; }
@@ -95,8 +95,9 @@ for (const p of places) {
     researched: true, verdict: s.verdict, line: lines.get(p.name), ...said.get(p.name), ...guide.get(p.name), ...contacts[p.name], orderThis: s.order, skipThis: [],
     sources: s.sources.map(([publisher, url, title], i) => {
       const notes = (comments.get(p.name) ?? []).filter((c) => c.source === i).map(({ source, ...c }) => c);
-      return { title, url, publisher, retrievedAt: s.readAt, ...(scores[url] && { score: scores[url] }), ...(notes.length && { notes }) };
+      return { title, url, publisher, retrievedAt: s.readAt, ...(notes.length && { notes }) };
     }),
+    ratings: ratings[p.name] ?? [],
     firstResearchedAt: s.readAt, lastResearchedAt: s.readAt,
   });
 }

@@ -2,9 +2,11 @@ export type CuisineGroup =
   | 'italian-pizza' | 'asian' | 'american-deli' | 'latin-mexican'
   | 'mideast-med' | 'cafe-dessert' | 'bar-drinks' | 'french';
 
+/** An overall rating, exactly as its source prints it: 4.5 out of 5, 8.8 out of 10. */
+export interface Rating { by: string; value: number; outOf: number; count?: number; url: string }
 /** One thing a source says, in our own words. A single diner's review also has its stars and month. */
 export interface Note { text: string; stars?: number; when?: string }
-export interface Source { title: string; url: string; publisher: string; retrievedAt: string; /** As printed by the source: "8.8/10", "4/5". */ score?: string; notes?: Note[] }
+export interface Source { title: string; url: string; publisher: string; retrievedAt: string; notes?: Note[] }
 
 export interface Place {
   id: string; osmId?: string; name: string; lat: number; lng: number;
@@ -25,7 +27,7 @@ export interface Place {
   website?: string; phone?: string;
   orderThis: string[]; skipThis: string[];
   tags: string[]; vibe: string[]; bestFor: string[]; openingHours?: string; hoursSource?: string;
-  score: number; confidence: number; sources: Source[];
+  score: number; confidence: number; sources: Source[]; ratings?: Rating[];
   firstResearchedAt: string; lastResearchedAt: string; status: 'open' | 'closed' | 'unsure';
 }
 

@@ -89,6 +89,8 @@
 
   /* Covers the card it opens from, so it has to be solid. */
   .reviews { background: var(--panel-solid); border-radius: inherit; }
+  /* Our own short take, set apart from what everyone else says. */
+  .take { background: color-mix(in srgb, var(--accent) 17%, transparent); }
   .icon-btn { display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; color: var(--text-dim); transition: color 0.18s, background 0.18s; }
   .icon-btn:hover { color: var(--text); background: rgba(255, 255, 255, 0.08); }
 

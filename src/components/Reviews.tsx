@@ -1,24 +1,40 @@
 import { useEffect, useRef } from 'react';
-import { ArrowUpRight, Star } from 'lucide-react';
+import { Star } from 'lucide-react';
 import { motion, useReducedMotion } from 'motion/react';
-import type { Note, Place, Source } from '../lib/types.ts';
+import type { Place, Rating } from '../lib/types.ts';
+import { Drift } from './Drift.tsx';
 
+interface Item { who: string; text: string; foot?: string; stars?: number; url?: string }
 const capital = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
-/** "Google reviews" is a pile of people; one line from it is one person. */
-const speaker = (s: Source, n: Note) => (n.stars ? `A diner on ${s.publisher.replace(/ reviews$/, '')}` : s.publisher);
+const plain = (s: string) => s.replace(/ reviews$/, '');
+const short = (by: string) => (by === 'New York Magazine' ? 'NY Magazine' : by);
+const count = (n: number) => (n >= 10000 ? `${Math.round(n / 1000)}k` : n >= 1000 ? `${(n / 1000).toFixed(1).replace('.0', '')}k` : `${n}`);
 
-const Stars = ({ n }: { n: number }) => (
-  <span role="img" aria-label={`${n} of 5 stars`} className="flex gap-px">
-    {[1, 2, 3, 4, 5].map((i) => <Star key={i} aria-hidden size={12} strokeWidth={0} className={i <= n ? 'fill-text' : 'fill-white/20'} />)}
-  </span>
+/** Critics and diners take turns, so the strip never reads as one voice. */
+function items(p: Place): Item[] {
+  const all = p.sources.flatMap((s) => (s.notes ?? []).map((n): Item => ({ who: n.stars ? `A diner on ${plain(s.publisher)}` : s.publisher, text: n.text, foot: n.when ?? s.title, stars: n.stars, url: s.url })));
+  const diners = all.filter((i) => i.stars); const critics = all.filter((i) => !i.stars); const out: Item[] = [];
+  while (critics.length || diners.length) out.push(...critics.splice(0, Math.max(1, Math.round(critics.length / (diners.length + 1)))), ...diners.splice(0, 1));
+  const split: Item[] = p.split ? [{ who: 'Critics overall', text: `${p.split.critics}.` }, { who: 'Diners overall', text: `${p.split.diners}.` }] : [];
+  return [...split, ...out.slice(0, 10)];
+}
+
+/** Five stars, filled to any fraction. */
+function Stars({ share, size = 12 }: { share: number; size?: number }) {
+  const row = (fill: string) => <span className="flex w-max">{[1, 2, 3, 4, 5].map((i) => <Star key={i} size={size} strokeWidth={0} className={fill} />)}</span>;
+  return <span aria-hidden className="relative block w-max shrink-0">{row('fill-white/20')}<span className="absolute inset-y-0 left-0 overflow-hidden" style={{ width: `${share * 100}%` }}>{row('fill-text')}</span></span>;
+}
+
+const Score = ({ r }: { r: Rating }) => (
+  <a href={r.url} target="_blank" rel="noreferrer" className="block rounded-lg py-1.5 transition-opacity hover:opacity-75" aria-label={`${r.by}: ${r.value} out of ${r.outOf}${r.count ? `, ${r.count.toLocaleString('en-US')} reviews` : ''}`}>
+    <span className="flex items-baseline justify-between gap-1 text-[13px] leading-tight"><span className="truncate">{short(r.by)}</span>{r.count && <span className="text-[12px] text-dim tabular-nums">{count(r.count)}</span>}</span>
+    <span className="mt-1 flex items-center justify-between gap-1"><Stars share={r.value / r.outOf} /><span className="text-[13px] leading-none font-medium tabular-nums">{r.count ? r.value.toFixed(1) : r.value}{!r.count && <span className="font-normal text-dim">/{r.outOf}</span>}</span></span>
+  </a>
 );
 
-/**
- * Everything behind the card: the overall feel first, then each source one by one. The words
- * are ours, so every entry opens the page it came from.
- */
+/** The whole picture behind the card: our short take, then reviews sliding by beside everyone's scores. */
 export function Reviews({ place: p, mobile, onClose }: { place: Place; mobile: boolean; onClose(): void }) {
-  const ref = useRef<HTMLDivElement>(null); const still = useReducedMotion();
+  const ref = useRef<HTMLElement>(null); const still = useReducedMotion() ?? false;
   useEffect(() => {
     const from = document.activeElement as HTMLElement | null;
     ref.current?.focus({ preventScroll: true });
@@ -27,46 +43,38 @@ export function Reviews({ place: p, mobile, onClose }: { place: Place; mobile: b
     window.addEventListener('keydown', key, true);
     return () => { window.removeEventListener('keydown', key, true); from?.focus({ preventScroll: true }); };
   }, [onClose]);
-  const said = p.sources.flatMap((s) => (s.notes ?? []).map((n) => ({ s, n })));
-  const rest = p.sources.filter((s) => !s.notes?.length);
+  const list = items(p); const title = `What people say about ${p.name}`;
 
   return (
     <motion.section
-      role="dialog" aria-label={`What people say about ${p.name}`} className="reviews absolute inset-0 z-20 flex flex-col"
+      ref={ref} tabIndex={-1} role="dialog" aria-label={title} className="reviews absolute inset-0 z-20 flex flex-col outline-none"
       initial={still ? { opacity: 0 } : { opacity: 0, y: 28 }} animate={{ opacity: 1, y: 0 }} exit={still ? { opacity: 0 } : { opacity: 0, y: 28 }} transition={{ duration: 0.2, ease: 'easeOut' }}
     >
-      <header className={`shrink-0 px-5 pb-3 ${mobile ? 'pt-0.5' : 'pt-5 pr-14'}`}>
-        <h3 className="font-display text-[22px] leading-[1.15]">What people say</h3>
-        <p className="mt-1 truncate text-[14px] text-dim">{p.name}</p>
-      </header>
+      <h3 className={`shrink-0 px-5 font-display text-[21px] leading-[1.2] text-balance ${mobile ? 'pt-0.5' : 'pt-5 pr-14'}`}>{title}</h3>
+      <div className="take mx-5 mt-3 shrink-0 rounded-2xl px-4 py-3">
+        <p className="text-[15px] leading-[1.45] text-pretty">{p.verdict}</p>
+        <p className="mt-1.5 text-[13px] leading-[1.4] text-pretty text-accent-soft">{capital(p.vibe.join(', '))}. Good for {p.bestFor.join(', ')}.</p>
+      </div>
 
-      <div ref={ref} tabIndex={-1} className="scroll-quiet min-h-0 flex-1 overflow-y-auto overscroll-contain px-5 pb-6 outline-none">
-        <p className="text-[15.5px] leading-[1.5] text-pretty">{p.verdict}</p>
-        <p className="mt-2 text-[14px] leading-[1.45] text-pretty text-dim">{capital(p.vibe.join(', '))}. Good for {p.bestFor.join(', ')}.</p>
-        {p.split && (
-          <dl className="mt-4 grid grid-cols-2 gap-x-4 text-[14px] leading-[1.35]">
-            <div><dt className="text-[13.5px] text-dim">Critics say</dt><dd className="mt-0.5 text-pretty">{p.split.critics}</dd></div>
-            <div><dt className="text-[13.5px] text-dim">Diners say</dt><dd className="mt-0.5 text-pretty">{p.split.diners}</dd></div>
-          </dl>
-        )}
-
-        <ul className="mt-4 border-t border-line">
-          {said.map(({ s, n }) => (
-            <li key={s.url + n.text} className="border-b border-line">
-              <a href={s.url} target="_blank" rel="noreferrer" className="group -mx-5 block px-5 py-3.5 transition-colors hover:bg-white/[0.04]">
-                <span className="flex items-center gap-2 text-[13.5px] leading-tight">
-                  <span className="min-w-0 truncate font-medium">{speaker(s, n)}</span>
-                  {n.stars ? <Stars n={n.stars} /> : s.score && <span className="shrink-0 text-dim tabular-nums">{s.score.replace('/', ' out of ')}</span>}
-                  <ArrowUpRight aria-hidden size={15} className="ml-auto shrink-0 text-dim transition-colors group-hover:text-text" />
-                </span>
-                <span className="mt-1 block text-[15px] leading-[1.4] text-pretty">{n.text}</span>
-                <span className="mt-1 block text-[13px] leading-tight text-dim">{n.when ?? s.title}</span>
-              </a>
-            </li>
-          ))}
+      <div className="grid min-h-0 flex-1 grid-cols-[minmax(0,1fr)_118px] gap-x-4 pt-1 pr-5 pl-5">
+        <Drift down still={still} className="h-full min-h-0 [mask-image:linear-gradient(transparent,#000_12px,#000_calc(100%-32px),transparent)]">
+          {(copy) => (
+            <ul aria-label={copy ? undefined : 'Reviews'} className="flex flex-col gap-2 pt-2">
+              {list.map((i) => {
+                const inside = (<>
+                  <span className="flex flex-wrap items-center gap-x-2 gap-y-1 text-[13px] leading-tight font-medium">{i.who}{i.stars && <><Stars share={i.stars / 5} size={11} /><span className="sr-only">{i.stars} of 5 stars</span></>}</span>
+                  <span className="mt-1 block text-[14px] leading-[1.4] text-pretty">{i.text}</span>
+                  {i.foot && <span className="mt-1 block text-[12px] leading-tight text-dim">{i.foot}</span>}
+                </>);
+                const box = 'block rounded-xl bg-white/[0.045] px-3 py-2.5';
+                return <li key={i.who + i.text}>{i.url ? <a href={i.url} target="_blank" rel="noreferrer" tabIndex={copy ? -1 : undefined} title="Read the original" className={`${box} transition-colors hover:bg-white/[0.09]`}>{inside}</a> : <div className={box}>{inside}</div>}</li>;
+              })}
+            </ul>
+          )}
+        </Drift>
+        <ul aria-label="Scores" className="scroll-none min-h-0 overflow-y-auto overscroll-contain pt-1.5 pb-4">
+          {p.ratings?.map((r) => <li key={r.by}><Score r={r} /></li>)}
         </ul>
-        {rest.length > 0 && <p className="mt-3.5 text-[13.5px] leading-[1.45] text-dim">Also read: {rest.map((s, i) => <span key={s.url}>{i > 0 && ', '}<a href={s.url} target="_blank" rel="noreferrer" className="text-text underline decoration-white/25 underline-offset-2 hover:decoration-white">{s.publisher}</a></span>)}</p>}
-        <p className="mt-3.5 text-[13px] leading-[1.45] text-dim">Summed up in our own words. Tap one to read the original.</p>
       </div>
     </motion.section>
   );

@@ -23,6 +23,8 @@ interface Props {
 }
 
 const ROUND = 'grid size-12 @max-[360px]:size-11 shrink-0 place-items-center rounded-full bg-white/[0.08] text-text transition-colors hover:bg-white/[0.16]';
+/** Reviews need more height than a short card has, but leave the title at the top of the screen alone. */
+const READING = 610;
 /** Two equal main buttons; their icons only show where there's room beside the round ones. */
 const MAIN = 'flex h-12 @max-[360px]:h-11 min-w-0 flex-1 items-center justify-center gap-2 rounded-full text-[14.5px] font-medium transition-colors';
 /** "9:30 pm" stays on one line. */
@@ -37,18 +39,18 @@ const dish = (s: string) => { const t = s.replace(/\s*\(.*\)/, '').replace(/^(th
  */
 export function PlaceCard({ now, live, away, here, place: p, mobile, others, onClose, onOpen, onFit }: Props) {
   const ref = useRef<HTMLDivElement>(null); const body = useRef<HTMLDivElement>(null); const foot = useRef<HTMLElement>(null);
+  const [reading, setReading] = useState(false);
   // Tell the panel how tall the card is, so it opens to exactly that and nothing needs scrolling.
   useEffect(() => {
     if (!onFit) return;
-    const o = new ResizeObserver(() => { if (body.current && foot.current) onFit(Math.ceil(body.current.getBoundingClientRect().height + foot.current.getBoundingClientRect().height) + 1); });
+    const o = new ResizeObserver(() => { if (body.current && foot.current) onFit(Math.max(reading ? Math.min(READING, innerHeight - 106) : 0, Math.ceil(body.current.getBoundingClientRect().height + foot.current.getBoundingClientRect().height) + 1)); });
     o.observe(body.current!); o.observe(foot.current!);
     return () => o.disconnect();
-  }, [onFit]);
+  }, [onFit, reading]);
   const [copied, setCopied] = useState(false);
   const [peek, setPeek] = useState<Slot | null>(null);
   const [mine, setMine] = useState<Mine>(() => load(p.id));
   const [saved, setSaved] = useState(true);
-  const [reading, setReading] = useState(false);
   const stop = useCallback(() => setReading(false), []);
   useEffect(() => {
     ref.current?.focus({ preventScroll: true }); ref.current?.scrollTo({ top: 0 });
@@ -78,7 +80,7 @@ export function PlaceCard({ now, live, away, here, place: p, mobile, others, onC
   };
 
   return (
-    <article aria-label={p.name} className="relative flex h-full min-h-0 flex-col">
+    <article aria-label={p.name} className="relative flex h-full min-h-0 flex-col" style={reading && !mobile ? { minHeight: `min(${READING}px, calc(100dvh - 150px))` } : undefined}>
       <button type="button" className={`icon-btn absolute right-2.5 z-30 ${mobile ? '-top-8' : 'top-0.5'}`} onClick={reading ? stop : onClose} aria-label={reading ? 'Back to the card' : 'Close'}><X size={19} /></button>
       <div ref={ref} inert={reading} tabIndex={-1} className="scroll-quiet min-h-0 flex-1 overflow-y-auto overscroll-contain outline-none">
         <div ref={body}>
