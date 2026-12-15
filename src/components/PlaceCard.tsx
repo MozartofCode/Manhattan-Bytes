@@ -11,7 +11,7 @@ import { CrowdMark } from './CrowdKey.tsx';
 import { BeenHere } from './BeenHere.tsx';
 import { DayCurve } from './DayCurve.tsx';
 import { dishIcon, noteIcon } from '../lib/pictures.tsx';
-import { pathFor } from '../lib/links.ts';
+import { pathFor, reviewLinks } from '../lib/links.ts';
 
 interface Props {
   now: Moment;
@@ -135,7 +135,13 @@ export function PlaceCard({ now, live, away, here, place: p, mobile, others, hea
         </div>
       </div>
 
-      <footer ref={foot} className="card-foot @container shrink-0 border-t border-line px-5"><div className="flex gap-2 @max-[360px]:gap-1.5">
+      <footer ref={foot} className="card-foot @container shrink-0 border-t border-line px-5">
+        {/* Is it any good, according to everyone else? Their words stay on their sites, one tap away. */}
+        <nav aria-label={`Reviews of ${p.name}`} className="-mt-1 mb-2 flex items-center text-[14px]">
+          <span className="mr-auto text-dim">Reviews</span>
+          {reviewLinks(p).map(({ site, url }) => <a key={site} href={url} target="_blank" rel="noreferrer" aria-label={`Reviews on ${site}`} className="flex h-9 items-center rounded-full px-2.5 last:-mr-2.5 underline decoration-white/30 underline-offset-4 transition-colors hover:bg-white/[0.08] hover:decoration-white">{site}</a>)}
+        </nav>
+        <div className="flex gap-2 @max-[360px]:gap-1.5">
         <a className={`${MAIN} bg-text text-ink hover:bg-white`} target="_blank" rel="noreferrer" onClick={() => setOff(p.id)}
           href={`https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(`${p.name}, ${p.address}, New York, NY`)}`}><Navigation aria-hidden size={16} className="hidden @min-[430px]:block" />Directions</a>
         {p.website && <a className={ROUND} href={p.website} target="_blank" rel="noreferrer" aria-label={`${p.name} website`} title="Website"><Globe size={19} strokeWidth={1.7} /></a>}

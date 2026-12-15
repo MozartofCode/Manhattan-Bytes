@@ -79,7 +79,7 @@ Before each release, run `npm run data:links`. It opens every restaurant's websi
 | How busy a place is | Visitors there now, if two agree. Otherwise a guess from [`crowd.ts`](src/lib/crowd.ts), corrected weekly by [what visitors said](src/lib/learn.ts) |
 | Would go again | This site's own visitors, once five have answered |
 
-**Nothing from review sites, on purpose.** `npm run data:validate` fails if a review or listing site gets in.
+**Nothing from review sites, on purpose.** Their terms forbid copying stars or reviews, so each card links to the place on Google, Yelp, Reddit and TikTok instead. `npm run data:validate` fails if a review or listing site gets in.
 
 Every Monday a [free GitHub job](.github/workflows/weekly.yml) picks up changed hours from OpenStreetMap, learns from the week's answers and checks every link. It opens an issue when a place seems to have closed. It uses no AI and no secrets.
 

@@ -2,6 +2,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import { ANYWHERE, arc, areasOf, dinnerTime, isSoon, kindOf, nightHash, planNight, readNight, schedule, story, swap } from '../src/lib/night.ts';
+import { reviewLinks } from '../src/lib/links.ts';
 import { hardToWalkInto } from '../src/lib/near.ts';
 
 const { places } = JSON.parse(fs.readFileSync('data/curated.json'));
@@ -38,3 +39,6 @@ test('an evening survives its link, and nonsense is ignored', () => {
   const ids = planNight(places, wish()).map((p) => p.id); assert.equal(readNight(`#night=${ids.join('+')}&at=2-1140&for=constructor-x-y-z`, places).wish.mood, 'date');
 });
 test('the line on the map runs through every stop', () => { const n = planNight(places, wish()); const line = arc(n); for (const p of n) assert.ok(line.some(([x, y]) => Math.abs(x - p.lng) < 1e-9 && Math.abs(y - p.lat) < 1e-9)); });
+test('review links go to the right place on the right site', () => {
+  for (const p of places) { const l = reviewLinks(p); assert.deepEqual(l.map((x) => new URL(x.url).hostname), ['www.google.com', 'www.yelp.com', 'www.reddit.com', 'www.tiktok.com']); assert.equal(new URL(l[0].url).searchParams.get('query'), `${p.name}, ${p.address}, New York, NY`); assert.ok(new URL(l[2].url).searchParams.get('q').includes(p.name)); }
+});
