@@ -6626,8 +6626,6 @@
     "drinks",
     "late night"
    ],
-   "openingHours": "Mo-Su 18:00-16:00",
-   "hoursSource": "https://www.openstreetmap.org/node/4216669490",
    "score": 0.6,
    "confidence": 0.56,
    "sources": [

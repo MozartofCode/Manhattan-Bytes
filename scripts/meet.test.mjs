@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import { findStarts, nearestStart, pathTo, periodAt, reach, startsOf, tripTo } from '../src/lib/subway.ts';
 import { FAIREST, meet, planHash, readPlan, tripsText, why } from '../src/lib/meet.ts';
-import { openStatus } from '../src/lib/hours.ts';
+import { openStatus, parseHours } from '../src/lib/hours.ts';
 
 const net = JSON.parse(fs.readFileSync('data/subway.json'));
 const { places } = JSON.parse(fs.readFileSync('data/curated.json'));
@@ -49,3 +49,4 @@ test('a plan survives its link, and nonsense is ignored', () => {
   assert.equal(readPlan('#meet=a+b+c+d+e+f+g').starts.length, 5);
 });
 test('someone far away has no nearest station', () => { assert.equal(nearestStart(net, { lat: 51.5, lng: 0 }), null); assert.ok(nearestStart(net, { lat: 40.7359, lng: -73.9906 }).label.includes('Union Sq')); });
+test('hours that cannot be right count as unknown', () => { assert.equal(parseHours('Mo-Su 18:00-16:00'), null); assert.ok(parseHours('Mo-Su 05:30-04:00')); assert.ok(parseHours('Mo-Su 18:00-18:00')); });

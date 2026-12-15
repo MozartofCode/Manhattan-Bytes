@@ -28,6 +28,8 @@ function read(spec: string): Week | null {
       return [open, close <= open ? close + 1440 : close];
     });
     if (!ranges.length && !/off|closed/i.test(m[2])) continue;
+    // "18:00-16:00" is a slip for some other hour. Better to know nothing than to send people to a closed door.
+    if (ranges.some(([o, c]) => c > 1440 + 720 && c - o < 1440)) return null;
     understood = true;
     for (const d of days) week[d] = ranges;
   }
