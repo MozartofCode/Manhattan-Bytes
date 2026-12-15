@@ -27,7 +27,7 @@ jobs:
     steps:
       - uses: actions/checkout@v7
         with: { persist-credentials: false } # installed packages never see the key to the repo
-      - uses: actions/setup-node@v5
+      - uses: actions/setup-node@v7
         with: { node-version: 24, cache: npm }
       - run: npm ci
       - name: Hours, closures and what visitors taught us
