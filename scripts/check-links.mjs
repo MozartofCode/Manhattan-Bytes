@@ -13,7 +13,7 @@ await Promise.all(Array.from({ length: 16 }, async () => {
   while (next < places.length) {
     const p = places[next++]; let r = await open(p.website);
     if (r.error || r.code >= 500) { await new Promise((ok) => setTimeout(ok, 4000)); r = await open(p.website); } // one bad moment isn't a dead site
-    const words = r.body.replace(/<script[\s\S]*?<\/script>/gi, ' ').match(TAKEN)?.[0];
+    const words = r.body.replace(/<script\b[\s\S]*?<\/script\s*>/gi, ' ').match(TAKEN)?.[0];
     // 92 only means the site turns automated readers away; people can still open it.
     if (words) bad.push(`TAKEN?  ${p.name}: ${p.website} says "${words}"`);
     else if ((r.error && r.error !== 92) || [404, 410].includes(r.code) || r.code >= 500) bad.push(`DEAD?   ${p.name}: ${p.website} (${r.code || `error ${r.error}`})`);

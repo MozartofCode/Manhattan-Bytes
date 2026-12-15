@@ -44,7 +44,7 @@ const tidy = (week) => { // join shifts that touch, and refuse weeks that make n
 
 /** Every week found in the words of a page. `some` marks one that leaves days out: "Tuesday - Saturday 5-10pm". */
 export function weeksInText(text) {
-  const t = text.toLowerCase().replace(/[‐-―−~]/g, '-').replace(/ /g, ' ').replace(/\b12\s*(?::00)?\s*midnight|\bmidnight/g, '12:00am').replace(/\b12\s*(?::00)?\s*noon|\bnoon/g, '12:00pm').replace(/24 hours/g, '12:00am-11:59pm');
+  const t = text.toLowerCase().replace(/[‐-―−~]/g, '-').replace(/[\u00a0\u202f]/g, ' ').replace(/\b12\s*(?::00)?\s*midnight|\bmidnight/g, '12:00am').replace(/\b12\s*(?::00)?\s*noon|\bnoon/g, '12:00pm').replace(/24 hours/g, '12:00am-11:59pm');
   const parts = [];
   for (const m of t.matchAll(new RegExp(`\\b${DAYS}(?![a-z])`, 'g'))) { const d = days(m[0]); if (d?.length) parts.push({ at: m.index, end: m.index + m[0].length, d }); }
   for (const m of t.matchAll(new RegExp(`(?<![\\d$/])${T}\\s*(?:-|to|until|til|till|thru|through)\\s*${T}(?![\\d%])`, 'g'))) { const s = span(...m.slice(1, 7)); if (s) parts.push({ at: m.index, end: m.index + m[0].length, s }); }
