@@ -17,12 +17,18 @@
       <a class="home" href="/">Back to the map</a>
       <h1>About Manhattan Bytes</h1>
       <p class="lead">A free, open source map of 1,000 places to eat and drink in Manhattan. It's an independent project for general information. No restaurant pays to be here.</p>
-      <nav aria-label="On this page"><a href="#crowds">Crowd levels</a><a href="#facts">The facts</a><a href="#privacy">Privacy</a><a href="#terms">Terms</a><a href="#credits">Credits</a></nav>
+      <nav aria-label="On this page"><a href="#crowds">Crowd levels</a><a href="#meeting">Meeting up</a><a href="#facts">The facts</a><a href="#privacy">Privacy</a><a href="#terms">Terms</a><a href="#credits">Credits</a></nav>
 
       <section id="crowds">
         <h2>Crowd levels are estimates</h2>
         <p>Quiet, Steady and Packed are <strong>not live counts</strong>. They are a computer's guess from the kind of place, the day and the hour, corrected over time by what visitors tell us. Nobody is measuring the room, so a place marked Quiet can have a line out the door. That goes for "Packed until" times and the suggestions of somewhere calmer too.</p>
         <p>When two or more visitors say the same thing within an hour, the card shows their answer instead. We can't check who answers or whether they're there, so take it as a tip.</p>
+      </section>
+
+      <section id="meeting">
+        <h2>How Meet in the middle works</h2>
+        <p>Say where each of you is setting out from. Your browser works out everyone's trip by subway and on foot, then looks for a place that keeps the longest trip short and the trips even, will be open when the last of you arrives and probably isn't packed. A better or cheaper place can win over one that is a few minutes closer.</p>
+        <p><strong>Trip times are typical, not live.</strong> They come from a timetable we got from the MTA and keep on our own site, so they don't know about delays, weekend work or a missed train, and they may be wrong or out of date. Neighborhoods start from one nearby station. Check your route before you leave. This site isn't licensed or endorsed by the MTA.</p>
       </section>
 
       <section id="facts">
@@ -38,7 +44,8 @@
         <p>There are no accounts, no cookies, no ads and no visitor tracking. We don't ask for your name or email, and we don't sell or share personal information.</p>
         <dl>
           <dt>What you search</dt><dd>Search runs inside your browser. What you type is never sent to us.</dd>
-          <dt>Your location</dt><dd>Only used if you tap Near me and your browser asks you first. It stays in the open page, is never sent to us or saved, and is gone when you close the page.</dd>
+          <dt>Your location</dt><dd>Only used if you tap Near me or Start from where I am, and your browser asks you first. It stays in the open page, is never sent to us or saved, and is gone when you close the page.</dd>
+          <dt>Meeting friends</dt><dd>The starting points you pick stay in your browser. They're also in the page's address, after the # sign, which browsers don't send to us, so that "Send to friends" works. Anyone you give that link to can see them. If you start from where you are, only the nearest station goes in.</dd>
           <dt>Your answers</dt><dd>When you tap "Go again?" or "How busy?", we save the restaurant, your answer and the time in a shared database, and show everyone the totals. Nothing saved with it says who you are, and we delete it after a year. Your browser keeps its own copy, with a random code for each answer, so you can change or delete it. <button type="button" id="forget">Delete my answers</button> <span id="forgot" role="status"></span></dd>
           <dt>Stopping spam</dt><dd>When you answer, we turn your IP address into a scrambled mark, only to count how many answers come from one place. The address itself isn't saved with it, the key that scrambles it changes every day, and the marks are deleted after about a day.</dd>
           <dt>After Directions</dt><dd>Your browser remembers the last place you asked the way to, so the site can ask once how it was. That stays in your browser. "Delete my answers" clears it too.</dd>
@@ -54,7 +61,7 @@
         <ul>
           <li><strong>Information only.</strong> This is a free guide for general information. It isn't professional, health, dietary or safety advice, and it isn't a booking service.</li>
           <li><strong>No promises.</strong> The site is provided "as is" and "as available", without warranties of any kind, express or implied, including accuracy, availability, fitness for a particular purpose and non-infringement. Anything here may be wrong, incomplete or out of date.</li>
-          <li><strong>Your own judgment.</strong> You decide where to go, what to eat and how to get there. Walking times are rough estimates. Watch the street, not the map.</li>
+          <li><strong>Your own judgment.</strong> You decide where to go, what to eat and how to get there. Walking and subway times are rough estimates. Watch the street, not the map.</li>
           <li><strong>Not affiliated.</strong> We aren't connected with, endorsed by or paid by the restaurants shown, the City of New York or any other company named here. Names and trademarks belong to their owners and are used only to identify them.</li>
           <li><strong>Other websites.</strong> We don't control the sites we link to, and we aren't responsible for them.</li>
           <li><strong>Limit of liability.</strong> To the fullest extent the law allows, the people who make Manhattan Bytes are not liable for any loss, injury, illness, cost or damage of any kind, direct or indirect, that comes from using the site, being unable to use it, or relying on anything in it.</li>
@@ -70,11 +77,12 @@
           <li>Map data © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>, under the Open Database License</li>
           <li>Map tiles by <a href="https://openfreemap.org/">OpenFreeMap</a>, © <a href="https://openmaptiles.org/">OpenMapTiles</a></li>
           <li>Restaurant records, building shapes and the borough outline from <a href="https://opendata.cityofnewyork.us/">NYC Open Data</a></li>
+          <li>Subway timetable obtained from the <a href="https://www.mta.info/developers">MTA</a>, stations from <a href="https://data.ny.gov/">New York State Open Data</a></li>
           <li>The code is open source under the MIT license, <a href="https://github.com/MozartofCode/Manhattan-Bytes">on GitHub</a>. It's built on <a href="/licenses.txt">other people's open source work</a></li>
         </ul>
       </section>
 
-      <footer>Last updated December 13, 2026. Questions: <a href="https://github.com/MozartofCode/Manhattan-Bytes/issues/new/choose">write to us on GitHub</a>. It's public, so please leave out anything private.</footer>
+      <footer>Last updated December 14, 2026. Questions: <a href="https://github.com/MozartofCode/Manhattan-Bytes/issues/new/choose">write to us on GitHub</a>. It's public, so please leave out anything private.</footer>
     </main>
     <script type="module" src="/src/about/main.ts"></script>
   </body>

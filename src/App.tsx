@@ -3,7 +3,7 @@ import { AnimatePresence, motion } from 'motion/react';
 import { List, LoaderCircle, LocateFixed, Maximize, Minus, PanelLeftClose, Plus, SlidersHorizontal } from 'lucide-react';
 import curated from '../data/curated.json';
 import learned from '../data/learned.json';
-import { createSearch, parse, without, type Facet } from './lib/search.ts';
+import { createSearch, parse, without, type Facet, type SearchResult } from './lib/search.ts';
 import type { CuisineGroup, CuratedFile, Place } from './lib/types.ts';
 import { useReducedMotion, useViewport } from './lib/useViewport.ts';
 import { MapView, type MapHandle } from './components/MapView.tsx';
@@ -16,6 +16,9 @@ import { CrowdKey } from './components/CrowdKey.tsx';
 import { ESTIMATES, Fine } from './components/Fine.tsx';
 import { HOME_TITLE, idFromPath, pathFor } from './lib/links.ts';
 import { nearby, whereAmI, type Spot } from './lib/near.ts';
+import { meet, planHash, readPlan, tripsText, type Meeting } from './lib/meet.ts';
+import { nearestStart, pathTo, periodAt, reach, startsOf, tripTo, type Start, type Subway } from './lib/subway.ts';
+import { Meet } from './components/Meet.tsx';
 import { useFresh } from './lib/fresh.ts';
 import { rank } from './lib/ranking.ts';
 import { occasionAt, trayFor } from './lib/picks.ts';
@@ -31,6 +34,8 @@ import { BottomSheet, EMPTY, HANDLE, snapHeight, type Snap } from './components/
 const bundled = curated as unknown as CuratedFile;
 teach(learned as Lessons);
 const linked = () => { const id = idFromPath(location.pathname); return bundled.places.some((p) => p.id === id) ? id : null; };
+
+const invited = readPlan(location.hash); // someone sent them a plan
 
 export function App() {
   const data = useFresh(bundled);
@@ -48,14 +53,17 @@ export function App() {
   const [shown, setShown] = useState(PAGE);
   const [snap, setSnap] = useState<Snap>(selectedId ? 'half' : 'peek');
   const [live, setLive] = useState(nycNow);
-  const [visit, setVisit] = useState<Moment | null>(null);
+  const [visit, setVisit] = useState<Moment | null>(invited?.at ?? null);
   const [dial, setDial] = useState(false);
   const [here, setHere] = useState<Spot | null>(null); // in memory only, gone when the page closes
   const [locating, setLocating] = useState(false);
+  const [net, setNet] = useState<Subway | null>(null); // the timetable, fetched on its own so the map comes first
+  const [starts, setStarts] = useState<Start[]>([]);
   const [trouble, setTrouble] = useState<string | null>(null);
   const input = useRef<HTMLInputElement>(null);
   const map = useRef<MapHandle>(null);
   const railBox = useRef<HTMLDivElement>(null);
+  const sheetBox = useRef<HTMLDivElement>(null);
 
   // Let typing settle before the map moves; clicks apply immediately.
   useEffect(() => { const t = setTimeout(() => setSettled(query), 220); return () => clearTimeout(t); }, [query]);
@@ -74,10 +82,26 @@ export function App() {
   const sky = useMemo(() => skyAt(now.minute, sun), [now.minute, sun]);
   const openCount = useMemo(() => data.places.filter((p) => openStatus(p.openingHours, now)?.open).length, [data, now]);
 
+  // Friends meeting up: everyone's trips, then the places that are fair to all of them.
+  useEffect(() => {
+    import('../data/subway.json').then((m) => {
+      const n = m.default as unknown as Subway; setNet(n);
+      if (invited) { const all = startsOf(n); setStarts(invited.starts.flatMap((k) => all.find((s) => s.key === k) ?? [])); setSnap('half'); }
+    }, () => { /* offline: the rest of the map still works */ });
+  }, []);
+  const meeting = starts.length > 1;
+  const period = periodAt(now);
+  const people = useMemo(() => (net && meeting ? starts.map((s) => reach(net, s, period)) : []), [net, starts, meeting, period]);
+  const tripsFor = (p: Place) => net && meeting ? tripsText(people.map((r) => tripTo(net, r, p).minutes), starts) : undefined;
+
   const result = useMemo(() => {
-    const found = search(settled, group, now);
+    const found: SearchResult & { meetings?: Map<string, Meeting> } = search(settled, group, now);
     // Before any search, everything is there to look through.
     if (!found.active) { found.matches = data.places.filter((p) => p.status !== 'closed').sort((a, b) => rank(b, 1) - rank(a, 1)); found.note = `All ${countText(found.matches.length)}`; }
+    if (net && people.length) {
+      const fair = meet(net, found.matches, people, now, Boolean(visit));
+      return { ...found, active: true, matches: fair.map((m) => m.place), meetings: new Map(fair.map((m) => [m.place.id, m])), note: fair.length > 1 ? 'Also fair for everyone' : 'The one place that works' };
+    }
     // Browsing by filters puts what's open first; typed words keep the closest match on top.
     if (!found.parsed.rest.length) {
       const isOpen = (p: Place) => { const s = openStatus(p.openingHours, now); return s ? (s.open ? 2 : 0) : 1; };
@@ -86,17 +110,18 @@ export function App() {
     if (!here) return found;
     const near = nearby(found.matches, here, now, !found.active); // a search may be for exactly that place
     return { ...found, active: true, matches: near.matches, note: near.note ?? (found.active ? found.note : undefined) };
-  }, [search, data, settled, group, now, here]);
+  }, [search, data, settled, group, now, here, net, people, visit]);
+  const best = result.meetings ? result.meetings.get(result.matches[0]?.id) ?? null : null;
   const picks = useMemo(() => (result.active ? [] : trayFor(data.places, now)), [data, now, result.active]);
   const parsed = useMemo(() => parse(query), [query]);
-  useEffect(() => { setShown(PAGE); setHoveredId(null); railBox.current?.scrollTo({ top: 0 }); }, [settled, group, here]);
+  useEffect(() => { setShown(PAGE); setHoveredId(null); railBox.current?.scrollTo({ top: 0 }); sheetBox.current?.scrollTo({ top: 0 }); }, [settled, group, here, starts]);
   const selected = useMemo(() => data.places.find((p) => p.id === selectedId) ?? null, [data, selectedId]);
 
   // The address bar follows the open card, and Back and Forward walk through the cards seen.
   const landed = useRef(false);
   useEffect(() => {
     const to = pathFor(selectedId);
-    if (location.pathname.replace(/(.)\/$/, '$1') !== to) history[landed.current ? 'pushState' : 'replaceState'](null, '', to);
+    if (location.pathname.replace(/(.)\/$/, '$1') !== to) history[landed.current ? 'pushState' : 'replaceState'](null, '', to + location.hash);
     landed.current = true;
     document.title = selected ? `${selected.name}, ${selected.neighborhood} | ${HOME_TITLE}` : HOME_TITLE;
   }, [selectedId, selected]);
@@ -105,6 +130,13 @@ export function App() {
     window.addEventListener('popstate', back);
     return () => window.removeEventListener('popstate', back);
   }, []);
+
+  // So does the plan, after the #, which never reaches a server. Sending the link sends the plan.
+  const plan = meeting ? planHash({ starts: starts.map((s) => s.key), at: visit }) : '';
+  useEffect(() => { if (net && location.hash !== plan) history.replaceState(null, '', location.pathname + plan); }, [net, plan, selectedId]);
+  // Everyone's way to the place in question, drawn on the map.
+  const target = meeting ? selected ?? data.places.find((p) => p.id === hoveredId) ?? best?.place ?? null : null;
+  const routes = useMemo(() => (net && target ? people.map((r) => ({ label: r.start.label, path: pathTo(net, r, target) })) : []), [net, people, target]);
 
   // A phone's keyboard covers the list, so the panel rises above it and comes back down after.
   const [keyboard, setKeyboard] = useState(false);
@@ -154,6 +186,21 @@ export function App() {
       setSnap((s) => (s === 'peek' ? 'half' : s));
     } catch (e) { setTrouble((e as Error).message); } finally { setLocating(false); }
   };
+  const startHere = async () => {
+    setTrouble(null); setLocating(true);
+    try {
+      const s = net && nearestStart(net, await whereAmI());
+      if (s) changeStarts([s, ...starts.filter((x) => x.key !== s.key)]); else setTrouble('You seem to be outside New York. Type a starting point instead.');
+    } catch (e) { setTrouble((e as Error).message); } finally { setLocating(false); }
+  };
+  const changeStarts = (s: Start[]) => { setStarts(s); setHere(null); setSelectedId(null); setHoveredId(null); setListOpen(true); if (s.length > 1) setSnap('half'); };
+  const sendPlan = async (): Promise<'copied' | 'sent' | null> => {
+    if (!best) return null;
+    // The place goes in the link, so everyone opens the same one even if they look at another hour.
+    const url = location.origin + pathFor(best.place.id) + plan;
+    if (navigator.share && matchMedia('(pointer: coarse)').matches) { try { await navigator.share({ title: `Let's meet at ${best.place.name}`, url }); return 'sent'; } catch { return null; } }
+    try { await navigator.clipboard.writeText(url); return 'copied'; } catch { window.prompt('Copy this link', url); return null; }
+  };
   useEffect(() => { if (!trouble) return; const t = setTimeout(() => setTrouble(null), 7000); return () => clearTimeout(t); }, [trouble]);
 
   const open = useCallback((id: string | null) => {
@@ -161,7 +208,7 @@ export function App() {
     if (id) { setTray(false); setSnap('half'); }
   }, []);
   const close = useCallback(() => { setSelectedId(null); if (!mobile) input.current?.focus({ preventScroll: true }); }, [mobile]);
-  const clear = () => { apply(''); setGroup(null); setHere(null); setSnap('peek'); if (!mobile) input.current?.focus(); };
+  const clear = () => { apply(''); setGroup(null); setHere(null); if (!meeting) setSnap('peek'); if (!mobile) input.current?.focus(); };
   const toggle = (s: string) => {
     const f = parse(query).facets.find((x) => x.text === s.toLowerCase());
     const next = f ? without(query, f) : `${query.trim()} ${s.toLowerCase()}`.trim();
@@ -200,11 +247,11 @@ export function App() {
 
   const empty = !selectedId && !result.matches.length && !keyboard;
   const [cardHeight, setCardHeight] = useState(0);
-  const fit = selectedId ? (cardHeight ? cardHeight + HANDLE : undefined) : empty ? EMPTY : undefined;
+  const fit = selectedId ? (cardHeight ? cardHeight + HANDLE : undefined) : empty ? EMPTY + 150 : undefined;
 
   const insets = mobile
     ? { top: dial ? 150 : selectedId ? 48 : 104, right: 54, left: 10, bottom: snapHeight(snap === 'full' ? 'half' : snap, vh, fit) + 18 }
-    : { top: 126, bottom: 88, left: result.matches.length && listOpen ? 352 : 24, right: selectedId ? 412 : 24 };
+    : { top: 126, bottom: 88, left: listOpen ? 352 : 24, right: selectedId ? 412 : 24 };
 
   const changeGroup = (g: CuisineGroup | null) => { if (g && query && !search(query, g, now).matches.length) apply(''); setGroup(g); setSelectedId(null); if (g) setSnap((s) => (s === 'peek' ? 'half' : s)); };
   const nearLabel = here ? 'Stop showing what’s near me' : 'Near me: open and not packed';
@@ -212,7 +259,7 @@ export function App() {
   const field = (className: string) => (
     <SearchInput
       className={className} query={query} clearable={Boolean(query) || group !== null || here !== null} inputRef={input}
-      action={canLocate && <button type="button" className={`icon-btn mr-1.5 shrink-0 ${here ? '!bg-accent !text-white' : ''}`} aria-pressed={here !== null} aria-label={nearLabel} title={nearLabel} disabled={locating} onClick={near}>{nearIcon}</button>}
+      action={canLocate && !meeting && <button type="button" className={`icon-btn mr-1.5 shrink-0 ${here ? '!bg-accent !text-white' : ''}`} aria-pressed={here !== null} aria-label={nearLabel} title={nearLabel} disabled={locating} onClick={near}>{nearIcon}</button>}
       hasResults={result.matches.length > 0} activeOption={hoveredId && result.matches.some((p) => p.id === hoveredId) ? `opt-${hoveredId}` : undefined}
       onQuery={(q) => { setQuery(q); setSelectedId(null); setTray(false); }} onClear={clear} onKeyDown={onInputKey}
       onFocus={() => { if (mobile) setSnap((s) => (s === 'peek' ? 'half' : s)); }}
@@ -222,13 +269,19 @@ export function App() {
   const tokens = (className: string) => <Tokens away={Boolean(visit)} parsed={parsed} onRemove={(f: Facet) => apply(without(query, f))} className={className} />;
   const hide = !mobile && <button type="button" className="icon-btn -mr-2 shrink-0" onClick={() => setListOpen(false)} aria-label="Hide the list" title="Hide the list"><PanelLeftClose size={17} /></button>;
   const rail = result.matches.length > 0 && (
-    <ResultsRail here={here} now={now} action={result.active && hide} result={result} shown={shown} hoveredId={hoveredId} selectedId={selectedId} onHover={setHoveredId} onSelect={open} onMore={() => setShown((n) => n + PAGE)} />
+    <ResultsRail here={here} now={now} meetings={result.meetings} result={result} shown={shown} hoveredId={hoveredId} selectedId={selectedId} onHover={setHoveredId} onSelect={open} onMore={() => setShown((n) => n + PAGE)} />
   );
-  const ideas = picks.length > 0 && <Picks picks={picks} now={now} away={Boolean(visit)} mobile={mobile} hoveredId={hoveredId} selectedId={selectedId} still={reducedMotion} action={hide} onHover={setHoveredId} onSelect={open} />;
+  const ideas = picks.length > 0 && <Picks picks={picks} now={now} away={Boolean(visit)} mobile={mobile} hoveredId={hoveredId} selectedId={selectedId} still={reducedMotion} onHover={setHoveredId} onSelect={open} />;
+  const meetup = (
+    <>
+      <Meet net={net} starts={starts} best={best} mobile={mobile} action={hide} locating={locating} onLocate={canLocate ? startHere : undefined} onStarts={changeStarts} onOpen={open} onHover={setHoveredId} onShare={sendPlan} />
+      {meeting && net && !best && <p role="status" className={`text-[14.5px] leading-relaxed text-dim ${mobile ? '' : 'px-5 pb-4'}`}>Nothing that fits is open when you'd all get there. Try another time{result.parsed.facets.length || group || query ? ' or fewer filters' : ''}.</p>}
+    </>
+  );
   const options = occasionAt(now).options;
   const shortcuts = (className = '') => <Shortcuts options={options} parsed={parsed} onToggle={toggle} className={className} />;
   const tuned = options.some((x) => parsed.facets.some((f) => f.text === x.words));
-  const card = selected && <PlaceCard key={ask ? 'asking' : 'card'} heard={heard} onAnswered={listen} here={here} others={data.places} onOpen={open} now={now} live={live} away={Boolean(visit)} place={selected} mobile={mobile} onFit={mobile ? setCardHeight : undefined} onClose={mobile ? () => setSelectedId(null) : close} />;
+  const card = selected && <PlaceCard key={ask ? 'asking' : 'card'} heard={heard} onAnswered={listen} trips={tripsFor(selected)} here={here} others={data.places} onOpen={open} now={now} live={live} away={Boolean(visit)} place={selected} mobile={mobile} onFit={mobile ? setCardHeight : undefined} onClose={mobile ? () => setSelectedId(null) : close} />;
   const enter = reducedMotion ? { initial: false as const, animate: {}, exit: { opacity: 0 } } : {
     initial: { opacity: 0, y: 18, filter: 'blur(10px)' }, animate: { opacity: 1, y: 0, filter: 'blur(0px)' }, exit: { opacity: 0, y: 10, filter: 'blur(6px)', transition: { duration: 0.14 } },
   };
@@ -237,7 +290,7 @@ export function App() {
   return (
     <main className="relative h-dvh w-full overflow-hidden">
       <p role="status" className="sr-only">{result.matches.length ? '' : 'Nothing found'}</p>
-      <MapView ref={map} places={data.places} matches={result.active ? result.matches : null} picks={picks} here={here} searchKey={`${settled}|${group}|${here ? `${here.lat},${here.lng}` : ''}`} now={now} sky={sky} selected={selected} hoveredId={hoveredId} insets={insets} frameKey={mobile ? `${dial}` : `${listOpen}`} reducedMotion={reducedMotion} onSelect={(id) => { setTray(false); if (id || selectedId) open(id); }} onHover={setHoveredId} />
+      <MapView ref={map} places={data.places} matches={result.active ? result.matches : null} picks={picks} here={here} routes={routes} searchKey={`${settled}|${group}|${here ? `${here.lat},${here.lng}` : ''}|${net ? plan : ''}`} now={now} sky={sky} selected={selected} hoveredId={hoveredId} insets={insets} frameKey={mobile ? `${dial}` : `${listOpen}`} reducedMotion={reducedMotion} onSelect={(id) => { setTray(false); if (id || selectedId) open(id); }} onHover={setHoveredId} />
 
       {mobile ? (
         <>
@@ -250,8 +303,9 @@ export function App() {
           {dial && timepiece('!absolute inset-x-3 top-[76px] z-30', true)}
           <BottomSheet snap={snap} vh={vh} fit={fit} reducedMotion={reducedMotion} onSnap={setSnap}>
             {card ? <div className="min-h-0 flex-1">{card}</div> : (
-              <div className="scroll-quiet min-h-0 flex-1 overflow-y-auto overscroll-contain">
+              <div ref={sheetBox} className="scroll-quiet min-h-0 flex-1 overflow-y-auto overscroll-contain [overflow-anchor:none]">
                 <div className="flex flex-col gap-4 px-5 pt-1 pb-1">
+                  {meetup}
                   {field('h-14')}
                   {tokens('-mt-1')}
                   {ideas}
@@ -289,12 +343,12 @@ export function App() {
 
             <div className="flex min-h-0 flex-1 items-start justify-between">
               <AnimatePresence mode="popLayout" initial={false}>
-                {rail && listOpen && (
+                {listOpen && (
                   <motion.div key="rail" ref={railBox} {...enter} transition={spring} className="glass scroll-quiet pointer-events-auto max-h-[calc(100%-84px)] w-[328px] overflow-y-auto overscroll-contain rounded-[20px]">
-                    {tokens('px-5 pt-4')}{ideas}{rail}
+                    {meetup}{tokens('px-5 pt-1 pb-2')}{ideas}{rail}
                   </motion.div>
                 )}
-                {rail && !listOpen && (
+                {!listOpen && (
                   <motion.button key="show" type="button" {...enter} transition={spring} onClick={() => setListOpen(true)} className="glass pointer-events-auto flex h-11 items-center gap-2.5 rounded-full px-4 text-[14px] hover:border-white/20">
                     <List aria-hidden size={17} />Show {countText(result.matches.length)}
                   </motion.button>

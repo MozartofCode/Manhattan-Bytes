@@ -2,7 +2,7 @@
 
 # Manhattan Bytes
 
-**Type what you're craving and Manhattan lights up with where to eat.**
+**Say where everyone's coming from. Get one fair place to eat, and why, in two sentences.**
 
 A 3D night map of 1,000 restaurants, bars, bakeries and slice shops. Free, open source, no account.
 
@@ -10,12 +10,15 @@ A 3D night map of 1,000 restaurants, bars, bakeries and slice shops. Free, open 
 [![Code: MIT](https://img.shields.io/badge/code-MIT-7c5cff)](LICENSE)
 [![Data: ODbL](https://img.shields.io/badge/data-ODbL-35d6c6)](data/LICENSE.md)
 
-<img src="docs/demo.gif" width="720" alt="Dragging the clock from morning to dinner time, searching for pasta in the West Village, and opening a restaurant's card" />
+<img src="docs/demo.gif" width="720" alt="Two friends set out from Astoria and Park Slope, their subway trips light up on the map, and one fair place to eat appears" />
 
 </div>
 
 ## What it does
 
+- **Meet in the middle.** Up to five people say a neighborhood or station, anywhere in the city. You get the fairest place that's open and likely not packed when the last one arrives, with everyone's minutes.
+- **Two sentences, not two hundred reviews.** "An even trip for both of you: 37 min from Astoria and 35 from Park Slope. Expect it steady around 7:35 pm and open until 10:30 pm, and try the Akamaru Modern ramen."
+- **Send it.** One link opens the same place and the same plan for everyone. No account, no app.
 - **Search like you talk.** "Cheap late-night ramen", "date night West Village", "brunch on the Upper West Side".
 - **Buildings fill up.** The fuller and redder a building, the busier the place is likely to be at that hour.
 - **Drag the clock.** See the city at breakfast, at dinner or at 2 am, with the sky to match. The map knows what's open when.
@@ -28,6 +31,10 @@ A 3D night map of 1,000 restaurants, bars, bakeries and slice shops. Free, open 
 
 ## A look around
 
+| Meet in the middle |
+|---|
+| ![Three friends' subway trips meeting at one restaurant](docs/meet.jpg) |
+
 | Search | A place |
 |---|---|
 | ![Search results for ramen, numbered on the map](docs/search.jpg) | ![A restaurant's card beside its building](docs/card.jpg) |
@@ -38,7 +45,7 @@ A 3D night map of 1,000 restaurants, bars, bakeries and slice shops. Free, open 
 
 | On a phone | A card | Near me |
 |---|---|---|
-| ![The whole island on a phone](docs/phone-home.jpg) | ![A restaurant card on a phone](docs/phone-card.jpg) | ![Places within a short walk](docs/phone-near.jpg) |
+| ![Meeting in the middle on a phone](docs/phone-home.jpg) | ![A restaurant card on a phone](docs/phone-card.jpg) | ![Places within a short walk](docs/phone-near.jpg) |
 
 ## Run it
 
@@ -69,6 +76,7 @@ Before each release, run `npm run data:links`. It opens every restaurant's websi
 | Opening hours, for 717 places | The restaurant's own site, or OpenStreetMap. The rest say "No hours yet" |
 | Dishes and tips | The restaurant's own site. Where a top-100 place has no menu we could read, the dish is our own pick |
 | The choice of places, price signs, one-line descriptions | Our own |
+| Trip times | Typical times from a [subway timetable](scripts/fetch-subway.mjs) obtained from the MTA, plus walking. Not live |
 | How busy a place is | Visitors there now, if two agree. Otherwise a guess from [`crowd.ts`](src/lib/crowd.ts), corrected weekly by [what visitors said](src/lib/learn.ts) |
 | Would go again | This site's own visitors, once five have answered |
 
@@ -78,7 +86,7 @@ Every Monday a [free GitHub job](.github/workflows/weekly.yml) picks up changed 
 
 ## Privacy
 
-No accounts, cookies, ads or tracking. Search runs in the browser. A tapped answer is saved as a place, an answer and a time, with nothing about who gave it, and visitors can delete theirs. The site's [about page](about/index.html) has the full privacy notice and terms.
+No accounts, cookies, ads or tracking. Search and trip planning run in the browser, and a shared plan lives after the # in its link, which never reaches a server. A tapped answer is saved as a place, an answer and a time, with nothing about who gave it, and visitors can delete theirs. The site's [about page](about/index.html) has the full privacy notice and terms.
 
 ## How it's built
 
@@ -91,6 +99,7 @@ Running your own copy? Apply that file to your own Supabase project, then change
 
 | | |
 |---|---|
+| `src/lib/meet.ts`, `subway.ts` | Finding the fairest place, and everyone's trip to it |
 | `src/lib/search.ts`, `synonyms.ts`, `neighborhoods.ts` | How a search is understood |
 | `src/lib/crowd.ts`, `learn.ts` | How busy each place is, and how it learns |
 | `src/lib/hours.ts` | What's open at a given moment |
@@ -117,6 +126,7 @@ Running your own copy? Apply that file to your own Supabase project, then change
 | `npm run data:seed` | Rebuild the places after an edit |
 | `npm run data:validate` | Check every place against the rules |
 | `npm run data:refresh` | The weekly check-up, by hand |
+| `npm run data:subway` | Rebuild the timetable, a few times a year |
 | `npm run data:links` | Find dead or hijacked restaurant links |
 | `npm run data:baseline`, `data:contacts`, `data:buildings` | Refresh from OpenStreetMap and NYC Open Data |
 
@@ -130,6 +140,6 @@ Wrong hours? A place that closed? Run one of these restaurants? [Open an issue](
 
 The code is [MIT](LICENSE). The restaurant data is under the [Open Database License](data/LICENSE.md), because parts of it come from OpenStreetMap.
 
-Map data © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright). Tiles by [OpenFreeMap](https://openfreemap.org), © [OpenMapTiles](https://openmaptiles.org). Restaurant records, building shapes and the borough outline from [NYC Open Data](https://opendata.cityofnewyork.us).
+Map data © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright). Tiles by [OpenFreeMap](https://openfreemap.org), © [OpenMapTiles](https://openmaptiles.org). Restaurant records, building shapes and the borough outline from [NYC Open Data](https://opendata.cityofnewyork.us). Subway timetable obtained from the [MTA](https://www.mta.info/developers); this project isn't licensed or endorsed by it.
 
 An independent project, not affiliated with the restaurants shown or the City of New York. Names and trademarks belong to their owners. Provided as is, with no warranty.
