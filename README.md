@@ -2,7 +2,7 @@
 
 # Manhattan Bytes
 
-**Say where everyone's coming from. Get one fair place to eat, and why, in two sentences.**
+**Say what kind of night you want. Get the whole evening: dinner, drinks and dessert, a short walk apart.**
 
 A 3D night map of 1,000 restaurants, bars, bakeries and slice shops. Free, open source, no account.
 
@@ -10,15 +10,15 @@ A 3D night map of 1,000 restaurants, bars, bakeries and slice shops. Free, open 
 [![Code: MIT](https://img.shields.io/badge/code-MIT-7c5cff)](LICENSE)
 [![Data: ODbL](https://img.shields.io/badge/data-ODbL-35d6c6)](data/LICENSE.md)
 
-<img src="docs/demo.gif" width="720" alt="Two friends set out from Astoria and Park Slope, their subway trips light up on the map, and one fair place to eat appears" />
+<img src="docs/demo.gif" width="720" alt="One tap plans a date night: three places light up on the map, joined by a glowing line, with times and the reason why" />
 
 </div>
 
 ## What it does
 
-- **Meet in the middle.** Up to five people say a neighborhood or station, anywhere in the city. You get the fairest place that's open and likely not packed when the last one arrives, with everyone's minutes.
-- **Two sentences, not two hundred reviews.** "An even trip for both of you: 37 min from Astoria and 35 from Park Slope. Expect it steady around 7:35 pm and open until 10:30 pm, and try the Akamaru Modern ramen."
-- **Send it.** One link opens the same place and the same plan for everyone. No account, no app.
+- **Plan my night.** One sentence to change as you like: the kind of night, the day, the time, the neighborhood, the budget. You get three stops with times, each open when you get there.
+- **Why, in two sentences.** "Three stops on the Lower East Side, 9 minutes on foot in all, none likely to be packed when you arrive. Start with the saganaki at Kiki's, move on to Attaboy for cocktails and end with pie at Petee's Pie Company."
+- **Make it yours.** Swap any stop, ask for another night, or send it to friends as a link. No account, no app.
 - **Search like you talk.** "Cheap late-night ramen", "date night West Village", "brunch on the Upper West Side".
 - **Buildings fill up.** The fuller and redder a building, the busier the place is likely to be at that hour.
 - **Drag the clock.** See the city at breakfast, at dinner or at 2 am, with the sky to match. The map knows what's open when.
@@ -31,9 +31,9 @@ A 3D night map of 1,000 restaurants, bars, bakeries and slice shops. Free, open 
 
 ## A look around
 
-| Meet in the middle |
+| A night out |
 |---|
-| ![Three friends' subway trips meeting at one restaurant](docs/meet.jpg) |
+| ![Dinner, drinks and dessert joined by a line on the map](docs/night.jpg) |
 
 | Search | A place |
 |---|---|
@@ -45,7 +45,7 @@ A 3D night map of 1,000 restaurants, bars, bakeries and slice shops. Free, open 
 
 | On a phone | A card | Near me |
 |---|---|---|
-| ![Meeting in the middle on a phone](docs/phone-home.jpg) | ![A restaurant card on a phone](docs/phone-card.jpg) | ![Places within a short walk](docs/phone-near.jpg) |
+| ![A planned night on a phone](docs/phone-home.jpg) | ![A restaurant card on a phone](docs/phone-card.jpg) | ![Places within a short walk](docs/phone-near.jpg) |
 
 ## Run it
 
@@ -76,7 +76,6 @@ Before each release, run `npm run data:links`. It opens every restaurant's websi
 | Opening hours, for 717 places | The restaurant's own site, or OpenStreetMap. The rest say "No hours yet" |
 | Dishes and tips | The restaurant's own site. Where a top-100 place has no menu we could read, the dish is our own pick |
 | The choice of places, price signs, one-line descriptions | Our own |
-| Trip times | Typical times from a [subway timetable](scripts/fetch-subway.mjs) obtained from the MTA, plus walking. Not live |
 | How busy a place is | Visitors there now, if two agree. Otherwise a guess from [`crowd.ts`](src/lib/crowd.ts), corrected weekly by [what visitors said](src/lib/learn.ts) |
 | Would go again | This site's own visitors, once five have answered |
 
@@ -86,7 +85,7 @@ Every Monday a [free GitHub job](.github/workflows/weekly.yml) picks up changed 
 
 ## Privacy
 
-No accounts, cookies, ads or tracking. Search and trip planning run in the browser, and a shared plan lives after the # in its link, which never reaches a server. A tapped answer is saved as a place, an answer and a time, with nothing about who gave it, and visitors can delete theirs. The site's [about page](about/index.html) has the full privacy notice and terms.
+No accounts, cookies, ads or tracking. Search and planning run in the browser, and a shared night lives after the # in its link, which never reaches a server. A tapped answer is saved as a place, an answer and a time, with nothing about who gave it, and visitors can delete theirs. The site's [about page](about/index.html) has the full privacy notice and terms.
 
 ## How it's built
 
@@ -99,7 +98,7 @@ Running your own copy? Apply that file to your own Supabase project, then change
 
 | | |
 |---|---|
-| `src/lib/meet.ts`, `subway.ts` | Finding the fairest place, and everyone's trip to it |
+| `src/lib/night.ts` | Planning an evening, and the two sentences about it |
 | `src/lib/search.ts`, `synonyms.ts`, `neighborhoods.ts` | How a search is understood |
 | `src/lib/crowd.ts`, `learn.ts` | How busy each place is, and how it learns |
 | `src/lib/hours.ts` | What's open at a given moment |
@@ -126,7 +125,6 @@ Running your own copy? Apply that file to your own Supabase project, then change
 | `npm run data:seed` | Rebuild the places after an edit |
 | `npm run data:validate` | Check every place against the rules |
 | `npm run data:refresh` | The weekly check-up, by hand |
-| `npm run data:subway` | Rebuild the timetable, a few times a year |
 | `npm run data:links` | Find dead or hijacked restaurant links |
 | `npm run data:baseline`, `data:contacts`, `data:buildings` | Refresh from OpenStreetMap and NYC Open Data |
 
@@ -140,6 +138,6 @@ Wrong hours? A place that closed? Run one of these restaurants? [Open an issue](
 
 The code is [MIT](LICENSE). The restaurant data is under the [Open Database License](data/LICENSE.md), because parts of it come from OpenStreetMap.
 
-Map data © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright). Tiles by [OpenFreeMap](https://openfreemap.org), © [OpenMapTiles](https://openmaptiles.org). Restaurant records, building shapes and the borough outline from [NYC Open Data](https://opendata.cityofnewyork.us). Subway timetable obtained from the [MTA](https://www.mta.info/developers); this project isn't licensed or endorsed by it.
+Map data © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright). Tiles by [OpenFreeMap](https://openfreemap.org), © [OpenMapTiles](https://openmaptiles.org). Restaurant records, building shapes and the borough outline from [NYC Open Data](https://opendata.cityofnewyork.us).
 
 An independent project, not affiliated with the restaurants shown or the City of New York. Names and trademarks belong to their owners. Provided as is, with no warranty.

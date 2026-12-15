@@ -33,8 +33,10 @@ interface Props {
   now: Moment;
   /** Where the visitor is, if they shared it. */
   here: Spot | null;
-  /** Everyone's way to the place they might meet at. */
-  routes: { label: string; path: [number, number][] }[];
+  /** The evening from stop to stop, when there is a plan. */
+  path: [number, number][];
+  /** When they'd be at each stop, so it is lit the way it will be then. */
+  when: Map<string, Moment> | null;
   sky: Sky;
   selected: Place | null;
   hoveredId: string | null;
@@ -113,10 +115,8 @@ export const MapView = forwardRef<MapHandle, Props>(function MapView(props, ref)
     for (const p of matches!.slice(0, LABELLED)) b.extend([p.lng, p.lat]);
     const { here } = live.current;
     if (here && metresBetween(matches![0], here) < 3000) b.extend([here.lng, here.lat]);
-    // Where people set out from belongs in the picture too, as far as the island's edge allows.
-    for (const { path: [[lng, lat]] } of live.current.routes) b.extend([Math.min(-73.925, Math.max(-74.02, lng)), Math.min(40.85, Math.max(40.695, lat))]);
     const pad = window.innerWidth < 1000 ? 36 : 80;
-    mapRef.current?.fitBounds(b, { padding: { top: insets.top + pad, right: insets.right + pad, bottom: insets.bottom + pad, left: insets.left + pad }, bearing: BEARING, pitch: PITCH, maxZoom: 14.4, duration: reducedMotion ? 0 : 900 });
+    mapRef.current?.fitBounds(b, { padding: { top: insets.top + pad, right: insets.right + pad, bottom: insets.bottom + pad, left: insets.left + pad }, bearing: BEARING, pitch: PITCH, maxZoom: live.current.path.length ? 15.3 : 14.4, duration: reducedMotion ? 0 : 900 });
   };
   /** Flies to the open place, centred in whatever the panels leave free. */
   const flying = useRef(false);
@@ -174,18 +174,15 @@ export const MapView = forwardRef<MapHandle, Props>(function MapView(props, ref)
       map.addSource('labels', { type: 'geojson', data: { type: 'FeatureCollection', features: [] } });
 
       map.addLayer({ id: 'baseline', type: 'circle', source: 'baseline', paint: { 'circle-radius': ['interpolate', ['linear'], ['zoom'], 10, 0.6, 13, 1.2, 16, 2.6], 'circle-color': '#b9c4ea', 'circle-opacity': 0.26, 'circle-opacity-transition': { duration: 400 } } });
-      map.addSource('routes', { type: 'geojson', lineMetrics: true, data: { type: 'FeatureCollection', features: [] } });
-      map.addSource('starts', { type: 'geojson', data: { type: 'FeatureCollection', features: [] } });
-      map.addLayer({ id: 'routes-glow', type: 'line', source: 'routes', layout: { 'line-join': 'round', 'line-cap': 'round' }, paint: { 'line-width': 13, 'line-blur': 11, 'line-opacity': 0.55, 'line-gradient': drawn(0, '124,92,255') } });
-      map.addLayer({ id: 'routes', type: 'line', source: 'routes', layout: { 'line-join': 'round', 'line-cap': 'round' }, paint: { 'line-width': 2.6, 'line-gradient': drawn(0, '226,219,255') } });
+      map.addSource('night', { type: 'geojson', lineMetrics: true, data: { type: 'FeatureCollection', features: [] } });
+      map.addLayer({ id: 'night-glow', type: 'line', source: 'night', layout: { 'line-join': 'round', 'line-cap': 'round' }, paint: { 'line-width': 13, 'line-blur': 11, 'line-opacity': 0.55, 'line-gradient': drawn(0, '124,92,255') } });
+      map.addLayer({ id: 'night', type: 'line', source: 'night', layout: { 'line-join': 'round', 'line-cap': 'round' }, paint: { 'line-width': 2.6, 'line-gradient': drawn(0, '226,219,255') } });
       map.addLayer({ id: 'halo', type: 'circle', source: 'places', paint: { 'circle-pitch-alignment': 'map', 'circle-radius': radius(3.4, ['+', 0.86, ['*', 0.14, state('breath', 0.5)]] as unknown as Expr), 'circle-color': LEVEL_COLOR, 'circle-blur': 1, 'circle-opacity': ['*', state('lit'), state('lit'), ['+', 0.16, ['*', 0.12, state('breath', 0.5)], ['*', 0.25, state('lift')]]] as unknown as Expr } });
       map.addLayer({ id: 'pulse', type: 'circle', source: 'places', paint: { 'circle-radius': radius(1, ['+', 1, ['*', 4.5, state('pulse')]] as unknown as Expr), 'circle-opacity': 0, 'circle-stroke-color': LEVEL_COLOR, 'circle-stroke-width': 1.6, 'circle-stroke-opacity': ['case', ['>', state('pulse'), 0], ['*', 0.9, ['-', 1, state('pulse')]], 0] as unknown as Expr } });
       map.addLayer(towerLayer(places, (id) => lights.current.get(id)));
       map.addLayer({ id: 'chosen', type: 'circle', source: 'places', filter: ['==', ['get', 'id'], ''], paint: { 'circle-pitch-alignment': 'map', 'circle-radius': radius(3), 'circle-opacity': 0, 'circle-stroke-color': '#ffffff', 'circle-stroke-width': 1.8 } });
       map.addLayer({ id: 'names', type: 'symbol', source: 'places', minzoom: 13.6, layout: { 'text-field': ['get', 'name'], 'text-font': ['Noto Sans Regular'], 'text-size': 12.5, 'text-variable-anchor': ['left', 'right', 'top', 'bottom'], 'text-radial-offset': 1.1, 'text-justify': 'auto', 'symbol-sort-key': ['-', 1, ['get', 'score']], 'text-max-width': 12 }, paint: { 'text-color': '#dfe5fa', 'text-halo-color': 'rgba(6,9,16,0.92)', 'text-halo-width': 1.6, 'text-opacity': ['^', state('lit'), 0.4] as unknown as Expr } });
       map.addLayer({ id: 'labels', type: 'symbol', source: 'labels', layout: { 'text-field': ['format', ['get', 'rank'], { 'text-color': ['get', 'color'] }, ['get', 'gap'], {}, ['get', 'name'], {}], 'text-font': ['Noto Sans Bold'], 'text-size': 13, 'text-variable-anchor': ['left', 'right', 'bottom', 'top'], 'text-radial-offset': 1.15, 'text-justify': 'auto', 'symbol-sort-key': ['get', 'order'], 'text-max-width': 14 }, paint: { 'text-color': '#ffffff', 'text-halo-color': 'rgba(6,9,16,0.95)', 'text-halo-width': 1.8 } });
-      map.addLayer({ id: 'starts', type: 'circle', source: 'starts', paint: { 'circle-radius': 5.5, 'circle-color': '#7c5cff', 'circle-stroke-color': '#d9d0ff', 'circle-stroke-width': 2 } });
-      map.addLayer({ id: 'start-names', type: 'symbol', source: 'starts', layout: { 'text-field': ['get', 'name'], 'text-font': ['Noto Sans Bold'], 'text-size': 12.5, 'text-variable-anchor': ['top', 'bottom', 'left', 'right'], 'text-radial-offset': 0.9 }, paint: { 'text-color': '#d9d0ff', 'text-halo-color': 'rgba(8,11,19,0.9)', 'text-halo-width': 1.6 } });
       map.addLayer({ id: 'here-glow', type: 'circle', source: 'here', paint: { 'circle-radius': 22, 'circle-color': '#7c5cff', 'circle-opacity': 0.28 } });
       map.addLayer({ id: 'here', type: 'circle', source: 'here', paint: { 'circle-radius': 7, 'circle-color': '#8f74ff', 'circle-stroke-color': '#ffffff', 'circle-stroke-width': 2.5 } });
       paintSky(map, live.current.sky); paintBuildings(map, live.current.sky);
@@ -225,7 +222,7 @@ export const MapView = forwardRef<MapHandle, Props>(function MapView(props, ref)
       if (id !== live.current.hoveredId) live.current.onHover(id);
       const dot = !id && map.getLayer('baseline') ? map.queryRenderedFeatures([[e.point.x - 4, e.point.y - 4], [e.point.x + 4, e.point.y + 4]], { layers: ['baseline'] })[0] : null;
       const pin = id ? live.current.places.find((p) => p.id === id)! : null;
-      const text = pin ? `${pin.name}, ${crowdAt(pin, live.current.now)?.name ?? openStatus(pin.openingHours, live.current.now)?.text.toLowerCase() ?? 'no hours yet'}` : (dot?.properties.name as string | undefined);
+      const text = pin ? `${pin.name}, ${crowdAt(pin, live.current.when?.get(pin.id) ?? live.current.now)?.name ?? openStatus(pin.openingHours, live.current.now)?.text.toLowerCase() ?? 'no hours yet'}` : (dot?.properties.name as string | undefined);
       setTip(text ? { x: e.point.x, y: e.point.y, text } : null);
     });
     map.on('mouseout', () => { setTip(null); if (live.current.hoveredId) live.current.onHover(null); });
@@ -283,7 +280,7 @@ export const MapView = forwardRef<MapHandle, Props>(function MapView(props, ref)
     for (const p of live.current.places) {
       const l = lights.current.get(p.id); if (!l) continue;
       l.match = !found || found.has(p.id);
-      const crowd = crowdAt(p, live.current.now); const open = crowd !== null;
+      const crowd = crowdAt(p, live.current.when?.get(p.id) ?? live.current.now); const open = crowd !== null;
       l.full = crowd?.level ?? 0; l.tint = rgb(crowd?.color ?? CLOSED_COLOR);
       l.target = !l.match ? 0 : open ? 1 : found ? 0.3 : 0.07;
     }
@@ -359,7 +356,7 @@ export const MapView = forwardRef<MapHandle, Props>(function MapView(props, ref)
       type: 'FeatureCollection',
       features: named.map((p) => {
         const i = top.indexOf(p);
-        return { type: 'Feature', geometry: { type: 'Point', coordinates: [p.lng, p.lat] }, properties: { id: p.id, name: p.name, color: crowdAt(p, now)?.color ?? CLOSED_COLOR, rank: !matches || i < 0 ? '' : String(i + 1), gap: !matches || i < 0 ? '' : '  ', order: p === selected ? -1 : i } };
+        return { type: 'Feature', geometry: { type: 'Point', coordinates: [p.lng, p.lat] }, properties: { id: p.id, name: p.name, color: crowdAt(p, props.when?.get(p.id) ?? now)?.color ?? CLOSED_COLOR, rank: !matches || i < 0 ? '' : String(i + 1), gap: !matches || i < 0 ? '' : '  ', order: p === selected ? -1 : i } };
       }),
     });
     map.setFilter('names', ['!', ['in', ['get', 'id'], ['literal', named.map((p) => p.id)]]]);
@@ -374,21 +371,20 @@ export const MapView = forwardRef<MapHandle, Props>(function MapView(props, ref)
     source?.setData({ type: 'FeatureCollection', features: here ? [{ type: 'Feature', geometry: { type: 'Point', coordinates: [here.lng, here.lat] }, properties: {} }] : [] });
   }, [ready, here]);
 
-  // Everyone's way there sets off at once and arrives together.
-  const { routes } = props; const routeKey = routes.map((r) => r.path.join()).join('|');
+  // The evening draws itself from dinner to the last stop.
+  const { path } = props; const pathKey = path.join();
   useEffect(() => {
     const map = mapRef.current;
-    if (!ready || !map?.getSource('routes')) return;
-    (map.getSource('routes') as GeoJSONSource).setData({ type: 'FeatureCollection', features: routes.map((r) => ({ type: 'Feature', geometry: { type: 'LineString', coordinates: r.path }, properties: {} })) });
-    (map.getSource('starts') as GeoJSONSource).setData({ type: 'FeatureCollection', features: routes.map((r) => ({ type: 'Feature', geometry: { type: 'Point', coordinates: r.path[0] }, properties: { name: r.label } })) });
-    if (!routes.length) return;
+    if (!ready || !map?.getSource('night')) return;
+    (map.getSource('night') as GeoJSONSource).setData({ type: 'FeatureCollection', features: path.length ? [{ type: 'Feature', geometry: { type: 'LineString', coordinates: path }, properties: {} }] : [] });
+    if (!path.length) return;
     let frame = 0; let began = 0;
-    const draw = (t: number) => { map.setPaintProperty('routes-glow', 'line-gradient', drawn(t, '124,92,255')); map.setPaintProperty('routes', 'line-gradient', drawn(t, '226,219,255')); };
-    const step = (now: number) => { began ||= now; const t = Math.min(1, (now - began) / 1100); draw(1 - (1 - t) ** 3); if (t < 1) frame = requestAnimationFrame(step); };
+    const draw = (t: number) => { map.setPaintProperty('night-glow', 'line-gradient', drawn(t, '124,92,255')); map.setPaintProperty('night', 'line-gradient', drawn(t, '226,219,255')); };
+    const step = (now: number) => { began ||= now; const t = Math.min(1, (now - began) / 1600); draw(1 - (1 - t) ** 3); if (t < 1) frame = requestAnimationFrame(step); };
     if (live.current.reducedMotion) draw(1); else frame = requestAnimationFrame(step);
     return () => cancelAnimationFrame(frame);
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [ready, routeKey]);
+  }, [ready, pathKey]);
 
   useEffect(() => { wake.current(); }, [hoveredId, selected]);
 

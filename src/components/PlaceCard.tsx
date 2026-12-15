@@ -19,8 +19,6 @@ interface Props {
   live: Moment;
   away: boolean; here: Spot | null; place: Place; mobile: boolean; others: Place[];
   heard: Heard; onAnswered(): void;
-  /** "18 min from Astoria and 21 from Park Slope", and the link that brings the others here. */
-  trips?: string;
   onClose(): void; onOpen(id: string): void; onFit?(height: number): void;
 }
 
@@ -37,7 +35,7 @@ const dish = (s: string) => { const t = s.replace(/\s*\(.*\)/, '').replace(/^(th
  * do I get (dishes on plates), is it any good (visitors' own taps, at the top). Crowd is the
  * only color. Something new joins one of the three; it doesn't get a row.
  */
-export function PlaceCard({ now, live, away, here, place: p, mobile, others, heard, trips, onAnswered, onClose, onOpen, onFit }: Props) {
+export function PlaceCard({ now, live, away, here, place: p, mobile, others, heard, onAnswered, onClose, onOpen, onFit }: Props) {
   const ref = useRef<HTMLDivElement>(null); const body = useRef<HTMLDivElement>(null); const foot = useRef<HTMLElement>(null);
   // Tell the panel how tall the card is, so it opens to exactly that and nothing needs scrolling.
   useEffect(() => {
@@ -77,7 +75,7 @@ export function PlaceCard({ now, live, away, here, place: p, mobile, others, hea
     done.then((k) => { if (open.current === p.id) setKept(k); if (k === 'shared') onAnswered(); });
   };
   const share = async () => {
-    const url = location.origin + pathFor(p.id) + location.hash; // the plan comes along, if there is one
+    const url = location.origin + pathFor(p.id);
     // Phones get their own share sheet; computers get the link copied.
     if (navigator.share && matchMedia('(pointer: coarse)').matches) { try { await navigator.share({ title: p.name, url }); } catch { /* they changed their mind */ } return; }
     try { await navigator.clipboard.writeText(url); setCopied(true); setTimeout(() => setCopied(false), 2200); } catch { window.prompt('Copy this link', url); }
@@ -95,8 +93,7 @@ export function PlaceCard({ now, live, away, here, place: p, mobile, others, hea
             <div className="flex items-start justify-between gap-3">
               <div className="min-w-0 flex-1">
                 <h2 className="font-display text-[26px] leading-[1.1] tracking-[-0.015em] text-balance">{p.name}</h2>
-                <p className="mt-1.5 text-[14px] leading-[1.3] text-balance text-dim">{cuisineLabel(p)} in {p.neighborhood}, <span role="img" aria-label={`price ${p.priceLevel} of 4`}>{'$'.repeat(p.priceLevel)}</span>{!trips && here && `, ${distanceText(p, here)}`}</p>
-                {trips && <p className="mt-1 text-[14px] leading-[1.3] text-balance text-accent-soft first-letter:uppercase">{trips}</p>}
+                <p className="mt-1.5 text-[14px] leading-[1.3] text-balance text-dim">{cuisineLabel(p)} in {p.neighborhood}, <span role="img" aria-label={`price ${p.priceLevel} of 4`}>{'$'.repeat(p.priceLevel)}</span>{here && `, ${distanceText(p, here)}`}</p>
                 <p className="mt-3 text-[19px] leading-[1.2] font-medium tabular-nums transition-colors" style={{ color }}><span className="inline-block first-letter:uppercase">{shown ? shown.name : hours ? 'Closed' : 'No hours yet'}</span> {(hours || shown) && when}</p>
                 {later && <p className="mt-1 text-[13.5px] leading-tight text-dim tabular-nums">{later}</p>}
               </div>
