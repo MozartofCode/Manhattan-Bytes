@@ -13,6 +13,7 @@ jobs:
     permissions: { contents: read }
     steps:
       - uses: actions/checkout@v5
+        with: { persist-credentials: false }
       - name: Clean up, and check the shared answers are there
         run: |
           api=$(sed -n "s/^const API = '\(.*\)';/\1/p" src/lib/shared.ts); key=$(sed -n "s/^const KEY = '\(.*\)';/\1/p" src/lib/shared.ts)
@@ -25,6 +26,7 @@ jobs:
     permissions: { contents: write, issues: write }
     steps:
       - uses: actions/checkout@v5
+        with: { persist-credentials: false } # installed packages never see the key to the repo
       - uses: actions/setup-node@v5
         with: { node-version: 24, cache: npm }
       - run: npm ci
@@ -38,11 +40,13 @@ jobs:
       - name: Nothing goes out unless every check passes
         run: npm test && npm run data:validate && npm run build
       - name: Save what changed
+        env: { GH_TOKEN: '${{ github.token }}' }
         run: |
           git add data/curated.json data/osm.json data/learned.json
           git diff --cached --quiet && exit 0
           git config user.name 'github-actions[bot]'; git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           git commit -m 'Weekly check-up: hours and crowds'
+          git remote set-url origin "https://x-access-token:${GH_TOKEN}@github.com/${{ github.repository }}.git"
           git pull --rebase origin main && git push
       - name: Tell a person what needs a look
         env: { GH_TOKEN: '${{ github.token }}' }
