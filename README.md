@@ -73,7 +73,7 @@ Before each release, run `npm run data:links`. It opens every restaurant's websi
 | | |
 |---|---|
 | Names, addresses, positions | New York City's restaurant records and OpenStreetMap |
-| Opening hours, for 717 places | The restaurant's own site, or OpenStreetMap. The rest say "No hours yet" |
+| Opening hours, for 715 places | The restaurant's own site, or OpenStreetMap. The rest say "No hours yet" |
 | Dishes and tips | The restaurant's own site. Where a top-100 place has no menu we could read, the dish is our own pick |
 | The choice of places, price signs, one-line descriptions | Our own |
 | How busy a place is | Visitors there now, if two agree. Otherwise a guess from [`crowd.ts`](src/lib/crowd.ts), corrected weekly by [what visitors said](src/lib/learn.ts) |
