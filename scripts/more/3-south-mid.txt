@@ -105,7 +105,6 @@ L'Abeille|f|4|french,japanese|French cooking with Japanese precision|
 Bouley at Home|f|4|french|French|
 Le Pain Quotidien|c|1|bakery,belgian|Communal tables and organic bread|bread
 Maman|c|1|french,cafe,bakery|French-style cafe with a famous nutty cookie|chocolate chip cookie, quiche
-Duane Park Patisserie|c|1|bakery|European-style cakes and cookies|cake
 Arcade Bakery|c|1|bakery|Bakery|
 Frenchette Bakery|c|1|bakery,french|Croissants and sandwiches by the museum|croissant
 Grandaisy Bakery|c|1|bakery,italian|Roman-style pizza and bread|pizza bianca

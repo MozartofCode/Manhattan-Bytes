@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-14T04:20:58.589Z",
+ "updatedAt": "2026-12-16T03:37:19.087Z",
  "places": [
   {
    "id": "katzs-delicatessen-lower-east-side",
@@ -17927,58 +17927,54 @@
    "status": "open"
   },
   {
-   "id": "duane-park-patisserie-tribeca",
-   "osmId": "node/13322266754",
-   "name": "Duane Park Patisserie",
-   "lat": 40.7175,
-   "lng": -74.01005,
-   "neighborhood": "Tribeca",
-   "address": "179 Duane St",
-   "group": "cafe-dessert",
+   "id": "petes-tavern-gramercy",
+   "osmId": "node/6967870385",
+   "name": "Pete's Tavern",
+   "lat": 40.73635,
+   "lng": -73.98668,
+   "neighborhood": "Gramercy",
+   "address": "129 E 18th St",
+   "group": "bar-drinks",
    "cuisine": [
-    "bakery"
+    "pub"
    ],
-   "priceLevel": 1,
+   "priceLevel": 2,
    "verdict": "",
-   "website": "https://www.ringdingbar.com/",
-   "phone": "+19178627592",
+   "website": "https://www.petestavern.com/",
+   "phone": "+12124737676",
    "orderThis": [],
    "skipThis": [],
    "tags": [
-    "cheap"
+    "classic"
    ],
    "vibe": [],
    "bestFor": [
-    "dessert",
-    "quick bite",
-    "cheap eats"
+    "drinks"
    ],
-   "openingHours": "Mo-Th 08:00-20:00; Fr-Sa 08:00-22:00; Su 08:00-20:00",
-   "hoursSource": "https://www.ringdingbar.com/",
    "score": 0.66,
    "confidence": 0.65,
    "sources": [
     {
-     "title": "DUANE PARK PATISSERIE in New York City's restaurant records",
-     "url": "https://data.cityofnewyork.us/resource/43nn-pn8j.json?camis=50178121",
+     "title": "PETE'S TAVERN in New York City's restaurant records",
+     "url": "https://data.cityofnewyork.us/resource/43nn-pn8j.json?camis=50105448",
      "publisher": "NYC Open Data",
-     "retrievedAt": "2026-12-13"
+     "retrievedAt": "2026-12-15"
     },
     {
-     "title": "Duane Park Patisserie on the open map",
-     "url": "https://www.openstreetmap.org/node/13322266754",
+     "title": "Pete's Tavern on the open map",
+     "url": "https://www.openstreetmap.org/node/6967870385",
      "publisher": "OpenStreetMap",
-     "retrievedAt": "2026-12-13"
+     "retrievedAt": "2026-12-15"
     },
     {
-     "title": "Duane Park Patisserie's own site",
-     "url": "https://www.ringdingbar.com/",
+     "title": "Pete's Tavern's own site",
+     "url": "https://www.petestavern.com/",
      "publisher": "Its own site",
-     "retrievedAt": "2026-12-13"
+     "retrievedAt": "2026-12-15"
     }
    ],
-   "firstResearchedAt": "2026-12-13",
-   "lastResearchedAt": "2026-12-13",
+   "firstResearchedAt": "2026-12-15",
+   "lastResearchedAt": "2026-12-15",
    "status": "open"
   },
   {
@@ -46957,11 +46953,8 @@
    ],
    "priceLevel": 2,
    "verdict": "",
-   "website": "https://toastnyc.com/",
    "phone": "+12126621144",
-   "orderThis": [
-    "Burger"
-   ],
+   "orderThis": [],
    "skipThis": [],
    "tags": [],
    "vibe": [],
@@ -46981,12 +46974,6 @@
      "title": "Toast on the open map",
      "url": "https://www.openstreetmap.org/node/9509211697",
      "publisher": "OpenStreetMap",
-     "retrievedAt": "2026-12-13"
-    },
-    {
-     "title": "Toast's own site",
-     "url": "https://toastnyc.com/",
-     "publisher": "Its own site",
      "retrievedAt": "2026-12-13"
     }
    ],
@@ -50775,12 +50762,8 @@
    ],
    "priceLevel": 2,
    "verdict": "",
-   "website": "https://www.yucabarnyc.com/",
    "phone": "+12129829533",
-   "orderThis": [
-    "Arepas",
-    "Empanadas"
-   ],
+   "orderThis": [],
    "skipThis": [],
    "tags": [
     "late-night"
@@ -50805,12 +50788,6 @@
      "title": "Yuca Bar & Restaurant on the open map",
      "url": "https://www.openstreetmap.org/node/4711117992",
      "publisher": "OpenStreetMap",
-     "retrievedAt": "2026-12-13"
-    },
-    {
-     "title": "Yuca Bar's own site",
-     "url": "https://www.yucabarnyc.com/",
-     "publisher": "Its own site",
      "retrievedAt": "2026-12-13"
     }
    ],
