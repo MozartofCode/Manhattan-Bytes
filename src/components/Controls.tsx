@@ -51,22 +51,22 @@ export function SearchInput(p: InputProps) {
 
 export function CuisineLamps({ group, onGroup, className = '' }: { group: CuisineGroup | null; onGroup(g: CuisineGroup | null): void; className?: string }) {
   return (
-    <div className={`lamps grid grid-cols-8 ${className}`} role="group" aria-label="Filter by cuisine">
+    <div className={`@container ${className}`}><div className="lamps grid grid-cols-8" role="group" aria-label="Filter by cuisine">
       {GROUPS.map((g) => (
         <button key={g.id} type="button" className="lamp" aria-pressed={group === g.id} aria-label={g.label} title={g.label} onClick={() => onGroup(group === g.id ? null : g.id)}>
-          <i><g.Icon aria-hidden size={17} strokeWidth={1.9} /></i>{g.short}
+          <i><g.Icon aria-hidden size={17} strokeWidth={1.9} /></i><span className="@max-[345px]:text-[10px] @max-[345px]:tracking-[-0.02em] @max-[290px]:text-[9px]">{g.short}</span>
         </button>
       ))}
-    </div>
+    </div></div>
   );
 }
 
 /** Five shortcuts that suit the time of day, sharing one row. */
 export function Shortcuts({ options, parsed, onToggle, className = '' }: { options: Option[]; parsed: Parsed; onToggle(words: string): void; className?: string }) {
   return (
-    <div role="group" aria-label="Popular right now" className={`flex gap-1 min-[400px]:gap-1.5 ${className}`}>
-      {options.map((x) => <button key={x.label} type="button" className="chip !h-10 flex-auto justify-center !px-1 max-[389px]:!text-[12.5px]" aria-pressed={parsed.facets.some((f) => f.text === x.words)} onClick={() => onToggle(x.words)}>{x.label}</button>)}
-    </div>
+    <div className={`@container ${className}`}><div role="group" aria-label="Popular right now" className="flex gap-1 @min-[360px]:gap-1.5">
+      {options.map((x) => <button key={x.label} type="button" className="chip !h-10 flex-auto justify-center !px-1 @max-[349px]:!text-[12.5px]" aria-pressed={parsed.facets.some((f) => f.text === x.words)} onClick={() => onToggle(x.words)}>{x.label}</button>)}
+    </div></div>
   );
 }
 

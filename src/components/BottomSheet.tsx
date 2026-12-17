@@ -10,10 +10,10 @@ export const HANDLE = 28;
 /** Visible height of each snap point, in px. */
 export const snapHeight = (s: Snap, vh: number, fit?: number) => (s === 'peek' ? PEEK : fit ? Math.min(fit, vh - 12) : s === 'half' ? Math.max(Math.round(vh * 0.56), Math.min(500, vh - 220)) : vh - 64);
 
-interface Props { snap: Snap; vh: number; /** Exact height wanted, instead of the usual half or full. */ fit?: number; reducedMotion: boolean; onSnap(s: Snap): void; children: ReactNode }
+interface Props { /** On a phone held sideways: how wide the panel is, beside the map. 0 when upright. */ side: number; snap: Snap; vh: number; /** Exact height wanted, instead of the usual half or full. */ fit?: number; reducedMotion: boolean; onSnap(s: Snap): void; children: ReactNode }
 
 /** Mobile sheet. Drag the top area between three snap points; the map stays live above it. */
-export function BottomSheet({ snap, vh, fit, reducedMotion, onSnap, children }: Props) {
+export function BottomSheet({ side, snap, vh, fit, reducedMotion, onSnap, children }: Props) {
   const max = vh - 12; // a tall card on a small phone may use nearly all of it
   const y = useMotionValue(max - snapHeight(snap, vh, fit));
   const hidden = useTransform(y, (v) => `${Math.max(0, v)}px`);
@@ -25,6 +25,9 @@ export function BottomSheet({ snap, vh, fit, reducedMotion, onSnap, children }: 
     const a = animate(y, to, { type: 'spring', stiffness: 380, damping: 38 });
     return () => a.stop();
   }, [snap, vh, fit, max, reducedMotion, y]);
+
+  // Sideways there's no height to share, so it stays open and has nothing to drag.
+  if (side) return <div className="glass absolute inset-y-0 right-0 z-20 flex flex-col rounded-l-[22px] border-y-0 border-r-0 pt-3 has-[article]:pt-9" style={{ width: `calc(${side}px + env(safe-area-inset-right))`, paddingRight: 'env(safe-area-inset-right)' }}>{children}</div>;
 
   const top = snap === 'full' || (fit !== undefined && snap !== 'peek');
   const order: Snap[] = ['peek', 'half', 'full'];

@@ -43,6 +43,7 @@ export function App() {
   const { vw, vh } = useViewport();
   const reducedMotion = useReducedMotion();
   const mobile = vw < 1000; // two side panels need about this much room
+  const side = mobile && vh < 500 && vw >= 640 ? Math.max(310, Math.min(400, vw - 352)) : 0; // a phone on its side: the panel sits beside the map, this wide
   const [query, setQuery] = useState('');
   const [settled, setSettled] = useState('');
   const [group, setGroup] = useState<CuisineGroup | null>(null);
@@ -246,7 +247,8 @@ export function App() {
   const [cardHeight, setCardHeight] = useState(0);
   const fit = selectedId ? (cardHeight ? cardHeight + HANDLE : undefined) : empty ? EMPTY : undefined;
 
-  const insets = mobile
+  const beside = side ? { right: `calc(${side}px + env(safe-area-inset-right))`, left: 'env(safe-area-inset-left)' } : undefined; // clear of the panel, and of the phone's camera
+  const insets = side ? { top: 92, right: side + 12, left: 12, bottom: 12 } : mobile
     ? { top: dial ? 150 : selectedId ? 48 : 104, right: 54, left: 10, bottom: snapHeight(snap === 'full' ? 'half' : snap, vh, fit) + 18 }
     : { top: 126, bottom: 88, left: listOpen ? 376 : 24, right: selectedId ? 412 : 24 };
 
@@ -282,18 +284,18 @@ export function App() {
   return (
     <main className="relative h-dvh w-full overflow-hidden">
       <p role="status" className="sr-only">{planned || result.matches.length ? '' : 'Nothing found'}</p>
-      <MapView ref={map} places={data.places} matches={onMap} picks={picks} here={here} path={path} when={when} searchKey={`${planned ? night.join() : ''}|${settled}|${group}|${here ? `${here.lat},${here.lng}` : ''}`} now={now} sky={sky} selected={selected} hoveredId={hoveredId} insets={insets} frameKey={mobile ? `${dial}` : `${listOpen}`} reducedMotion={reducedMotion} onSelect={(id) => { setTray(false); if (id || selectedId) openStop(id); }} onHover={setHoveredId} />
+      <MapView ref={map} places={data.places} matches={onMap} picks={picks} here={here} path={path} when={when} searchKey={`${planned ? night.join() : ''}|${settled}|${group}|${here ? `${here.lat},${here.lng}` : ''}`} now={now} sky={sky} selected={selected} hoveredId={hoveredId} insets={insets} frameKey={mobile ? `${dial}${side}` : `${listOpen}`} reducedMotion={reducedMotion} onSelect={(id) => { setTray(false); if (id || selectedId) openStop(id); }} onHover={setHoveredId} />
 
       {mobile ? (
         <>
-          <header className="pointer-events-none absolute inset-x-0 top-0 z-10 flex items-center justify-between bg-gradient-to-b from-ink from-60% to-transparent px-4 pt-3 pb-16">
+          <header className="pointer-events-none absolute inset-x-0 top-0 z-10 flex items-center justify-between bg-gradient-to-b from-ink from-60% to-transparent px-4 pt-3 pb-16" style={beside}>
             <h1 className="font-display text-[21px] max-[350px]:text-[18px]">Manhattan Bytes</h1>
-            <CrowdKey className="absolute top-12 left-4 !gap-3 max-[350px]:!gap-2 !text-[12px]"><a href={ESTIMATES} className="fine pointer-events-auto underline decoration-white/30 underline-offset-2">estimates</a></CrowdKey>
+            <CrowdKey className="absolute top-12 left-4 !gap-3 max-[350px]:!gap-2 !text-[12px]"><a href={ESTIMATES} className="fine pointer-events-auto relative z-10 underline decoration-white/30 underline-offset-2">estimates</a></CrowdKey>
             <Fine crowds={false} className="absolute inset-x-4 top-[72px]" />
             <ClockButton now={now} away={Boolean(visit)} sun={sun} openCount={openCount} open={dial} onClick={() => setDial((d) => !d)} />
           </header>
-          {dial && timepiece('!absolute inset-x-3 top-[76px] z-30', true)}
-          <BottomSheet snap={snap} vh={vh} fit={fit} reducedMotion={reducedMotion} onSnap={setSnap}>
+          {dial && <div className="pointer-events-none absolute inset-y-0 left-0 z-30 *:pointer-events-auto" style={beside}>{timepiece('!absolute inset-x-3 top-[76px]', true)}</div>}
+          <BottomSheet side={side} snap={snap} vh={vh} fit={fit} reducedMotion={reducedMotion} onSnap={setSnap}>
             {card ? <div className="min-h-0 flex-1">{card}</div> : (
               <div ref={sheetBox} className="scroll-quiet min-h-0 flex-1 overflow-y-auto overscroll-contain [overflow-anchor:none]">
                 <div className="flex flex-col gap-4 px-5 pt-1 pb-1">
@@ -364,7 +366,7 @@ export function App() {
               <button type="button" className="icon-btn" aria-label="Show the whole island" title="Show the whole island" onClick={() => { setSelectedId(null); map.current?.home(); }}><Maximize size={16} /></button>
             </div>
           </div>
-          {timepiece('absolute bottom-7 left-5 z-10 w-[min(600px,calc(100vw-560px))]')}
+          {timepiece('absolute bottom-7 left-5 z-10 w-[min(600px,calc(100vw-582px))]')}
         </>
       )}
       {ask && !trouble && (

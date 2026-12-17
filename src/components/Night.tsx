@@ -55,7 +55,7 @@ export function Night({ wish, today, areas, stops, none, away, mobile, action, h
                     <span aria-hidden className="relative z-[1] size-[13px] shrink-0 rounded-full border-2 border-accent-soft bg-accent shadow-[0_0_12px_var(--accent)]" />
                     <span className="min-w-0 flex-1">
                       <span className="line-clamp-2 font-display text-[17px] leading-[1.25]">{s.place.name}</span>
-                      <span className="line-clamp-2 text-[13px] leading-snug text-dim"><span role="img" aria-label={`price ${s.place.priceLevel} of 4`}>{'$'.repeat(s.place.priceLevel)}</span> {stopText(s)}</span>
+                      <span className="line-clamp-2 text-[13px] leading-snug text-dim"><span role="img" aria-label={`price ${s.place.priceLevel} of 4`}>{'$'.repeat(s.place.priceLevel)}</span> {stopText(s).replace(/ (?=[ap]m\b)/g, '\u00a0')}</span>
                     </span>
                     <CrowdMark crowd={s.crowd} height={28} />
                   </button>
