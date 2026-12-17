@@ -3,6 +3,9 @@ import '@fontsource/young-serif';
 import './about.css';
 import { forgetAll, tickets } from '../lib/reports.ts';
 import { forget } from '../lib/shared.ts';
+import { countVisits } from '../lib/visits.ts';
+
+countVisits();
 
 const button = document.getElementById('forget'); const said = document.getElementById('forgot');
 button?.addEventListener('click', async () => {

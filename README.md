@@ -103,7 +103,7 @@ Every Monday a [free GitHub job](.github/workflows/weekly.yml) picks up changed 
 
 ## Privacy
 
-No accounts, cookies, ads or tracking. Search and planning run in the browser, and a shared night lives after the # in its link, which never reaches a server. A tapped answer is saved as a place, an answer and a time, with nothing about who gave it, and visitors can delete theirs. The site's [about page](about/index.html) has the full privacy notice and terms.
+No accounts, cookies or ads. Visits are counted with Vercel Web Analytics, which sets no cookies, and only on the live site: never searches, locations or planned nights, and not at all if the browser asks not to be tracked ([`visits.ts`](src/lib/visits.ts)). Search and planning run in the browser, and a shared night lives after the # in its link, which never reaches a server. A tapped answer is saved as a place, an answer and a time, with nothing about who gave it, and visitors can delete theirs. The site's [about page](about/index.html) has the full privacy notice and terms.
 
 ## How it's built
 

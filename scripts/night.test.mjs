@@ -4,6 +4,7 @@ import fs from 'node:fs';
 import { ANYWHERE, arc, areasOf, dinnerTime, isSoon, kindOf, nightHash, planNight, readNight, schedule, story, swap } from '../src/lib/night.ts';
 import { reviewLinks } from '../src/lib/links.ts';
 import { hardToWalkInto } from '../src/lib/near.ts';
+import { pageOnly } from '../src/lib/visits.ts';
 import { emojiFor, nightText, placeText } from '../src/lib/share.ts';
 
 const { places } = JSON.parse(fs.readFileSync('data/curated.json'));
@@ -55,4 +56,8 @@ test('a shared evening is a skyline with even rows, every stop and the link', ()
 test('every place can be shared, with even rows no wider than a phone and nothing missing', () => {
   for (const p of places) for (const now of [{ day: 2, minute: 1140 }, { day: 0, minute: 60 }]) { const t = placeText(p, now, url); const g = grid(t); const w = cells(g[0]);
     assert.ok(g.length >= 4 && w <= 8 && g.every((r) => cells(r) === w), t); assert.ok(t.includes(p.name) && t.endsWith(`\n\n${url}`)); assert.doesNotMatch(t, /undefined|null|NaN/); assert.equal([...emojiFor(p)].length, 1); }
+});
+test('counting a visit never includes the planned night', () => {
+  const link = `https://example.com/${nightHash(planNight(places, wish()).map((p) => p.id), wish())}`; assert.equal(pageOnly(link), 'https://example.com/');
+  assert.equal(pageOnly('https://example.com/r/attaboy?x=1#n=abc'), 'https://example.com/r/attaboy'); assert.equal(pageOnly('https://example.com/about/'), 'https://example.com/about/');
 });

@@ -67,6 +67,7 @@ const everywhere = (JSON.parse(fs.readFileSync('vercel.json', 'utf8')) as { head
 
 export default defineConfig({
   plugins: [react(), tailwindcss(), restaurantPages()],
+  define: { __COUNT_VISITS__: JSON.stringify(process.env.VERCEL_ENV === 'production') },
   worker: { format: 'es' },
   build: { chunkSizeWarningLimit: 3000, rolldownOptions: { input: ['index.html', 'about/index.html'] } },
   preview: { headers: Object.fromEntries(everywhere.headers.map((h) => [h.key, h.value])) },

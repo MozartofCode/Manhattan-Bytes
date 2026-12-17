@@ -41,15 +41,16 @@
 
       <section id="privacy">
         <h2>Privacy</h2>
-        <p>There are no accounts, no cookies, no ads and no visitor tracking. We don't ask for your name or email, and we don't sell or share personal information.</p>
+        <p>There are no accounts, no cookies and no ads. We count visits without following anyone from site to site. We don't ask for your name or email, and we don't sell personal information.</p>
         <dl>
           <dt>What you search</dt><dd>Search runs inside your browser. What you type is never sent to us.</dd>
           <dt>Your location</dt><dd>Only used if you tap Near me and your browser asks you first. It stays in the open page, is never sent to us or saved, and is gone when you close the page.</dd>
           <dt>Your night</dt><dd>A plan is made in your browser and isn't sent to us. It's in the page's address, after the # sign, which browsers don't send to websites, so that "Send it" works. Anyone you give that link to can see the plan.</dd>
           <dt>Your answers</dt><dd>When you tap "Go again?" or "How busy?", we save the restaurant, your answer and the time in a shared database, and show everyone the totals. Nothing saved with it says who you are, and we delete it after a year. Your browser keeps its own copy, with a random code for each answer, so you can change or delete it. <button type="button" id="forget">Delete my answers</button> <span id="forgot" role="status"></span></dd>
+          <dt>Counting visits</dt><dd>We use Vercel Web Analytics to see how many people come and which pages they open, such as a restaurant's card. For each page it records the address, the site you came from, your rough location (country, region and city), and your type of device, system and browser. It uses no cookies. Vercel tells visits apart with a code made from the request, which it drops after a day, so we can't tell who you are or recognize you later. Your searches, your location from Near me and your planned night are never part of it. If your browser sends a Do Not Track or Global Privacy Control signal, your visit isn't counted.</dd>
           <dt>Stopping spam</dt><dd>When you answer, we turn your IP address into a scrambled mark, only to count how many answers come from one place. The address itself isn't saved with it, the key that scrambles it changes every day, and the marks are deleted after about a day.</dd>
           <dt>After Directions</dt><dd>Your browser remembers the last place you asked the way to, so the site can ask once how it was. That stays in your browser. "Delete my answers" clears it too.</dd>
-          <dt>Other companies</dt><dd>Like any website, the company that hosts this site, OpenFreeMap, which supplies the map, and Supabase, which holds the shared answers, receive your IP address and basic browser details when your browser contacts them, and may keep them in their logs for a while. The pieces of map asked for show which area you're looking at. They follow their own privacy policies.</dd>
+          <dt>Other companies</dt><dd>Like any website, Vercel, which hosts this site and counts its visits, OpenFreeMap, which supplies the map, and Supabase, which holds the shared answers, receive your IP address and basic browser details when your browser contacts them, and may keep them in their logs for a while. The pieces of map asked for show which area you're looking at. They follow their own privacy policies.</dd>
           <dt>Links out</dt><dd>Directions open in Google Maps, and website buttons open the restaurant's own site. The links under Reviews open a search for that place on Google, Yelp, Reddit or TikTok. Nothing loads from those sites until you tap. From there, their rules apply.</dd>
         </dl>
         <p>If any of this changes, this page will change first.</p>
@@ -81,7 +82,7 @@
         </ul>
       </section>
 
-      <footer>Last updated December 14, 2026. Questions: <a href="https://github.com/MozartofCode/Manhattan-Bytes/issues/new/choose">write to us on GitHub</a>. It's public, so please leave out anything private.</footer>
+      <footer>Last updated December 16, 2026. Questions: <a href="https://github.com/MozartofCode/Manhattan-Bytes/issues/new/choose">write to us on GitHub</a>. It's public, so please leave out anything private.</footer>
     </main>
     <script type="module" src="/src/about/main.ts"></script>
   </body>
