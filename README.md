@@ -6,11 +6,13 @@
 
 A 3D night map of 1,000 restaurants, bars, bakeries and slice shops. Free, open source, no account.
 
+### [Open Manhattan Bytes → manhattan-bytes.vercel.app](https://manhattan-bytes.vercel.app)
+
 [![Check](https://github.com/MozartofCode/Manhattan-Bytes/actions/workflows/check.yml/badge.svg)](https://github.com/MozartofCode/Manhattan-Bytes/actions/workflows/check.yml)
 [![Code: MIT](https://img.shields.io/badge/code-MIT-7c5cff)](LICENSE)
 [![Data: ODbL](https://img.shields.io/badge/data-ODbL-35d6c6)](data/LICENSE.md)
 
-<img src="docs/demo.gif" width="720" alt="One tap plans a date night: three places light up on the map, joined by a glowing line, with times and the reason why" />
+<a href="https://manhattan-bytes.vercel.app"><img src="docs/demo.gif" width="720" alt="One tap plans a date night: three places light up on the map, joined by a glowing line, with times and the reason why" /></a>
 
 </div>
 
