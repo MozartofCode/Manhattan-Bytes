@@ -18,7 +18,7 @@ A 3D night map of 1,000 restaurants, bars, bakeries and slice shops. Free, open 
 
 - **Plan my night.** One sentence to change as you like: the kind of night, the day, the time, the neighborhood, the budget. You get three stops with times, each open when you get there.
 - **Why, in two sentences.** "Three stops on the Lower East Side, 9 minutes on foot in all, none likely to be packed when you arrive. Start with the saganaki at Kiki's, move on to Attaboy for cocktails and end with pie at Petee's Pie Company."
-- **Make it yours.** Swap any stop, ask for another night, or send it to friends as a link. No account, no app.
+- **Make it yours.** Swap any stop, ask for another night, or send it to friends. No account, no app.
 - **Search like you talk.** "Cheap late-night ramen", "date night West Village", "brunch on the Upper West Side".
 - **Buildings fill up.** The fuller and redder a building, the busier the place is likely to be at that hour.
 - **Drag the clock.** See the city at breakfast, at dinner or at 2 am, with the sky to match. The map knows what's open when.
@@ -28,6 +28,24 @@ A 3D night map of 1,000 restaurants, bars, bakeries and slice shops. Free, open 
 
 > [!IMPORTANT]
 > **Crowd levels are estimates, not live counts.** They start as a guess from the kind of place, the day and the hour, and get better as visitors tap "How busy?". Hours and menus change too, so check with the restaurant before you go.
+
+Send a plan or a place and your friends get a little skyline, not a bare link. The taller and redder the building, the busier it's likely to be:
+
+```text
+Manhattan Bytes 🗽
+A night with friends, Friday
+
+⬛⬛⬛⬛⬛⬛🌙⬛
+🟥🟥⬛⬛⬛⬛⬛⬛
+🟥🟥⬛🟨🟨⬛⬛⬛
+🟥🟥⬛🟨🟨⬛🟩🟩
+🟥🍜⬛🟨🍺⬛🟩🍰
+
+🍜 8 pm, Szechuan Mountain House
+🍺 9:35 pm, McSorley's Old Ale House
+🍰 10:55 pm, Spot Dessert Bar
+🚶 3 min on foot, Szechuan Mountain House likely packed
+```
 
 ## A look around
 
@@ -101,6 +119,7 @@ Running your own copy? Apply that file to your own Supabase project, then change
 | `src/lib/night.ts` | Planning an evening, and the two sentences about it |
 | `src/lib/search.ts`, `synonyms.ts`, `neighborhoods.ts` | How a search is understood |
 | `src/lib/crowd.ts`, `learn.ts` | How busy each place is, and how it learns |
+| `src/lib/share.ts` | The emoji skyline that lands in a chat |
 | `src/lib/hours.ts` | What's open at a given moment |
 | `src/lib/towers.ts` | The 3D buildings that fill with light |
 | `src/lib/sky.ts` | Colors for each hour, from New York's real sunrise and sunset |

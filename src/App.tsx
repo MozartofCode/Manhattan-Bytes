@@ -17,6 +17,7 @@ import { ESTIMATES, Fine } from './components/Fine.tsx';
 import { HOME_TITLE, idFromPath, pathFor } from './lib/links.ts';
 import { nearby, whereAmI, type Spot } from './lib/near.ts';
 import { ANYWHERE, arc, areasOf, dinnerTime, isSoon, nightHash, planNight, readNight, schedule, swap, type Stop, type Wish } from './lib/night.ts';
+import { nightText, send } from './lib/share.ts';
 import { Night } from './components/Night.tsx';
 import { useFresh } from './lib/fresh.ts';
 import { rank } from './lib/ranking.ts';
@@ -194,11 +195,7 @@ export function App() {
     seen.current = [...seen.current, next.id]; setHoveredId(null); setSelectedId(null); setNight(night.map((id, k) => (k === i ? next.id : id)));
   };
   const endNight = () => { setNight([]); setNoNight(false); setVisit(null); setSelectedId(null); setHoveredId(null); setWish((w) => ({ ...w, at: dinnerTime(nycNow()) })); if (mobile) setSnap('peek'); };
-  const sendNight = async (): Promise<'copied' | 'sent' | null> => {
-    const url = `${location.origin}/${hash}`;
-    if (navigator.share && matchMedia('(pointer: coarse)').matches) { try { await navigator.share({ title: 'Our night out', url }); return 'sent'; } catch { return null; } }
-    try { await navigator.clipboard.writeText(url); return 'copied'; } catch { window.prompt('Copy this link', url); return null; }
-  };
+  const sendNight = () => { const url = `${location.origin}/${hash}`; return send(nightText(stops, wish, url), url); };
   useEffect(() => { if (!trouble) return; const t = setTimeout(() => setTrouble(null), 7000); return () => clearTimeout(t); }, [trouble]);
 
   const open = useCallback((id: string | null) => {

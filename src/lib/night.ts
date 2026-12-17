@@ -133,7 +133,7 @@ export function areasOf(all: Place[]): string[] {
 const THE = /^((Upper|Lower) (East|West) Side|Financial District|(East|West) Village)$/;
 export const areaText = (a: string) => (THE.test(a) ? `the ${a}` : a);
 /** "Pork Buns" reads as "the pork buns", but "Pad Thai" keeps its capitals. */
-const dish = (s: string) => { const t = s.replace(/\s*\(.*\)/, '').replace(/^(the|an?) /i, ''); return `the ${/[A-Z]/.test(t.slice(1)) ? t : t.charAt(0).toLowerCase() + t.slice(1)}`; };
+export const dish = (s: string) => { const t = s.replace(/\s*\(.*\)/, '').replace(/^(the|an?) /i, ''); return `the ${/[A-Z]/.test(t.slice(1)) ? t : t.charAt(0).toLowerCase() + t.slice(1)}`; };
 const DRINK: [string, string][] = [['cocktails', 'cocktails'], ['speakeasy', 'cocktails'], ['wine bar', 'wine'], ['sake bar', 'sake'], ['whiskey', 'whiskey'], ['whisky', 'whisky'], ['beer bar', 'a beer'], ['beer garden', 'a beer'], ['pub', 'a pint'], ['irish', 'a pint']];
 const SWEET: [string, string][] = [['ice cream', 'ice cream'], ['gelato', 'gelato'], ['cheesecake', 'cheesecake'], ['pie', 'pie'], ['cookies', 'cookies'], ['cupcakes', 'cupcakes'], ['doughnuts', 'doughnuts'], ['cakes', 'cake'], ['chocolate', 'chocolate']];
 const WORDS = ['No', 'One', 'Two', 'Three'];
@@ -164,12 +164,14 @@ export function arc(places: Place[]): [number, number][] {
   return out;
 }
 
-/** A plan fits in a link, after the #, which browsers never send to a server. */
-export const nightHash = (ids: string[], w: Wish) => `#night=${ids.join('+')}&at=${w.at.day}-${w.at.minute}&for=${w.mood}-${w.budget}-${w.after}-${w.area.toLowerCase().replace(/[^a-z]+/g, '-')}`;
+/** Five letters that stand for a name, so a whole evening fits in a short link. A test checks that no two places share one. */
+const code = (s: string) => Math.floor(hash(s) * 36 ** 5).toString(36).padStart(5, '0');
+const keys = <T extends string>(of: Record<T, string>) => Object.keys(of) as T[];
+/** A plan fits in a link, after the #, which browsers never send to a server: #n=places-day and time-kind, budget, after(-neighborhood) */
+export const nightHash = (ids: string[], w: Wish) => `#n=${[...ids.map(code), `${w.at.day}${String(w.at.minute).padStart(4, '0')}`, `${keys(MOODS).indexOf(w.mood)}${keys(BUDGETS).indexOf(w.budget)}${keys(AFTERS).indexOf(w.after)}`, ...(w.area === ANYWHERE ? [] : [code(w.area)])].join('-')}`;
 export function readNight(link: string, all: Place[]): { ids: string[]; wish: Wish } | null {
-  const m = link.match(/^#night=([a-z0-9+-]{1,400})&at=([0-6])-(\d{1,4})(?:&for=([a-z]+)-([a-z]+)-([a-z]+)-([a-z-]+))?$/); if (!m || Number(m[3]) >= 1440) return null;
-  const ids = [...new Set(m[1].split('+'))].filter((id) => all.some((p) => p.id === id)).slice(0, 3); if (ids.length < 2) return null;
-  const known = <T extends string>(of: Record<T, string>, v: string | undefined, or: T) => (v && Object.hasOwn(of, v) ? (v as T) : or);
-  return { ids, wish: { mood: known(MOODS, m[4], 'date'), budget: known(BUDGETS, m[5], 'mid'), after: known(AFTERS, m[6], 'both'), area: areasOf(all).find((a) => a.toLowerCase().replace(/[^a-z]+/g, '-') === m[7]) ?? ANYWHERE, at: { day: Number(m[2]), minute: Number(m[3]) } } };
+  const m = link.match(/^#n=([a-z0-9]{5}(?:-[a-z0-9]{5}){1,2})-([0-6])(\d{4})-([0-3])([0-2])([0-2])(?:-([a-z0-9]{5}))?$/); if (!m || Number(m[3]) >= 1440) return null;
+  const ids = [...new Set(m[1].split('-'))].flatMap((c) => all.find((p) => code(p.id) === c)?.id ?? []); if (ids.length < 2) return null;
+  return { ids, wish: { mood: keys(MOODS)[Number(m[4])], budget: keys(BUDGETS)[Number(m[5])], after: keys(AFTERS)[Number(m[6])], area: areasOf(all).find((a) => code(a) === m[7]) ?? ANYWHERE, at: { day: Number(m[2]), minute: Number(m[3]) } } };
 }
 export const timeText = (m: Moment) => clock(m.minute);

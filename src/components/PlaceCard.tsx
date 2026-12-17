@@ -12,6 +12,7 @@ import { BeenHere } from './BeenHere.tsx';
 import { DayCurve } from './DayCurve.tsx';
 import { dishIcon, noteIcon } from '../lib/pictures.tsx';
 import { pathFor, reviewLinks } from '../lib/links.ts';
+import { placeText, send } from '../lib/share.ts';
 
 interface Props {
   now: Moment;
@@ -76,9 +77,7 @@ export function PlaceCard({ now, live, away, here, place: p, mobile, others, hea
   };
   const share = async () => {
     const url = location.origin + pathFor(p.id);
-    // Phones get their own share sheet; computers get the link copied.
-    if (navigator.share && matchMedia('(pointer: coarse)').matches) { try { await navigator.share({ title: p.name, url }); } catch { /* they changed their mind */ } return; }
-    try { await navigator.clipboard.writeText(url); setCopied(true); setTimeout(() => setCopied(false), 2200); } catch { window.prompt('Copy this link', url); }
+    if ((await send(placeText(p, now, url), url)) === 'copied') { setCopied(true); setTimeout(() => setCopied(false), 2200); }
   };
 
   return (
@@ -146,7 +145,7 @@ export function PlaceCard({ now, live, away, here, place: p, mobile, others, hea
           href={`https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(`${p.name}, ${p.address}, New York, NY`)}`}><Navigation aria-hidden size={16} className="hidden @min-[430px]:block" />Directions</a>
         {p.website && <a className={ROUND} href={p.website} target="_blank" rel="noreferrer" aria-label={`${p.name} website`} title="Website"><Globe size={19} strokeWidth={1.7} /></a>}
         {p.phone && <a className={ROUND} href={`tel:${p.phone}`} aria-label={`Call ${p.name}`} title={p.phone.replace(/^\+1(...)(...)/, '($1) $2-')}><Phone size={18} strokeWidth={1.7} /></a>}
-        <button type="button" className={ROUND} onClick={share} aria-label={copied ? 'Link copied' : `Share ${p.name}`} title={copied ? 'Link copied' : 'Share'}>{copied ? <Check size={19} /> : <Share size={18} strokeWidth={1.7} />}</button>
+        <button type="button" className={ROUND} onClick={share} aria-label={copied ? 'Copied' : `Share ${p.name}`} title={copied ? 'Copied' : 'Share'}>{copied ? <Check size={19} /> : <Share size={18} strokeWidth={1.7} />}</button>
       </div></footer>
     </article>
   );

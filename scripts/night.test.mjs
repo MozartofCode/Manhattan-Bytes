@@ -4,6 +4,7 @@ import fs from 'node:fs';
 import { ANYWHERE, arc, areasOf, dinnerTime, isSoon, kindOf, nightHash, planNight, readNight, schedule, story, swap } from '../src/lib/night.ts';
 import { reviewLinks } from '../src/lib/links.ts';
 import { hardToWalkInto } from '../src/lib/near.ts';
+import { emojiFor, nightText, placeText } from '../src/lib/share.ts';
 
 const { places } = JSON.parse(fs.readFileSync('data/curated.json'));
 const wish = (x = {}) => ({ mood: 'date', budget: 'mid', area: ANYWHERE, after: 'both', at: { day: 2, minute: 1140 }, ...x });
@@ -35,10 +36,23 @@ test('dinner is at seven, sooner if it is already evening, tomorrow if it is too
 });
 test('an evening survives its link, and nonsense is ignored', () => {
   for (const w of [wish(), wish({ mood: 'friends', budget: 'cheap', area: "Hell's Kitchen", after: 'drinks', at: { day: 5, minute: 1260 } })]) { const ids = planNight(places, w).map((p) => p.id); assert.deepEqual(readNight(nightHash(ids, w), places), { ids, wish: w }); }
-  for (const h of ['', '#crowds', '#night=', '#night=a+b&at=1-1140', '#night=<b>&at=1-1', '#night=raku-east-village&at=9-9']) assert.equal(readNight(h, places), null, h);
-  const ids = planNight(places, wish()).map((p) => p.id); assert.equal(readNight(`#night=${ids.join('+')}&at=2-1140&for=constructor-x-y-z`, places).wish.mood, 'date');
+  for (const h of ['', '#crowds', '#n=', '#n=aaaaa-bbbbb-21140-000', '#n=<b>-21140-000']) assert.equal(readNight(h, places), null, h);
+  const link = nightHash(planNight(places, wish()).map((p) => p.id), wish()); assert.ok(link.length < 40, link);
+  for (const [a, b] of [['-21140-', '-29999-'], ['-21140-', '-91140-'], ['-010', '-999']]) { assert.ok(link.includes(a)); assert.equal(readNight(link.replace(a, b), places), null); }
+  const code = (p) => nightHash([p.id], wish()).slice(3, 8); assert.equal(new Set(places.map(code)).size, places.length, 'two places share a code');
 });
 test('the line on the map runs through every stop', () => { const n = planNight(places, wish()); const line = arc(n); for (const p of n) assert.ok(line.some(([x, y]) => Math.abs(x - p.lng) < 1e-9 && Math.abs(y - p.lat) < 1e-9)); });
 test('review links go to the right place on the right site', () => {
   for (const p of places) { const l = reviewLinks(p); assert.deepEqual(l.map((x) => new URL(x.url).hostname), ['www.google.com', 'www.yelp.com', 'www.reddit.com', 'www.tiktok.com']); assert.equal(new URL(l[0].url).searchParams.get('query'), `${p.name}, ${p.address}, New York, NY`); assert.ok(new URL(l[2].url).searchParams.get('q').includes(p.name)); }
+});
+
+const url = 'https://example.com/x'; const cells = (s) => [...new Intl.Segmenter().segment(s)].length;
+const grid = (text) => text.split('\n').filter((l) => /^[⬛🟩🟨🟥🟪🌙🌞]/u.test(l));
+test('a shared evening is a skyline with even rows, every stop and the link', () => {
+  for (const mood of MOODS) for (const after of ['both', 'drinks', 'dessert']) for (const day of [1, 5]) { const w = wish({ mood, after, at: { day, minute: 1200 } }); const stops = schedule(planNight(places, w), w.at); const t = nightText(stops, w, url); const g = grid(t);
+    assert.equal(g.length, 5); assert.ok(g.every((r) => cells(r) === stops.length * 3 - 1), t); assert.ok(stops.every((s) => t.includes(s.place.name))); assert.ok(t.endsWith(`\n\n${url}`)); assert.doesNotMatch(t, /undefined|null|NaN/); }
+});
+test('every place can be shared, with even rows no wider than a phone and nothing missing', () => {
+  for (const p of places) for (const now of [{ day: 2, minute: 1140 }, { day: 0, minute: 60 }]) { const t = placeText(p, now, url); const g = grid(t); const w = cells(g[0]);
+    assert.ok(g.length >= 4 && w <= 8 && g.every((r) => cells(r) === w), t); assert.ok(t.includes(p.name) && t.endsWith(`\n\n${url}`)); assert.doesNotMatch(t, /undefined|null|NaN/); assert.equal([...emojiFor(p)].length, 1); }
 });

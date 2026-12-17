@@ -66,7 +66,7 @@ export function Night({ wish, today, areas, stops, none, away, mobile, action, h
           </ol>
           <p className={`mt-2 text-[14.5px] leading-[1.45] text-pretty ${pad}`} aria-live="polite">{story(stops).join(' ')}</p>
           <div className={`mt-3 flex gap-2 ${pad}`}>
-            <button type="button" onClick={send} className="flex h-10 flex-1 items-center justify-center gap-2 rounded-full bg-text px-3 text-[14px] font-medium whitespace-nowrap text-ink transition-colors hover:bg-white">{told ? <Check aria-hidden size={16} /> : <Share aria-hidden size={15} />}{told ? 'Link copied' : 'Send it'}</button>
+            <button type="button" onClick={send} className="flex h-10 flex-1 items-center justify-center gap-2 rounded-full bg-text px-3 text-[14px] font-medium whitespace-nowrap text-ink transition-colors hover:bg-white">{told ? <Check aria-hidden size={16} /> : <Share aria-hidden size={15} />}{told ? 'Copied' : 'Send it'}</button>
             <button type="button" onClick={onAgain} className="flex h-10 flex-1 items-center justify-center gap-2 rounded-full bg-white/[0.08] px-3 text-[14px] whitespace-nowrap transition-colors hover:bg-white/[0.16]"><Shuffle aria-hidden size={15} />Another night</button>
           </div>
         </>
