@@ -1,4 +1,4 @@
-{"checkedAt":"2026-12-15","seen":{
+{"checkedAt":"2026-12-21","seen":{
 "node/1915398676":{"name":"Katz's Delicatessen","hours":"Mo-Th 08:00-22:15; Fr 08:00-24:00; Sa 00:00-24:00; Su 00:00-22:15"},
 "node/2555126595":{"name":"Russ & Daughters Cafe","hours":"08:30-15:00; Tu,We off"},
 "node/11523643177":{"name":"Scarr's Pizza","hours":"Mo-Th 12:00-23:00, Fr-Sa 12:00-01:00, Su 12:00-23:00"},
@@ -809,4 +809,5 @@
 "node/4711117992":{"name":"Yuca Bar & Restaurant","hours":"Mo-Th 15:30-22:30, Fr 12:00-03:00, Sa 11:00-03:00, Su 11:00-22:00"},
 "node/2565702295":{"name":"Yves"},
 "node/9172181018":{"name":"Zou Zou’s","hours":"Mo-Fr 11:30-15:00, 17:00-23:00, Sa-Su 11:00-15:00, 17:00-23:00"},
-"node/11079239449":{"name":"Zucker's Bagels and Smoked Fish"}},"hours":{}}
+"node/11079239449":{"name":"Zucker's Bagels and Smoked Fish"},
+"node/6967870385":{"name":"Pete's Tavern","hours":"\"Temporarily closed\""}},"hours":{}}
