@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-16T03:37:19.087Z",
+ "updatedAt": "2026-12-28T19:59:00.039Z",
  "places": [
   {
    "id": "katzs-delicatessen-lower-east-side",
@@ -23035,7 +23035,7 @@
     "quick bite",
     "cheap eats"
    ],
-   "openingHours": "Mo-Fr 11:30-18:30; Sa 10:30-18:30; Mo 11:30-18:30",
+   "openingHours": "Mo-Fr,Su 11:30-18:30; Sa 10:30-18:30",
    "hoursSource": "https://www.openstreetmap.org/node/10261382325",
    "score": 0.6,
    "confidence": 0.56,

@@ -1,4 +1,4 @@
-{"checkedAt":"2026-12-21","seen":{
+{"checkedAt":"2026-12-28","seen":{
 "node/1915398676":{"name":"Katz's Delicatessen","hours":"Mo-Th 08:00-22:15; Fr 08:00-24:00; Sa 00:00-24:00; Su 00:00-22:15"},
 "node/2555126595":{"name":"Russ & Daughters Cafe","hours":"08:30-15:00; Tu,We off"},
 "node/11523643177":{"name":"Scarr's Pizza","hours":"Mo-Th 12:00-23:00, Fr-Sa 12:00-01:00, Su 12:00-23:00"},
@@ -354,7 +354,7 @@
 "node/6356475285":{"name":"Harlem Public"},
 "node/2562438638":{"name":"Harlem Shake","hours":"Su-Th 11:00-23:00;Fr-Sa 11:00-26:00"},
 "way/1115907819":{"name":"Harlem Tavern","hours":"Mo-Th 12:00-24:00; Fr-Sa 12:00-01:00; Su 12:00-24:00"},
-"node/10261382325":{"name":"Harney & Sons","hours":"Mo-Fr 11:30-18:30; Sa 10:30-18:30; Mo 11:30-18:30"},
+"node/10261382325":{"name":"Harney & Sons","hours":"Mo-Fr,Su 11:30-18:30; Sa 10:30-18:30"},
 "node/2710091465":{"name":"Harry Cipriani","hours":"Mo-Su 19:00-00:00"},
 "node/2186614182":{"name":"Harry's","hours":"We-Sa 12:00-24:00; Su 12:00-23:00"},
 "node/3573482102":{"name":"Hatsuhana","hours":"Mo,Fr 11:45-14:30,17:30-21:00; Tu-Th 11:30-14:30,17:30-21:00"},
@@ -810,4 +810,4 @@
 "node/2565702295":{"name":"Yves"},
 "node/9172181018":{"name":"Zou Zou’s","hours":"Mo-Fr 11:30-15:00, 17:00-23:00, Sa-Su 11:00-15:00, 17:00-23:00"},
 "node/11079239449":{"name":"Zucker's Bagels and Smoked Fish"},
-"node/6967870385":{"name":"Pete's Tavern","hours":"\"Temporarily closed\""}},"hours":{}}
+"node/6967870385":{"name":"Pete's Tavern","hours":"\"Temporarily closed\""}},"hours":{"harney-sons-soho":"Mo-Fr,Su 11:30-18:30; Sa 10:30-18:30"}}
